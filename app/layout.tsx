@@ -48,7 +48,7 @@ const fontLogo = Carattere({
 
 export const metadata: Metadata = {
   title: "Shvet Ghare",
-  description: "Designing human experiences in code.",
+  description: "Backend and distributed systems engineer. Spring Boot, Kafka, Redis, Next.js. AWS certified.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Shvet Ghare",
-    description: "Designing human experiences in code.",
+    description: "Backend and distributed systems engineer. Spring Boot, Kafka, Redis, Next.js. AWS certified.",
   },
 };
 

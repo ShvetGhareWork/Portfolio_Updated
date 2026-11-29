@@ -198,7 +198,7 @@ export default function HeroSection() {
                         <div className="mb-4 sm:mb-6">
                             <span className="inline-flex items-center gap-2 font-mono text-[11px] sm:text-[12px] font-black tracking-[0.25em] uppercase px-3.5 py-1.5 bg-[#2A2A2A] text-[#C0C0C0] border border-[#C0C0C0]/50 shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-1000">
                                 <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-                                <span>FULL-STACK ENGINEER</span>
+                                <span>BACKEND AND DISTRIBUTED SYSTEMS</span>
                             </span>
                         </div>
 
@@ -228,7 +228,7 @@ export default function HeroSection() {
                         {/* Tagline (High-Contrast White, Corrected for Audit) */}
                         <div className="max-w-xl mb-12 sm:mb-16">
                             <p className="text-[20px] sm:text-[22px] md:text-[24px] font-medium text-[#2A2A2A] dark:text-[#C0C0C0] leading-relaxed tracking-tight opacity-100">
-                                Designing human experiences in code. Full-stack software engineer obsessed with high-fidelity interaction and scalable performance.
+                                Backend and distributed systems engineer. Spring Boot, Kafka, Redis, Next.js. AWS certified.
                             </p>
                         </div>
 

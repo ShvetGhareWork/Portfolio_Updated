@@ -52,7 +52,7 @@ export default function AboutSection() {
 
                         <div className="space-y-8 sm:space-y-10 max-w-lg">
                             <CinematicPretextBio
-                                text="Full-Stack Software Engineer (9.39 SGPA, Top 5–10%) with 4 production-grade projects spanning distributed systems, AI-integrated fintech, and accessible EdTech. Proficient in Java Spring Boot, MERN stack, Python, Apache Kafka, Redis, PostgreSQL, Docker, and AWS. Proven ability to architect high-concurrency backends, design event-driven microservices, and ship AI-powered products end-to-end."
+                                text="Backend and Distributed Systems Engineer (9.39 SGPA, Top 5–10%) with 4 production-grade projects spanning distributed systems, AI-integrated fintech, and accessible EdTech. Proficient in Java Spring Boot, MERN stack, Python, Apache Kafka, Redis, PostgreSQL, Docker, and AWS. Proven ability to architect high-concurrency backends, design event-driven microservices, and ship AI-powered products end-to-end."
                                 font='500 18px Inter, -apple-system, system-ui, sans-serif'
                                 lineHeight={28}
                                 className="font-sans text-[#2A2A2A] dark:text-[#C0C0C0] font-medium"
