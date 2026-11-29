@@ -17,7 +17,7 @@ function ProjectCard({
 }) {
   const isGithub = project.href?.includes("github.com");
   const [imgError, setImgError] = useState(false);
-  const isLime = project.theme !== "cyan";
+  const isImplementation = project.section === "IMPLEMENTATION";
 
   return (
     <motion.div
@@ -39,11 +39,11 @@ function ProjectCard({
           onSelect(project);
         }
       }}
-      className="group flex flex-col justify-between bg-neutral-50 dark:bg-neutral-950/70 border border-neutral-200 dark:border-neutral-900 transition-all duration-500 hover:border-accent hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_12px_32px_rgba(195,228,29,0.05)] overflow-hidden cursor-pointer text-left"
+      className="group flex flex-col justify-between bg-white dark:bg-[#2A2A2A] border-2 border-[#C0C0C0]/60 dark:border-neutral-700 transition-all duration-500 hover:border-accent hover:shadow-[0_12px_32px_rgba(42,42,42,0.12)] dark:hover:shadow-[0_12px_32px_rgba(225,6,0,0.15)] overflow-hidden cursor-pointer text-left"
     >
       <div>
         {/* Visual Thumbnail */}
-        <div className="relative w-full aspect-[16/10] overflow-hidden bg-neutral-200 dark:bg-neutral-900 border-b border-neutral-200 dark:border-neutral-900">
+        <div className="relative w-full aspect-[16/10] overflow-hidden bg-neutral-200 dark:bg-neutral-900 border-b border-[#C0C0C0]/40 dark:border-neutral-800">
           {project.image && !imgError ? (
             <Image
               src={project.image}
@@ -66,10 +66,12 @@ function ProjectCard({
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 opacity-60 group-hover:opacity-30 transition-opacity duration-500" />
 
           {/* Top-Left Category Tag */}
-          <div className="absolute top-3.5 left-3.5 z-10">
+          <div className="absolute top-3.5 left-3.5 z-10 flex items-center gap-1.5">
             <span
               className={`${
-                isLime ? "bg-accent text-black" : "bg-cyan-400 text-black"
+                isImplementation
+                  ? "bg-[#E10600] text-white"
+                  : "bg-[#C0C0C0] text-[#2A2A2A] border border-[#2A2A2A]/20"
               } font-mono font-black text-[9px] uppercase tracking-[0.2em] px-2.5 py-1 shadow-sm`}
             >
               {project.category}
@@ -85,17 +87,9 @@ function ProjectCard({
               </span>
             ) : (
               <span
-                className={`inline-flex items-center gap-1.5 font-mono text-[9px] font-black uppercase tracking-wider px-2.5 py-1 ${
-                  isLime
-                    ? "bg-accent/15 text-accent border-accent/40"
-                    : "bg-cyan-500/15 text-cyan-400 border-cyan-500/40"
-                } border backdrop-blur-md shadow-sm`}
+                className="inline-flex items-center gap-1.5 font-mono text-[9px] font-black uppercase tracking-wider px-2.5 py-1 bg-accent/15 text-accent border border-accent/40 backdrop-blur-md shadow-sm"
               >
-                <span
-                  className={`w-1.5 h-1.5 rounded-full ${
-                    isLime ? "bg-accent" : "bg-cyan-400"
-                  } animate-pulse`}
-                />
+                <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
                 LIVE SITE
               </span>
             )}
@@ -105,16 +99,12 @@ function ProjectCard({
         {/* Card Content Area */}
         <div className="p-5 sm:p-6 flex flex-col">
           <div className="flex justify-between items-start mb-2.5">
-            <h3
-              className={`font-sans font-black text-xl sm:text-2xl leading-tight tracking-tight uppercase text-black dark:text-white ${
-                isLime ? "group-hover:text-accent" : "group-hover:text-cyan-400"
-              } transition-colors duration-300`}
-            >
+            <h3 className="font-sans font-black text-xl sm:text-2xl leading-tight tracking-tight uppercase text-[#2A2A2A] dark:text-white group-hover:text-accent transition-colors duration-300">
               {project.title}
             </h3>
           </div>
 
-          <p className="font-sans text-[13px] text-neutral-600 dark:text-neutral-400 leading-relaxed font-normal mb-5 line-clamp-3">
+          <p className="font-sans text-[13px] text-[#2A2A2A]/80 dark:text-[#C0C0C0] leading-relaxed font-normal mb-5 line-clamp-3">
             {project.description}
           </p>
 
@@ -123,7 +113,7 @@ function ProjectCard({
             {project.technologies.slice(0, 4).map((tech) => (
               <span
                 key={tech}
-                className="font-mono text-[9px] font-semibold text-neutral-600 dark:text-neutral-400 bg-neutral-100 dark:bg-neutral-900/90 border border-neutral-200 dark:border-neutral-800/80 px-2 py-0.5 uppercase tracking-wide group-hover:border-accent/30 transition-colors duration-300"
+                className="font-mono text-[9px] font-semibold text-[#2A2A2A] dark:text-[#C0C0C0] bg-[#EAEAEF] dark:bg-[#1E1E20] border border-[#C0C0C0]/60 dark:border-neutral-700 px-2 py-0.5 uppercase tracking-wide group-hover:border-accent/40 transition-colors duration-300"
               >
                 {tech}
               </span>
@@ -138,19 +128,15 @@ function ProjectCard({
       </div>
 
       {/* Card Footer Bar */}
-      <div className="px-5 sm:px-6 py-3.5 border-t border-neutral-200 dark:border-neutral-900 bg-neutral-100/40 dark:bg-neutral-950/40 flex justify-between items-center group-hover:border-accent/30 transition-colors duration-300">
-        <span className="font-mono text-[10px] font-bold text-neutral-400 dark:text-neutral-500 tracking-widest uppercase">
+      <div className="px-5 sm:px-6 py-3.5 border-t border-[#C0C0C0]/40 dark:border-neutral-700 bg-[#EAEAEF]/50 dark:bg-[#1E1E20]/60 flex justify-between items-center group-hover:border-accent/40 transition-colors duration-300">
+        <span className="font-mono text-[10px] font-bold text-[#2A2A2A]/70 dark:text-[#C0C0C0] tracking-widest uppercase">
           {project.year} • {isGithub ? "REPOSITORY" : "PRODUCTION"}
         </span>
 
         <div className="flex items-center gap-1.5 font-mono text-[10px] font-bold tracking-wider uppercase text-neutral-500 dark:text-neutral-400 group-hover:text-black dark:group-hover:text-white transition-colors duration-200">
           <span>PREVIEW</span>
           <div
-            className={`w-6 h-6 flex items-center justify-center rounded-none bg-neutral-200 dark:bg-neutral-800 ${
-              isLime
-                ? "group-hover:bg-accent group-hover:text-black"
-                : "group-hover:bg-cyan-400 group-hover:text-black"
-            } transition-all duration-300`}
+            className="w-6 h-6 flex items-center justify-center rounded-none bg-[#2A2A2A] text-white dark:bg-[#C0C0C0] dark:text-[#2A2A2A] group-hover:bg-accent group-hover:text-white transition-all duration-300"
           >
             <ArrowUpRight
               size={13}
@@ -165,18 +151,24 @@ function ProjectCard({
 }
 
 export default function ProjectsSection() {
-  const [activeCategory, setActiveCategory] = useState("ALL PROJECTS");
+  const [activeSectionFilter, setActiveSectionFilter] = useState<"ALL" | "IMPLEMENTATION" | "IDEA">("ALL");
   const [previewProject, setPreviewProject] = useState<Project | null>(null);
 
-  const categories = useMemo(() => {
-    const cats = Array.from(new Set(projects.map((p) => p.category)));
-    return ["ALL PROJECTS", ...cats];
-  }, []);
+  const implementationProjects = useMemo(
+    () => projects.filter((p) => p.section === "IMPLEMENTATION"),
+    []
+  );
 
-  const filteredProjects = useMemo(() => {
-    if (activeCategory === "ALL PROJECTS") return projects;
-    return projects.filter((p) => p.category === activeCategory);
-  }, [activeCategory]);
+  const ideaProjects = useMemo(
+    () => projects.filter((p) => p.section === "IDEA"),
+    []
+  );
+
+  const filterTabs = [
+    { id: "ALL" as const, label: "ALL PROJECTS", count: projects.length },
+    { id: "IMPLEMENTATION" as const, label: "IMPLEMENTATION FOCUSED", count: implementationProjects.length },
+    { id: "IDEA" as const, label: "IDEAS", count: ideaProjects.length },
+  ];
 
   return (
     <section
@@ -217,35 +209,39 @@ export default function ProjectsSection() {
             </p>
           </div>
 
-          {/* Category Filter Tabs */}
+          {/* Section Filter Tabs */}
           <div className="mt-8 sm:mt-12 overflow-x-auto scrollbar-none pb-2 border-b border-neutral-200 dark:border-neutral-900">
             <div className="flex items-center gap-2 min-w-max">
-              {categories.map((cat) => {
-                const count =
-                  cat === "ALL PROJECTS"
-                    ? projects.length
-                    : projects.filter((p) => p.category === cat).length;
-                const isActive = activeCategory === cat;
+              {filterTabs.map((tab) => {
+                const isActive = activeSectionFilter === tab.id;
+                const activeStyle =
+                  tab.id === "IMPLEMENTATION"
+                    ? "bg-[#E10600] text-white font-black shadow-sm"
+                    : tab.id === "IDEA"
+                    ? "bg-[#C0C0C0] text-[#2A2A2A] font-black shadow-sm border border-[#2A2A2A]/20"
+                    : "bg-[#2A2A2A] text-white font-black shadow-sm";
 
                 return (
                   <button
-                    key={cat}
-                    onClick={() => setActiveCategory(cat)}
-                    className={`font-mono text-[10px] uppercase tracking-wider px-3.5 py-2 transition-all cursor-pointer flex items-center gap-1.5 ${
+                    key={tab.id}
+                    onClick={() => setActiveSectionFilter(tab.id)}
+                    className={`font-mono text-[10px] uppercase tracking-wider px-3.5 py-2 transition-all cursor-pointer flex items-center gap-2 ${
                       isActive
-                        ? "bg-accent text-black font-black shadow-sm"
-                        : "bg-neutral-100/80 dark:bg-neutral-900/60 text-neutral-500 hover:text-black dark:hover:text-white border border-neutral-200/60 dark:border-neutral-800/60"
+                        ? activeStyle
+                        : "bg-white dark:bg-[#2A2A2A] text-[#2A2A2A] dark:text-[#C0C0C0] border border-[#C0C0C0]/60 dark:border-neutral-700 hover:border-accent"
                     }`}
                   >
-                    <span>{cat}</span>
+                    <span>{tab.label}</span>
                     <span
-                      className={`text-[8px] font-bold px-1.5 py-0.2 ${
+                      className={`text-[8px] font-bold px-1.5 py-0.5 ${
                         isActive
-                          ? "bg-black/20 text-black"
-                          : "bg-neutral-200 dark:bg-neutral-800 text-neutral-400"
+                          ? tab.id === "IDEA"
+                            ? "bg-[#2A2A2A]/20 text-[#2A2A2A]"
+                            : "bg-white/20 text-white"
+                          : "bg-[#EAEAEF] dark:bg-[#1C1C1E] text-[#2A2A2A] dark:text-[#C0C0C0]"
                       }`}
                     >
-                      {count}
+                      {tab.count}
                     </span>
                   </button>
                 );
@@ -254,22 +250,74 @@ export default function ProjectsSection() {
           </div>
         </div>
 
-        {/* Projects Responsive Grid (Spacious, clean gap-6 / gap-8) */}
-        <motion.div
-          layout
-          transition={{ type: "spring", stiffness: 350, damping: 35 }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
-        >
-          <AnimatePresence mode="popLayout" initial={false}>
-            {filteredProjects.map((project) => (
-              <ProjectCard
-                key={project.title}
-                project={project}
-                onSelect={(p) => setPreviewProject(p)}
-              />
-            ))}
-          </AnimatePresence>
-        </motion.div>
+        {/* Dynamic Project Sections */}
+        <div className="space-y-16 sm:space-y-20">
+          {/* Section 1: Implementation Focused */}
+          {(activeSectionFilter === "ALL" || activeSectionFilter === "IMPLEMENTATION") && (
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+            >
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between mb-8 pb-3 border-b border-neutral-200 dark:border-neutral-900 gap-2">
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-xs font-black px-2.5 py-1 bg-[#E10600] text-white uppercase tracking-wider">
+                    01 / IMPLEMENTATION FOCUSED
+                  </span>
+                  <h4 className="font-sans font-black text-xl sm:text-2xl text-black dark:text-white uppercase tracking-tight">
+                    SYSTEM ARCHITECTURE & PRODUCTION ENGINEERING
+                  </h4>
+                </div>
+                <span className="font-mono text-[10px] text-neutral-400 uppercase tracking-widest">
+                  {implementationProjects.length} PLATFORMS
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                {implementationProjects.map((project) => (
+                  <ProjectCard
+                    key={project.title}
+                    project={project}
+                    onSelect={(p) => setPreviewProject(p)}
+                  />
+                ))}
+              </div>
+            </motion.div>
+          )}
+
+          {/* Section 2: Ideas */}
+          {(activeSectionFilter === "ALL" || activeSectionFilter === "IDEA") && (
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+            >
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between mb-8 pb-3 border-b border-neutral-200 dark:border-neutral-900 gap-2">
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-xs font-black px-2.5 py-1 bg-[#C0C0C0] text-black uppercase tracking-wider">
+                    02 / IDEAS
+                  </span>
+                  <h4 className="font-sans font-black text-xl sm:text-2xl text-black dark:text-white uppercase tracking-tight">
+                    PRODUCT CONCEPTS & INNOVATION
+                  </h4>
+                </div>
+                <span className="font-mono text-[10px] text-neutral-400 uppercase tracking-widest">
+                  {ideaProjects.length} PLATFORMS
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                {ideaProjects.map((project) => (
+                  <ProjectCard
+                    key={project.title}
+                    project={project}
+                    onSelect={(p) => setPreviewProject(p)}
+                  />
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </div>
       </div>
 
       {/* In-Page Interactive Live Project Preview Modal */}

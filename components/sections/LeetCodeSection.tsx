@@ -744,15 +744,15 @@ export default function LeetCodeSection() {
             {/* Option 1: Laser Seam Divider (Visible on desktop when ALL platforms are shown) */}
             {activeTab === "all" && (
               <div className="hidden lg:flex absolute left-1/2 top-0 bottom-0 -translate-x-1/2 flex-col items-center justify-between pointer-events-none z-20">
-                <div className="w-2 h-2 rounded-full bg-accent shadow-[0_0_10px_#C3E41D]" />
-                <div className="w-[2px] h-full bg-gradient-to-b from-accent via-cyan-400 to-accent opacity-80 shadow-[0_0_12px_rgba(0,229,255,0.6)]" />
+                <div className="w-2 h-2 rounded-full bg-accent shadow-[0_0_10px_#E10600]" />
+                <div className="w-[2px] h-full bg-gradient-to-b from-accent via-[#C0C0C0] to-accent opacity-80 shadow-[0_0_12px_rgba(225,6,0,0.5)]" />
                 <div className="absolute top-1/2 -translate-y-1/2 px-3 py-1 bg-black/90 dark:bg-black border border-neutral-700/80 backdrop-blur-md font-mono text-[8px] font-black tracking-[0.25em] text-white flex items-center gap-1.5 shadow-[0_0_20px_rgba(0,0,0,0.8)]">
                   <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
                   <span className="text-neutral-300">DUAL</span>
-                  <span className="text-cyan-400">ARENA</span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
+                  <span className="text-[#C0C0C0]">ARENA</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#C0C0C0] animate-pulse" />
                 </div>
-                <div className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_10px_#00E5FF]" />
+                <div className="w-2 h-2 rounded-full bg-[#C0C0C0] shadow-[0_0_10px_#C0C0C0]" />
               </div>
             )}
 

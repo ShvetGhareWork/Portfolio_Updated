@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Github, Linkedin, FileText } from "lucide-react";
+import { useResumeModal } from "@/components/ResumeModalProvider";
 
 const sections = [
     { id: "hero", label: "HOME" },
@@ -18,6 +19,7 @@ const sections = [
 
 export default function Sidebar() {
     const [activeSectionId, setActiveSectionId] = useState("hero");
+    const { openResumeModal } = useResumeModal();
 
     useEffect(() => {
         const observer = new IntersectionObserver(
@@ -44,8 +46,8 @@ export default function Sidebar() {
             aria-label="Section navigation"
             className="hidden md:flex fixed left-0 top-0 bottom-0 w-16 z-40
                        flex-col items-center py-8
-                       border-r border-neutral-100 dark:border-neutral-900
-                       bg-white/90 dark:bg-black/90 backdrop-blur-md
+                       border-r border-[#C0C0C0]/50 dark:border-neutral-800
+                       bg-[#EAEAEF]/90 dark:bg-[#212124]/90 backdrop-blur-md
                        transition-colors duration-700"
         >
             {/* ── Rotating section label ──
@@ -64,7 +66,7 @@ export default function Sidebar() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -10 }}
                         transition={{ duration: 0.25, ease: "easeInOut" }}
-                        className="font-mono text-[9px] font-black tracking-[0.45em] text-[#BFFF00] uppercase whitespace-nowrap"
+                        className="font-mono text-[9px] font-black tracking-[0.45em] text-[#2A2A2A] dark:text-[#C0C0C0] uppercase whitespace-nowrap"
                     >
                         {activeLabel}
                     </motion.span>
@@ -89,23 +91,23 @@ export default function Sidebar() {
                             <motion.div
                                 animate={{
                                     scale: isActive ? 1.6 : 1,
-                                    backgroundColor: isActive ? "#BFFF00" : "transparent",
-                                    borderColor: isActive ? "#BFFF00" : "#71717a",
+                                    backgroundColor: isActive ? "#E10600" : "rgba(0, 0, 0, 0)",
+                                    borderColor: isActive ? "#E10600" : "#C0C0C0",
                                 }}
                                 transition={{ duration: 0.2 }}
                                 className="w-1.5 h-1.5 rounded-full border"
-                                style={{ borderColor: isActive ? "#BFFF00" : undefined }}
+                                style={{ borderColor: isActive ? "#E10600" : "#C0C0C0" }}
                             />
 
                             {/* Tooltip — outside sidebar, never clipped */}
                             <span
                                 className="pointer-events-none absolute left-full ml-3
                                            font-mono text-[9px] font-black tracking-[0.18em] uppercase
-                                           text-[#BFFF00] bg-black dark:bg-neutral-950
+                                           text-[#C0C0C0] bg-[#2A2A2A]
                                            px-2 py-1 rounded-sm whitespace-nowrap
                                            opacity-0 group-hover:opacity-100
                                            translate-x-1 group-hover:translate-x-0
-                                           transition-all duration-150"
+                                           transition-all duration-150 border border-[#C0C0C0]/30"
                             >
                                 {label}
                             </span>
@@ -116,8 +118,28 @@ export default function Sidebar() {
 
             {/* ── Social icons ── */}
             <div className="mt-auto flex flex-col items-center gap-4 pt-4">
+                <button
+                    type="button"
+                    onClick={openResumeModal}
+                    aria-label="View Resume"
+                    className="group relative flex items-center justify-center w-8 h-8
+                               text-[#2A2A2A] dark:text-[#C0C0C0] hover:text-[#E10600] transition-colors duration-200"
+                >
+                    <FileText size={16} strokeWidth={1.5} />
+                    <span
+                        className="pointer-events-none absolute left-full ml-3
+                                   font-mono text-[9px] font-black tracking-[0.18em] uppercase
+                                   text-[#C0C0C0] bg-[#2A2A2A] border border-[#C0C0C0]/30
+                                   px-2 py-1 rounded-sm whitespace-nowrap
+                                   opacity-0 group-hover:opacity-100
+                                   translate-x-1 group-hover:translate-x-0
+                                   transition-all duration-150"
+                    >
+                        RESUME
+                    </span>
+                </button>
+
                 {[
-                    { href: "/Shvet_Resume.pdf", icon: FileText, label: "RESUME" },
                     { href: "https://github.com/ShvetGhareWork", icon: Github, label: "GITHUB" },
                     { href: "https://www.linkedin.com/in/shvetghare1234", icon: Linkedin, label: "LINKEDIN" },
                 ].map(({ href, icon: Icon, label }) => (
@@ -128,14 +150,14 @@ export default function Sidebar() {
                         rel="noopener noreferrer"
                         aria-label={label}
                         className="group relative flex items-center justify-center w-8 h-8
-                                   text-neutral-400 hover:text-[#BFFF00] transition-colors duration-200"
+                                   text-[#2A2A2A] dark:text-[#C0C0C0] hover:text-[#E10600] transition-colors duration-200"
                     >
                         <Icon size={16} strokeWidth={1.5} />
 
                         <span
                             className="pointer-events-none absolute left-full ml-3
                                        font-mono text-[9px] font-black tracking-[0.18em] uppercase
-                                       text-[#BFFF00] bg-black dark:bg-neutral-950
+                                       text-[#C0C0C0] bg-[#2A2A2A] border border-[#C0C0C0]/30
                                        px-2 py-1 rounded-sm whitespace-nowrap
                                        opacity-0 group-hover:opacity-100
                                        translate-x-1 group-hover:translate-x-0

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Github, Linkedin, FileText, CheckCircle, AlertCircle } from "lucide-react";
+import { useResumeModal } from "@/components/ResumeModalProvider";
 
 const socials = [
     { icon: Github, label: "GITHUB", href: "https://github.com/ShvetGhareWork" },
@@ -11,6 +12,7 @@ const socials = [
 ];
 
 export default function ContactSection() {
+    const { openResumeModal } = useResumeModal();
     const [formState, setFormState] = useState({ name: "", email: "", message: "" });
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitted, setSubmitted] = useState(false);
@@ -92,7 +94,7 @@ export default function ContactSection() {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.7 }}
-                            className="font-sans font-black leading-[0.88] tracking-tighter uppercase text-black dark:text-[#BFFF00] mb-6
+                            className="font-sans font-black leading-[0.88] tracking-tighter uppercase text-black dark:text-[#E10600] mb-6
                                        text-[clamp(2.4rem,10vw,6.5rem)]"
                         >
                             LET&apos;S<br />WORK<br />TOGETHER
@@ -111,30 +113,55 @@ export default function ContactSection() {
 
                         {/* Social cards — always 3-up on any width */}
                         <div className="grid grid-cols-3 gap-3 sm:gap-4">
-                            {socials.map(({ icon: Icon, label, href }, i) => (
-                                <motion.a
-                                    key={label}
-                                    href={href}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    initial={{ opacity: 0, y: 16 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ delay: 0.1 * i, duration: 0.5 }}
-                                    className="group flex flex-col items-center justify-center gap-2 py-4 sm:py-5 px-2
-                                               border border-neutral-200 dark:border-neutral-800
-                                               hover:border-[#BFFF00] hover:bg-neutral-50 dark:hover:bg-neutral-950
-                                               transition-all duration-200"
-                                >
-                                    <Icon
-                                        size={18}
-                                        className="text-neutral-400 group-hover:text-[#BFFF00] transition-colors"
-                                    />
-                                    <span className="font-mono text-[8px] sm:text-[9px] font-black tracking-[0.15em] text-neutral-500 dark:text-neutral-400 group-hover:text-[#BFFF00] transition-colors">
-                                        {label}
-                                    </span>
-                                </motion.a>
-                            ))}
+                            {socials.map(({ icon: Icon, label, href }, i) => {
+                                if (label === "RESUME") {
+                                    return (
+                                        <motion.button
+                                            key={label}
+                                            type="button"
+                                            onClick={openResumeModal}
+                                            initial={{ opacity: 0, y: 16 }}
+                                            whileInView={{ opacity: 1, y: 0 }}
+                                            viewport={{ once: true }}
+                                            transition={{ delay: 0.1 * i, duration: 0.5 }}
+                                            className="group flex flex-col items-center justify-center gap-2 py-4 sm:py-5 px-2
+                                                       border border-[#C0C0C0]/60 dark:border-neutral-700 bg-white dark:bg-[#2A2A2A]
+                                                       hover:border-[#E10600] transition-all duration-200 cursor-pointer shadow-sm"
+                                        >
+                                            <Icon
+                                                size={18}
+                                                className="text-[#2A2A2A] dark:text-[#C0C0C0] group-hover:text-[#E10600] transition-colors"
+                                            />
+                                            <span className="font-mono text-[8px] sm:text-[9px] font-black tracking-[0.15em] text-[#2A2A2A] dark:text-[#C0C0C0] group-hover:text-[#E10600] transition-colors">
+                                                {label}
+                                            </span>
+                                        </motion.button>
+                                    );
+                                }
+                                return (
+                                    <motion.a
+                                        key={label}
+                                        href={href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        initial={{ opacity: 0, y: 16 }}
+                                        whileInView={{ opacity: 1, y: 0 }}
+                                        viewport={{ once: true }}
+                                        transition={{ delay: 0.1 * i, duration: 0.5 }}
+                                        className="group flex flex-col items-center justify-center gap-2 py-4 sm:py-5 px-2
+                                                   border border-[#C0C0C0]/60 dark:border-neutral-700 bg-white dark:bg-[#2A2A2A]
+                                                   hover:border-[#E10600] transition-all duration-200 shadow-sm"
+                                    >
+                                        <Icon
+                                            size={18}
+                                            className="text-[#2A2A2A] dark:text-[#C0C0C0] group-hover:text-[#E10600] transition-colors"
+                                        />
+                                        <span className="font-mono text-[8px] sm:text-[9px] font-black tracking-[0.15em] text-[#2A2A2A] dark:text-[#C0C0C0] group-hover:text-[#E10600] transition-colors">
+                                                {label}
+                                        </span>
+                                    </motion.a>
+                                );
+                            })}
                         </div>
 
                         {/* Direct email line */}
@@ -143,12 +170,12 @@ export default function ContactSection() {
                             whileInView={{ opacity: 1 }}
                             viewport={{ once: true }}
                             transition={{ delay: 0.5 }}
-                            className="mt-6 font-mono text-[10px] tracking-[0.15em] text-neutral-400"
+                            className="mt-6 font-mono text-[10px] tracking-[0.15em] text-[#2A2A2A]/70 dark:text-[#C0C0C0]"
                         >
                             OR EMAIL DIRECTLY:{" "}
                             <a
                                 href="mailto:shvetgharework@gmail.com"
-                                className="text-black dark:text-white hover:text-[#BFFF00] dark:hover:text-[#BFFF00] transition-colors underline underline-offset-4"
+                                className="text-[#2A2A2A] dark:text-white hover:text-[#E10600] dark:hover:text-[#E10600] transition-colors underline underline-offset-4 font-bold"
                             >
                                 shvetgharework@gmail.com
                             </a>
@@ -161,14 +188,14 @@ export default function ContactSection() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: 0.2, duration: 0.7 }}
-                        className="lg:col-span-7 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-900
-                                   p-6 sm:p-8 md:p-10"
+                        className="lg:col-span-7 bg-white dark:bg-[#2A2A2A] border-2 border-[#C0C0C0]/60 dark:border-neutral-700
+                                   p-6 sm:p-8 md:p-10 shadow-lg"
                     >
                         {submitted ? (
                             /* ── Success state ── */
                             <div className="flex flex-col items-center justify-center text-center py-16 gap-4">
-                                <div className="w-14 h-14 rounded-full bg-[#BFFF00] flex items-center justify-center">
-                                    <CheckCircle size={28} className="text-black" />
+                                <div className="w-14 h-14 rounded-full bg-[#E10600] flex items-center justify-center">
+                                    <CheckCircle size={28} className="text-white" />
                                 </div>
                                 <h3 className="font-sans font-black text-2xl sm:text-3xl uppercase tracking-tighter">
                                     Message Sent
@@ -178,7 +205,7 @@ export default function ContactSection() {
                                 </p>
                                 <button
                                     onClick={() => setSubmitted(false)}
-                                    className="mt-4 bg-[#BFFF00] text-black font-mono font-black text-[10px] tracking-[0.2em] px-10 py-4 uppercase
+                                    className="mt-4 bg-[#E10600] text-white font-mono font-black text-[10px] tracking-[0.2em] px-10 py-4 uppercase
                                                transition-all hover:translate-x-[3px] hover:-translate-y-[3px]
                                                hover:shadow-[6px_6px_0_0_#000] dark:hover:shadow-[6px_6px_0_0_#fff]"
                                 >
@@ -191,7 +218,7 @@ export default function ContactSection() {
 
                                 {/* Name */}
                                 <div className="flex flex-col gap-1.5">
-                                    <label className="font-mono text-[9px] font-black tracking-[0.25em] uppercase text-neutral-400 dark:text-neutral-600">
+                                    <label className="font-mono text-[9px] font-black tracking-[0.25em] uppercase text-[#2A2A2A] dark:text-[#C0C0C0]">
                                         NAME
                                     </label>
                                     <input
@@ -200,16 +227,16 @@ export default function ContactSection() {
                                         placeholder="Your name"
                                         value={formState.name}
                                         onChange={e => setFormState({ ...formState, name: e.target.value })}
-                                        className="w-full bg-white dark:bg-black border border-neutral-200 dark:border-neutral-800
-                                                   p-3.5 font-sans text-sm
-                                                   focus:border-[#BFFF00] outline-none transition-colors
-                                                   placeholder:text-neutral-300 dark:placeholder:text-neutral-700"
+                                        className="w-full bg-[#EAEAEF]/70 dark:bg-[#1E1E20] border border-[#C0C0C0]/60 dark:border-neutral-700
+                                                   p-3.5 font-sans text-sm text-[#2A2A2A] dark:text-[#C0C0C0]
+                                                   focus:border-[#E10600] outline-none transition-colors
+                                                   placeholder:text-[#2A2A2A]/40 dark:placeholder:text-[#C0C0C0]/40"
                                     />
                                 </div>
 
                                 {/* Email */}
                                 <div className="flex flex-col gap-1.5">
-                                    <label className="font-mono text-[9px] font-black tracking-[0.25em] uppercase text-neutral-400 dark:text-neutral-600">
+                                    <label className="font-mono text-[9px] font-black tracking-[0.25em] uppercase text-[#2A2A2A] dark:text-[#C0C0C0]">
                                         EMAIL
                                     </label>
                                     <input
@@ -218,16 +245,16 @@ export default function ContactSection() {
                                         placeholder="you@example.com"
                                         value={formState.email}
                                         onChange={e => setFormState({ ...formState, email: e.target.value })}
-                                        className="w-full bg-white dark:bg-black border border-neutral-200 dark:border-neutral-800
-                                                   p-3.5 font-sans text-sm
-                                                   focus:border-[#BFFF00] outline-none transition-colors
-                                                   placeholder:text-neutral-300 dark:placeholder:text-neutral-700"
+                                        className="w-full bg-[#EAEAEF]/70 dark:bg-[#1E1E20] border border-[#C0C0C0]/60 dark:border-neutral-700
+                                                   p-3.5 font-sans text-sm text-[#2A2A2A] dark:text-[#C0C0C0]
+                                                   focus:border-[#E10600] outline-none transition-colors
+                                                   placeholder:text-[#2A2A2A]/40 dark:placeholder:text-[#C0C0C0]/40"
                                     />
                                 </div>
 
                                 {/* Message */}
                                 <div className="flex flex-col gap-1.5">
-                                    <label className="font-mono text-[9px] font-black tracking-[0.25em] uppercase text-neutral-400 dark:text-neutral-600">
+                                    <label className="font-mono text-[9px] font-black tracking-[0.25em] uppercase text-[#2A2A2A] dark:text-[#C0C0C0]">
                                         MESSAGE
                                     </label>
                                     <textarea
@@ -236,10 +263,10 @@ export default function ContactSection() {
                                         placeholder="Project details or collaboration ideas..."
                                         value={formState.message}
                                         onChange={e => setFormState({ ...formState, message: e.target.value })}
-                                        className="w-full bg-white dark:bg-black border border-neutral-200 dark:border-neutral-800
-                                                   p-3.5 font-sans text-sm
-                                                   focus:border-[#BFFF00] outline-none resize-none transition-colors
-                                                   placeholder:text-neutral-300 dark:placeholder:text-neutral-700"
+                                        className="w-full bg-[#EAEAEF]/70 dark:bg-[#1E1E20] border border-[#C0C0C0]/60 dark:border-neutral-700
+                                                   p-3.5 font-sans text-sm text-[#2A2A2A] dark:text-[#C0C0C0]
+                                                   focus:border-[#E10600] outline-none resize-none transition-colors
+                                                   placeholder:text-[#2A2A2A]/40 dark:placeholder:text-[#C0C0C0]/40"
                                     />
                                 </div>
 
@@ -259,7 +286,7 @@ export default function ContactSection() {
                                 <button
                                     type="submit"
                                     disabled={isSubmitting}
-                                    className="self-start bg-[#BFFF00] text-black font-mono font-black text-[10px] tracking-[0.2em] uppercase
+                                    className="self-start bg-[#E10600] text-white font-mono font-black text-[10px] tracking-[0.2em] uppercase
                                                px-10 py-4 sm:px-14 sm:py-5
                                                transition-all duration-150
                                                hover:translate-x-[3px] hover:-translate-y-[3px]
@@ -278,7 +305,7 @@ export default function ContactSection() {
             <div className="relative z-10 max-w-7xl mx-auto mt-24 sm:mt-32 pt-8 border-t border-neutral-200 dark:border-neutral-900
                             flex flex-col sm:flex-row justify-between items-center gap-6">
                 <div className="flex flex-col items-center sm:items-start gap-0.5">
-                    <span className="font-sans font-black text-xl tracking-tighter uppercase text-[#BFFF00]">
+                    <span className="font-sans font-black text-xl tracking-tighter uppercase text-[#E10600]">
                         SIMPLISTIC
                     </span>
                     <span className="font-mono text-[9px] text-neutral-400 uppercase tracking-[0.35em]">
@@ -289,9 +316,10 @@ export default function ContactSection() {
                     DESIGNED &amp; BUILT WITH PRECISION
                 </p>
                 <div className="flex gap-8 font-mono text-[9px] font-black tracking-[0.2em] text-neutral-400">
-                    <a href="https://github.com/ShvetGhareWork" className="hover:text-[#BFFF00] transition-colors">GITHUB</a>
-                    <a href="https://www.linkedin.com/in/shvetghare1234" className="hover:text-[#BFFF00] transition-colors">LINKEDIN</a>
-                    <a href="mailto:shvetgharework@gmail.com" className="hover:text-[#BFFF00] transition-colors">EMAIL</a>
+                    <button type="button" onClick={openResumeModal} className="hover:text-[#E10600] transition-colors uppercase cursor-pointer">RESUME</button>
+                    <a href="https://github.com/ShvetGhareWork" className="hover:text-[#E10600] transition-colors">GITHUB</a>
+                    <a href="https://www.linkedin.com/in/shvetghare1234" className="hover:text-[#E10600] transition-colors">LINKEDIN</a>
+                    <a href="mailto:shvetgharework@gmail.com" className="hover:text-[#E10600] transition-colors">EMAIL</a>
                 </div>
             </div>
         </section>

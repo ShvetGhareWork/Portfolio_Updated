@@ -1,20 +1,20 @@
-# Shvet Ghare — Portfolio 2026
+# Shvet Ghare - Portfolio 2026
 
 A high-performance, minimalist brutalist portfolio designed and built with **Next.js**, **TypeScript**, and **Tailwind CSS**. This repository showcases my engineering journey, specialized projects, and technical expertise in AI, Web3, and Full-Stack Development.
 
 ---
 
-## ⚡ Key Features
+## Key Features
 
-- **🚀 Smooth Motion & Navigation**: Integrated with **Lenis** for momentum-based global smooth scrolling and **Framer Motion** for elegant, performance-oriented layout transitions.
-- **🌗 Smart Dark Mode**: Custom theme provider with local storage persistence and mount-safe hydration, ensuring a seamless user experience.
-- **📱 Responsive Brutalist Design**: A unique "Monolith" aesthetic optimized across all device classes—from wide desktops to small-screen mobiles.
-- **🛠️ Specialized Data Layer**: Centralized data management via `lib/data.ts` for rapid updates to projects, skills, and academic history.
-- **📄 Professional Assets**: Integrated resume download system and direct connectivity to LinkedIn and GitHub.
+- **Smooth Motion & Navigation**: Integrated with **Lenis** for momentum-based global smooth scrolling and **Framer Motion** for elegant, performance-oriented layout transitions.
+- **Smart Dark Mode**: Custom theme provider with local storage persistence and mount-safe hydration, ensuring a seamless user experience.
+- **Responsive Brutalist Design**: A unique "Monolith" aesthetic optimized across all device classes - from wide desktops to small-screen mobiles.
+- **Specialized Data Layer**: Centralized data management via `lib/data.ts` for rapid updates to projects, skills, and academic history.
+- **Professional Assets**: Integrated resume download system and direct connectivity to LinkedIn and GitHub.
 
 ---
 
-## 🛠️ Technology Stack
+## Technology Stack
 
 - **Framework**: [Next.js 15 (App Router)](https://nextjs.org/)
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
@@ -25,16 +25,17 @@ A high-performance, minimalist brutalist portfolio designed and built with **Nex
 
 ---
 
-## 📂 Project Highlights
+## Project Highlights
 
-1.  **EduAble**: Specially-abled learning platform featuring an automated FFmpeg (n8n) captioning pipeline.
-2.  **CareerPath-AI**: Demand-driven AI career profiling system mapping real-time industry trends to user traits.
-3.  **OpenGuild**: Social Web3 project engine with a token-based economy and Socket.IO real-time features.
-4.  **LuxeVault**: AI-enhanced E-commerce with 8 specialized Gemini-powered intent-detection modules.
+1. **Self-Healing Microservices**: Autonomous Kubernetes cluster with fault injection and self-recovery.
+2. **Ticketizer**: High-concurrency ticket reservation engine with Redis Lua atomic locks.
+3. **Atlas**: Distributed multi-region state machine with Raft consensus.
+4. **ZeroGrid**: Edge-native serverless compute router.
+5. **EduAble**: Specially-abled learning platform featuring an automated FFmpeg captioning pipeline.
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 First, install the dependencies:
 
@@ -49,24 +50,3 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
----
-
-## 🎓 Education & Stats
-
-- **SGPA**: 9.39 (Top 5-10% of cohort)
-- **Degree**: Bachelor of Engineering — Computer Engineering
-- **Institution**: Universal College of Engineering, Mumbai
-- **Certifications**: AWS Certified Solutions Architect, MERN Stack, React Professional.
-
----
-
-## 🤝 Contact
-
-- **LinkedIn**: [shvetghare1234](https://www.linkedin.com/in/shvetghare1234)
-- **GitHub**: [ShvetGhareWork](https://github.com/ShvetGhareWork)
-- **Portfolio**: [edu-able.vercel.app](https://edu-able.vercel.app/)
-
----
-
-*Designed & Developed with absolute focus on performance and minimal aesthetics. © 2026 Shvet Ghare*

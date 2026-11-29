@@ -66,6 +66,7 @@ export const metadata: Metadata = {
 
 
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { ResumeModalProvider } from "@/components/ResumeModalProvider";
 import SmoothScroll from "@/components/SmoothScroll";
 
 export default function RootLayout({
@@ -77,9 +78,11 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${firaCode.variable} ${outfit.variable} ${inter.variable} ${plusJakartaSans.variable} ${fontLogo.variable}`}>
         <ThemeProvider>
-          <SmoothScroll>
-            {children}
-          </SmoothScroll>
+          <ResumeModalProvider>
+            <SmoothScroll>
+              {children}
+            </SmoothScroll>
+          </ResumeModalProvider>
         </ThemeProvider>
       </body>
     </html>

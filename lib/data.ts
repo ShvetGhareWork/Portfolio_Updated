@@ -2,6 +2,7 @@ import type { Project, Experience, Education, Article, SkillCategory } from "./t
 
 export const projects: Project[] = [
   {
+    section: "IMPLEMENTATION",
     category: "DISTRIBUTED SYSTEMS",
     title: "Self-Healing Microservice Architecture",
     description: "Fault-tolerant microservice architecture featuring automated fault detection, health monitoring, dynamic rerouting, and self-healing mechanisms.",
@@ -9,9 +10,51 @@ export const projects: Project[] = [
     year: "2026",
     image: "/projects/self-healing.png",
     href: "https://github.com/ShvetGhareWork/Self-Healing-Microservice-Architecture",
-    theme: "lime"
+    theme: "lime",
+    idea: {
+      pitch: "An autonomous backend platform that continuously monitors microservice health and resolves cascading failures before users notice.",
+      whyItWasMade: "In distributed applications, when a downstream service fails under heavy traffic, it often triggers catastrophic cascading failures across the whole ecosystem. This was built to prove that services can autonomously recover and reroute traffic without manual intervention.",
+      problemSolved: "Eliminates unplanned service outages, reduces mean time to recovery (MTTR), and prevents single-point-of-failure bottlenecks across distributed nodes."
+    },
+    implementation: {
+      architecture: "Decoupled microservice topology using Spring Boot, Apache Kafka for event-driven telemetry, and Redis for distributed state registry.",
+      systemDesignHighlights: [
+        "Resilience4j Circuit Breaker and Rate Limiter integration with fallback routing",
+        "Kafka health-event bus to isolate failing services and trigger recovery workers",
+        "Redis-backed dynamic routing table updated in real time upon heartbeat loss",
+        "Containerized health orchestrator monitoring service telemetry and auto-restarting degraded instances"
+      ],
+      reliabilityScalability: "Designed for high fault tolerance with graceful degradation, zero cascading thread exhaustion, and sub-second failover transition times."
+    }
   },
   {
+    section: "IMPLEMENTATION",
+    category: "SYSTEMS & AI",
+    title: "Atlas",
+    description: "Event-driven microservices platform for supply chain & logistics — built with Spring Boot, Apache Kafka, Redis, and Python FastAPI. Features async order processing, AI-powered delivery prediction, JWT security, CI/CD via GitHub Actions, and Kubernetes deployment on AWS EKS.",
+    technologies: ["Spring Boot", "Apache Kafka", "Redis", "FastAPI", "Python", "Kubernetes", "AWS EKS", "JWT", "GitHub Actions"],
+    year: "2026",
+    image: "/projects/atlas.png",
+    href: "https://github.com/ShvetGhareWork/Atlas",
+    theme: "cyan",
+    idea: {
+      pitch: "An enterprise-grade logistics and supply chain engine providing continuous end-to-end package tracking and predictive delivery intelligence.",
+      whyItWasMade: "Logistics systems frequently suffer from siloed tracking data, delayed status updates, and unpredictable arrival estimates, causing massive operational friction for warehouses and delivery fleets.",
+      problemSolved: "Replaces fragmented tracking pipelines with unified real-time event streaming and AI-driven route and delay forecasting."
+    },
+    implementation: {
+      architecture: "Polyglot event-driven microservices architecture deploying Java Spring Boot for transactional logistics logic and Python FastAPI for predictive ML processing.",
+      systemDesignHighlights: [
+        "Kafka distributed message broker orchestrating status change events across warehouses, drivers, and consumers",
+        "Redis caching layer for high-frequency tracking lookups and sub-millisecond query responses",
+        "Containerized deployments managed on AWS EKS Kubernetes clusters with horizontal pod autoscaling",
+        "Automated CI/CD build and verification pipelines using GitHub Actions"
+      ],
+      reliabilityScalability: "Elastic autoscaling across Kubernetes pods, partitioned Kafka queues for parallel consumer processing, and resilient multi-service isolation."
+    }
+  },
+  {
+    section: "IMPLEMENTATION",
     category: "DISTRIBUTED SYSTEMS",
     title: "Ticketizer",
     description: "High-concurrency distributed ticket engine featuring Spring Boot, Redis Lua locks, Kafka streams, JWT auth, Razorpay payments, and inline QR generation.",
@@ -19,9 +62,25 @@ export const projects: Project[] = [
     year: "2026",
     image: "/projects/ticketizer.png",
     href: "https://github.com/ShvetGhareWork/Ticketizer",
-    theme: "cyan"
+    theme: "cyan",
+    idea: {
+      pitch: "A high-throughput ticket reservation engine built to handle high-demand flash sales without overbooking or race conditions.",
+      whyItWasMade: "During high-traffic ticketing events (concerts, transit, conventions), hundreds of users frequently try to book the exact same seat at the exact same millisecond. Traditional databases choke under this concurrency, causing double bookings and frustrated customers.",
+      problemSolved: "Guarantees absolute zero double-booking, enforces temporary reservation expiration timers, and ensures seamless, fair seat allocations."
+    },
+    implementation: {
+      architecture: "High-concurrency distributed reservation pipeline combining Spring Boot, Redis Lua atomic script execution, and Kafka asynchronous event streaming.",
+      systemDesignHighlights: [
+        "Redis Lua atomic scripts to check and lock seat availability in a single round-trip without database row contention",
+        "Kafka topic partitions to decouple high-volume payment processing and asynchronous QR generation from the write path",
+        "HMAC-SHA256 signature verification for idempotent payment webhook handling",
+        "JWT-authenticated stateless user sessions and distributed lock TTL expiration for abandoned carts"
+      ],
+      reliabilityScalability: "Handles burst traffic spikes by offloading transactional state to in-memory Redis locks, ensuring sub-15ms reservation confirmation and zero seat over-allocation."
+    }
   },
   {
+    section: "IMPLEMENTATION",
     category: "SYSTEMS & AI",
     title: "ZeroGrid",
     description: "Autonomous off-grid rescue coordination engine engineered for extreme Indian monsoons — powered by Native Android BLE 5.0 / Wi-Fi Direct P2P mesh and AWS ECS Fargate running Amazon Bedrock AI.",
@@ -30,41 +89,25 @@ export const projects: Project[] = [
     image: "/projects/zerogrid.png",
     href: "https://master.dyb9dpeoxofx1.amplifyapp.com/",
     liveUrl: "https://master.dyb9dpeoxofx1.amplifyapp.com/",
-    theme: "lime"
-  },
-  {
-    category: "SYSTEMS & AI",
-    title: "Atlas",
-    description: "Event-driven microservices platform for supply chain & logistics — built with Spring Boot, Apache Kafka, Redis, and Python FastAPI. Features async order processing, AI-powered delivery prediction, JWT security, CI/CD via GitHub Actions, and Kubernetes deployment on AWS EKS.",
-    technologies: ["Spring Boot", "Apache Kafka", "Redis", "FastAPI", "Python", "Kubernetes", "AWS EKS", "JWT", "GitHub Actions"],
-    year: "2026",
-    image: "/projects/atlas.png",
-    href: "https://github.com/ShvetGhareWork/Atlas",
-    theme: "cyan"
-  },
-  {
-    category: "FINTECH & AI",
-    title: "NiveshIQ",
-    description: "AI-powered personal finance mentor for Indian retail investors — portfolio X-Ray with true XIRR, fund overlap heatmap, tax wizard, and Money Health Score.",
-    technologies: ["React", "Tailwind CSS", "Chart.js", "Gemini AI", "ExcelJS"],
-    year: "2026",
-    image: "/projects/niveshiq.png",
-    href: "https://niveshiq-tau.vercel.app/",
-    liveUrl: "https://niveshiq-tau.vercel.app/",
-    theme: "cyan"
+    theme: "lime",
+    idea: {
+      pitch: "A decentralized off-grid disaster rescue coordinator that transmits emergency distress beacons even when cellular towers and power grids are destroyed.",
+      whyItWasMade: "During severe monsoons and floods across India, cellular towers and electrical grids frequently fail, leaving affected residents completely stranded without communication. ZeroGrid was created to turn ordinary consumer smartphones into an ad-hoc emergency communications network.",
+      problemSolved: "Enables life-critical SOS messaging, location sharing, and rescue coordination across zero-connectivity disaster zones."
+    },
+    implementation: {
+      architecture: "Hybrid edge-and-cloud architecture: peer-to-peer mobile mesh networks at the edge coupled with cloud ingestion and generative AI triage.",
+      systemDesignHighlights: [
+        "Multi-hop decentralized mesh networking using Native Android BLE 5.0 and Wi-Fi Direct",
+        "Store-and-forward routing protocol: messages propagate hop-by-hop until any device reaches a live internet connection",
+        "AWS ECS Fargate ingestion engine that processes incoming batched packets",
+        "Amazon Bedrock AI classification engine to categorize SOS distress messages by medical urgency and triage rescue priorities"
+      ],
+      reliabilityScalability: "Operates with 100% offline edge availability, zero single point of network failure, and automatic cloud sync once uplinks are discovered."
+    }
   },
   { 
-    category: "HEALTH & AI", 
-    title: "NutriSnap", 
-    description: "High-performance health and fitness ecosystem bridging members and pro coaches through real-time tracking, Groq-powered nutritional analysis, and secure Razorpay integration.", 
-    technologies: ["Next.js", "Node.js", "MongoDB", "Gemini AI", "Razorpay", "Cloudinary"],
-    year: "2026", 
-    image: "/projects/nutrisnap.png",
-    href: "https://nutrisnap-eight.vercel.app/",
-    liveUrl: "https://nutrisnap-eight.vercel.app/",
-    theme: "lime"
-  },
-  { 
+    section: "IMPLEMENTATION",
     category: "LMS & EDUCATION", 
     title: "EduAble", 
     description: "Specially-abled learning platform with an automated FFmpeg captioning pipeline (n8n) and secure JWT-based video streaming.", 
@@ -73,9 +116,79 @@ export const projects: Project[] = [
     image: "/projects/edu-able.png",
     href: "https://edu-able.vercel.app/",
     liveUrl: "https://edu-able.vercel.app/",
-    theme: "lime"
+    theme: "lime",
+    idea: {
+      pitch: "An accessible educational management platform engineered specifically for students across visual, hearing, and cognitive disabilities.",
+      whyItWasMade: "Most digital e-learning platforms are completely inaccessible to learners with auditory or visual impairments. Captioning and transcripts are rarely provided due to prohibitive manual transcription costs. EduAble won 1st Place at CODE AUTOMATA 2.0 for solving this challenge.",
+      problemSolved: "Reduces video caption production time by 80% and removes digital learning barriers for specially-abled students."
+    },
+    implementation: {
+      architecture: "Micro-automated event processing pipeline connecting Next.js frontend with an n8n automated webhook worker and FFmpeg audio extractor.",
+      systemDesignHighlights: [
+        "Event-driven n8n webhook workflow that ingests uploaded videos and extracts audio tracks via FFmpeg CLI",
+        "Automated AI speech-to-text pipeline generating synchronized SRT and VTT subtitle files on the fly",
+        "Secure signed streaming URLs with JWT access control for copyrighted coursework content",
+        "Accessible, high-contrast, screen-reader optimized UI with accessible interactive media player"
+      ],
+      reliabilityScalability: "Asynchronous background video processing prevents server blocking, scalable event-based pipeline capable of processing concurrent multi-gigabyte media uploads."
+    }
+  },
+  {
+    section: "IDEA",
+    category: "FINTECH & AI",
+    title: "NiveshIQ",
+    description: "AI-powered personal finance mentor for Indian retail investors — portfolio X-Ray with true XIRR, fund overlap heatmap, tax wizard, and Money Health Score.",
+    technologies: ["React", "Tailwind CSS", "Chart.js", "Gemini AI", "ExcelJS"],
+    year: "2026",
+    image: "/projects/niveshiq.png",
+    href: "https://niveshiq-tau.vercel.app/",
+    liveUrl: "https://niveshiq-tau.vercel.app/",
+    theme: "cyan",
+    idea: {
+      pitch: "A dedicated financial co-pilot tailored to Indian retail investors to demystify portfolio health, hidden stock overlaps, and tax implications.",
+      whyItWasMade: "Most retail investors hold multiple mutual funds believing they are diversified, unaware that 40% to 60% of their holdings overlap in the exact same underlying companies, diluting returns and multiplying risk.",
+      problemSolved: "Calculates true annualized returns (XIRR), exposes hidden mutual fund portfolio overlap, and generates structured tax harvesting guidance."
+    },
+    implementation: {
+      architecture: "Client-side high-throughput analytical calculation engine integrated with Gemini AI for natural-language financial health diagnosis.",
+      systemDesignHighlights: [
+        "Mathematical Newton-Raphson approximation algorithms to compute true cash-flow XIRR in browser memory",
+        "Matrix overlap calculation engine analyzing multi-fund portfolio holdings with Chart.js visualization",
+        "Local CAS (Consolidated Account Statement) Excel parser using ExcelJS with zero server-side exposure for maximum privacy",
+        "Structured prompt-engineering pipelines with Google Gemini for actionable financial health auditing"
+      ],
+      reliabilityScalability: "Zero backend storage footprint for complete user data privacy, rapid sub-100ms client-side recalculation of complex multi-year cash flows."
+    }
   },
   { 
+    section: "IDEA",
+    category: "HEALTH & AI", 
+    title: "NutriSnap", 
+    description: "High-performance health and fitness ecosystem bridging members and pro coaches through real-time tracking, Groq-powered nutritional analysis, and secure Razorpay integration.", 
+    technologies: ["Next.js", "Node.js", "MongoDB", "Gemini AI", "Razorpay", "Cloudinary"],
+    year: "2026", 
+    image: "/projects/nutrisnap.png",
+    href: "https://nutrisnap-eight.vercel.app/",
+    liveUrl: "https://nutrisnap-eight.vercel.app/",
+    theme: "lime",
+    idea: {
+      pitch: "An interactive coaching and nutrition platform connecting fitness enthusiasts with coaches through rapid AI meal breakdowns and daily metric logging.",
+      whyItWasMade: "Traditional calorie counting and diet tracking apps are manual, tedious, and disconnected from certified fitness coaches, leading to high abandonment rates.",
+      problemSolved: "Automates meal logging via instantaneous AI computer vision and structured macronutrient breakdown while giving coaches live client progress dashboards."
+    },
+    implementation: {
+      architecture: "Full-stack server-rendered Next.js architecture with high-speed inference pipeline via Groq LPU and Google Gemini multimodal APIs.",
+      systemDesignHighlights: [
+        "Sub-second multimodal image processing pipeline using Cloudinary and Groq AI inference",
+        "Role-based access control (RBAC) separating athlete logging and coach administration portals",
+        "MongoDB aggregate pipelines for tracking historic caloric and macronutrient trends",
+        "Secure subscription billing workflows using Razorpay checkout and webhook verification"
+      ],
+      reliabilityScalability: "Ultra-low latency AI inference via high-throughput LPUs, optimized cloud media transformations, and scalable document-oriented data models."
+    }
+  },
+  { 
+    section: "IDEA",
     category: "AI & EDTECH", 
     title: "CareerPath-AI", 
     description: "Personalized AI profiling system mapping traits and skills to real-time industrial demand for demand-driven career paths.", 
@@ -84,9 +197,25 @@ export const projects: Project[] = [
     image: "/projects/career-path.png",
     href: "https://career-path-ai-frontend.vercel.app/",
     liveUrl: "https://career-path-ai-frontend.vercel.app/",
-    theme: "cyan"
+    theme: "cyan",
+    idea: {
+      pitch: "An intelligent career navigation engine mapping individual student skills and cognitive strengths against real-time job market requirements.",
+      whyItWasMade: "Students and career transitioners often pursue generic degrees without knowing the exact skills demanded by hiring managers today, leading to massive skill mismatches.",
+      problemSolved: "Produces custom milestone-by-milestone learning roadmaps tailored to live industry hiring benchmarks."
+    },
+    implementation: {
+      architecture: "Relational data modeling with Prisma ORM and PostgreSQL paired with structured LLM cognitive evaluation pipelines.",
+      systemDesignHighlights: [
+        "Structured psychometric and skill assessment evaluation engine",
+        "Prisma schema with relational mapping between users, competencies, and recommended career trajectories",
+        "Prompt chaining workflows generating sequenced quarterly milestone roadmaps",
+        "Next.js App Router for server-rendered dashboards and cached skill graph visualizers"
+      ],
+      reliabilityScalability: "ACID-compliant relational integrity on PostgreSQL, indexed queries for rapid progression tracking, and deterministic structured JSON outputs from AI models."
+    }
   },
   { 
+    section: "IDEA",
     category: "AI & ECOMMERCE", 
     title: "LuxeVault", 
     description: "AI-enhanced E-commerce platform featuring a Zepto-sourced dummy product database with 8 Gemini-powered modules and secure Razorpay integration.", 
@@ -95,9 +224,25 @@ export const projects: Project[] = [
     image: "/projects/luxevault.png",
     href: "https://ai-enhanced-e-commerce-platform.vercel.app/",
     liveUrl: "https://ai-enhanced-e-commerce-platform.vercel.app/",
-    theme: "lime"
+    theme: "lime",
+    idea: {
+      pitch: "A modern e-commerce storefront supercharged with 8 specialized AI micro-assistants for intelligent search, recommendation, and basket curation.",
+      whyItWasMade: "Traditional e-commerce search engines rely on brittle keyword matching and generic product feeds, unable to answer contextual questions like 'What ingredients do I need for authentic Thai curry?'",
+      problemSolved: "Enables contextual intent-based shopping, dynamic cart generation, and personalized smart product recommendations."
+    },
+    implementation: {
+      architecture: "MERN stack architecture modularized with an AI intent dispatching layer routing user queries to targeted Gemini prompts.",
+      systemDesignHighlights: [
+        "8 specialized AI modules: semantic product discovery, recipe-to-cart generation, allergy filter, and comparison engine",
+        "Express.js REST API with MongoDB indexing for sub-30ms product filtering across thousands of items",
+        "Secure end-to-end checkout with Razorpay signature verification and order status state machine",
+        "Redux Toolkit state management handling optimistic cart updates and real-time inventory checks"
+      ],
+      reliabilityScalability: "Modular AI intent dispatching minimizes token usage, MongoDB indexes handle concurrent search operations, and fault-tolerant payment states prevent duplicate charges."
+    }
   },
   { 
+    section: "IDEA",
     category: "AI & WEB3", 
     title: "OpenGuild", 
     description: "AI project-matching engine with a token-based incentive economy and real-time Socket.IO features for builder communities.", 
@@ -106,7 +251,22 @@ export const projects: Project[] = [
     image: "/projects/openguild.png",
     href: "https://openguild.vercel.app/",
     liveUrl: "https://openguild.vercel.app/",
-    theme: "cyan"
+    theme: "cyan",
+    idea: {
+      pitch: "A decentralized collaboration engine matching developers and designers to open-source initiatives with cryptographic reputation incentives.",
+      whyItWasMade: "Open-source contributors frequently struggle to find projects that match their exact skillset, while project maintainers lack transparent ways to reward verified contributions.",
+      problemSolved: "Automates developer-to-project matchmaking and establishes verified proof-of-contribution via smart contracts."
+    },
+    implementation: {
+      architecture: "Hybrid Web2 real-time messaging and Web3 smart contract architecture combining Node.js, Socket.IO, and Ethereum Solidity contracts.",
+      systemDesignHighlights: [
+        "Socket.IO bidirectional event rooms for real-time collaboration chats and sprint updates",
+        "Solidity smart contracts managing tokenized milestone bounties and governance voting",
+        "Ethers.js integration for non-custodial wallet authentication and transaction dispatch",
+        "Vector-similarity ranking algorithm matching developer skill tags to repository issue requirements"
+      ],
+      reliabilityScalability: "Low-latency WebSocket connections for real-time guild chat, off-chain calculation of matching algorithms to avoid gas fees, and decentralized escrow verification."
+    }
   },
 ];
 

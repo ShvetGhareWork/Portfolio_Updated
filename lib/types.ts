@@ -1,4 +1,17 @@
+export interface ProjectIdea {
+  pitch: string;
+  whyItWasMade: string;
+  problemSolved: string;
+}
+
+export interface ProjectImplementation {
+  architecture: string;
+  systemDesignHighlights: string[];
+  reliabilityScalability: string;
+}
+
 export interface Project {
+  section: "IMPLEMENTATION" | "IDEA";
   category: string;
   title: string;
   description: string;
@@ -8,6 +21,8 @@ export interface Project {
   href?: string;
   liveUrl?: string;
   theme?: "lime" | "cyan";
+  idea: ProjectIdea;
+  implementation: ProjectImplementation;
 }
 
 export interface Experience {

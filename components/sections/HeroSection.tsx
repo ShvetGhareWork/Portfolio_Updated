@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ChevronDown, Github, Linkedin } from "lucide-react";
+import { Menu, X, Github, Linkedin } from "lucide-react";
 import { BlurText } from "@/components/ui/BlurText";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import { useTheme } from "@/components/ThemeProvider";
+import { useResumeModal } from "@/components/ResumeModalProvider";
 
 const menuItems = [
     { label: "HOME", href: "#hero", highlight: true },
@@ -21,6 +22,7 @@ const menuItems = [
 
 export default function HeroSection() {
     const { theme, toggleTheme } = useTheme();
+    const { openResumeModal } = useResumeModal();
     const isDark = theme === "dark";
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [activeSection, setActiveSection] = useState("hero");
@@ -132,12 +134,23 @@ export default function HeroSection() {
                                                 href={item.href}
                                                 onClick={() => setIsMenuOpen(false)}
                                                 className="group flex justify-between items-center text-sm font-black font-mono tracking-widest py-3 px-3 transition-all duration-200 hover:text-accent"
-                                                style={{ color: activeSection === item.href.slice(1) ? "#C3E41D" : undefined }}
+                                                style={{ color: activeSection === item.href.slice(1) ? "#E10600" : undefined }}
                                             >
                                                 {item.label}
                                                 <div className={`w-1.5 h-1.5 bg-accent rounded-full transition-opacity ${activeSection === item.href.slice(1) ? "opacity-100" : "opacity-0 group-hover:opacity-40"}`} />
                                             </a>
                                         ))}
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                setIsMenuOpen(false);
+                                                openResumeModal();
+                                            }}
+                                            className="w-full mt-2 text-left text-sm font-black font-mono tracking-widest py-3 px-3 text-accent border-t border-neutral-200 dark:border-neutral-800 uppercase flex justify-between items-center"
+                                        >
+                                            RESUME
+                                            <span className="text-[10px] bg-accent text-black px-1.5 py-0.5">PDF</span>
+                                        </button>
                                     </motion.div>
                                 )}
                             </AnimatePresence>
@@ -153,15 +166,22 @@ export default function HeroSection() {
                             className="relative text-3xl sm:text-4xl text-black dark:text-white font-logo font-bold select-none cursor-default transition-all duration-500 group-hover:scale-110 tracking-widest pointer-events-auto"
                             style={{
                                 fontFamily: "'Brush Script MT', cursive, serif",
-                                textShadow: "0 0 25px rgba(195, 228, 29, 0.4)"
+                                textShadow: "0 0 25px rgba(225, 6, 0, 0.45)"
                             }}
                         >
                             SG
                         </span>
                     </div>
 
-                    {/* Right: Theme Toggle */}
-                    <div className="flex items-center w-32 justify-end">
+                    {/* Right: Theme Toggle & Resume */}
+                    <div className="flex items-center gap-3 justify-end">
+                        <button
+                            type="button"
+                            onClick={openResumeModal}
+                            className="hidden sm:inline-flex items-center px-3.5 py-1.5 border border-[#C0C0C0] hover:border-accent text-[11px] font-mono font-black uppercase tracking-wider text-[#2A2A2A] dark:text-[#C0C0C0] hover:text-accent transition-colors"
+                        >
+                            RESUME
+                        </button>
                         <ThemeToggle isDark={isDark} onToggle={toggleTheme} />
                     </div>
                 </nav>
@@ -176,8 +196,9 @@ export default function HeroSection() {
 
                         {/* Role Descriptor (Enhanced for Audit) */}
                         <div className="mb-4 sm:mb-6">
-                            <span className="inline-block font-mono text-accent text-[11px] sm:text-[12px] font-black tracking-[0.4em] uppercase animate-in fade-in slide-in-from-bottom-4 duration-1000">
-                                Full-Stack Engineer ·
+                            <span className="inline-flex items-center gap-2 font-mono text-[11px] sm:text-[12px] font-black tracking-[0.25em] uppercase px-3.5 py-1.5 bg-[#2A2A2A] text-[#C0C0C0] border border-[#C0C0C0]/50 shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-1000">
+                                <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+                                <span>FULL-STACK ENGINEER</span>
                             </span>
                         </div>
 
@@ -191,7 +212,7 @@ export default function HeroSection() {
                                 delay={80}
                                 animateBy="letters"
                                 direction="top"
-                                className="font-sans font-black uppercase text-black dark:text-white"
+                                className="font-sans font-black uppercase text-[#2A2A2A] dark:text-[#C0C0C0]"
                             />
                             <div className="-mt-[0.05em]">
                                 <BlurText
@@ -206,7 +227,7 @@ export default function HeroSection() {
 
                         {/* Tagline (High-Contrast White, Corrected for Audit) */}
                         <div className="max-w-xl mb-12 sm:mb-16">
-                            <p className="text-[20px] sm:text-[22px] md:text-[24px] font-medium text-black dark:text-white leading-relaxed tracking-tight opacity-100">
+                            <p className="text-[20px] sm:text-[22px] md:text-[24px] font-medium text-[#2A2A2A] dark:text-[#C0C0C0] leading-relaxed tracking-tight opacity-100">
                                 Designing human experiences in code. Full-stack software engineer obsessed with high-fidelity interaction and scalable performance.
                             </p>
                         </div>
@@ -222,7 +243,7 @@ export default function HeroSection() {
                             >
                                 <a
                                     href="#projects"
-                                    className="inline-block bg-accent text-black font-mono font-black text-[10px] sm:text-xs tracking-[0.15em] sm:tracking-[0.2em] px-8 sm:px-12 py-4 sm:py-5 uppercase transition-all hover:translate-x-1 hover:-translate-y-1 hover:shadow-[8px_8px_0_0_#000000] sm:hover:shadow-[10px_10px_0_0_#000000] dark:hover:shadow-[8px_8px_0_0_#ffffff] sm:dark:hover:shadow-[10px_10px_0_0_#ffffff]"
+                                    className="inline-block bg-accent text-white font-mono font-black text-[10px] sm:text-xs tracking-[0.15em] sm:tracking-[0.2em] px-8 sm:px-12 py-4 sm:py-5 uppercase transition-all hover:translate-x-1 hover:-translate-y-1 hover:shadow-[8px_8px_0_0_#2A2A2A] sm:hover:shadow-[10px_10px_0_0_#2A2A2A] dark:hover:shadow-[8px_8px_0_0_#C0C0C0] sm:dark:hover:shadow-[10px_10px_0_0_#C0C0C0]"
                                 >
                                     SEE_MY_WORK
                                 </a>
@@ -230,13 +251,28 @@ export default function HeroSection() {
                             <motion.div
                                 initial={{ opacity: 0, scale: 0.9 }}
                                 whileInView={{ opacity: 1, scale: 1 }}
-                                transition={{ delay: 0.5 }}
+                                transition={{ delay: 0.55 }}
+                                viewport={{ once: true }}
+                                className="mt-2 sm:mt-4"
+                            >
+                                <button
+                                    type="button"
+                                    onClick={openResumeModal}
+                                    className="inline-block border-2 border-[#2A2A2A] dark:border-[#C0C0C0] bg-[#2A2A2A]/5 dark:bg-[#2A2A2A]/60 text-[#2A2A2A] dark:text-[#C0C0C0] hover:bg-[#2A2A2A] dark:hover:bg-[#C0C0C0] hover:text-white dark:hover:text-[#2A2A2A] font-mono font-black text-[10px] sm:text-xs tracking-[0.15em] sm:tracking-[0.2em] px-8 sm:px-10 py-4 sm:py-5 uppercase transition-all shadow-sm"
+                                >
+                                    VIEW_RESUME
+                                </button>
+                            </motion.div>
+                            <motion.div
+                                initial={{ opacity: 0, scale: 0.9 }}
+                                whileInView={{ opacity: 1, scale: 1 }}
+                                transition={{ delay: 0.6 }}
                                 viewport={{ once: true }}
                                 className="mt-2 sm:mt-4"
                             >
                                 <a
                                     href="#contact"
-                                    className="inline-block border-2 border-accent bg-transparent text-accent font-mono font-black text-[10px] sm:text-xs tracking-[0.15em] sm:tracking-[0.2em] px-8 sm:px-12 py-4 sm:py-5 uppercase transition-all"
+                                    className="inline-block border-2 border-[#C0C0C0] dark:border-[#3E3E42] bg-transparent text-[#2A2A2A] dark:text-[#C0C0C0] hover:border-accent hover:text-accent font-mono font-black text-[10px] sm:text-xs tracking-[0.15em] sm:tracking-[0.2em] px-8 sm:px-10 py-4 sm:py-5 uppercase transition-all"
                                 >
                                     GET_IN_TOUCH
                                 </a>
@@ -283,19 +319,6 @@ export default function HeroSection() {
                         </motion.div>
                     </div>
                 </div>
-            </div>
-
-            {/* Scroll indicator */}
-            <div className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-3">
-                <span className="font-mono text-[9px] font-black tracking-[0.4em] text-neutral-400 dark:text-neutral-600 uppercase">SCROLL</span>
-                <button
-                    type="button"
-                    className="p-2 text-neutral-400 hover:text-accent transition-all duration-300 animate-bounce"
-                    aria-label="Scroll down"
-                    onClick={() => document.getElementById("about")?.scrollIntoView({ behavior: "smooth" })}
-                >
-                    <ChevronDown className="w-6 h-6 sm:w-8 sm:h-8" strokeWidth={1} />
-                </button>
             </div>
         </section>
     );

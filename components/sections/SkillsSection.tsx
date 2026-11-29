@@ -7,7 +7,7 @@ import type { SkillCategory } from "@/lib/types";
 function SkillTag({ label }: { label: string }) {
     return (
         <motion.div
-            whileHover={{ scale: 1.05, borderColor: "#C3E41D", color: "#C3E41D" }}
+            whileHover={{ scale: 1.05, borderColor: "#E10600", color: "#E10600" }}
             className="font-mono text-[11px] sm:text-[12px] md:text-[13px] px-3 sm:px-4 md:px-5 py-2 sm:py-2.5 border border-neutral-100 dark:border-neutral-800 bg-white dark:bg-neutral-900/40 text-neutral-600 dark:text-neutral-400 cursor-default transition-colors duration-300"
         >
             {label}

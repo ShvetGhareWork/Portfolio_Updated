@@ -96,7 +96,7 @@ export default function SystemTerminal({ scenario }: SystemTerminalProps) {
 
   return (
     <div
-      className="my-4 w-full bg-black border border-[#BFFF00] rounded-none p-3 font-mono text-xs text-[#BFFF00] flex flex-col justify-between select-text"
+      className="my-4 w-full bg-[#2A2A2A] border-2 border-[#C0C0C0] rounded-none p-3 font-mono text-xs text-[#C0C0C0] flex flex-col justify-between select-text shadow-md"
       style={{ minHeight: "220px", maxHeight: "280px" }}
       onClick={(e) => {
         e.preventDefault();
@@ -106,28 +106,28 @@ export default function SystemTerminal({ scenario }: SystemTerminalProps) {
       {/* Terminal Content Region */}
       <div
         ref={containerRef}
-        className="flex-1 overflow-y-auto space-y-1.5 pr-1 scrollbar-thin scrollbar-thumb-[#BFFF00]/30"
+        className="flex-1 overflow-y-auto space-y-1.5 pr-1 scrollbar-thin scrollbar-thumb-[#C0C0C0]/30"
         aria-live="polite"
         aria-atomic="false"
       >
         {/* Pre-filled prompt & command line */}
-        <div className="flex items-center gap-2 flex-wrap text-[#BFFF00]">
-          <span className="text-[#BFFF00] font-bold select-none">&gt;$</span>
-          <span className="font-mono text-[11px] sm:text-xs tracking-wide">{config.command}</span>
+        <div className="flex items-center gap-2 flex-wrap text-[#C0C0C0]">
+          <span className="text-[#E10600] font-bold select-none">&gt;$</span>
+          <span className="font-mono text-[11px] sm:text-xs tracking-wide text-white font-bold">{config.command}</span>
           {!isRunning && visibleCount === 0 && (
-            <span className="inline-block w-2 h-4 bg-[#BFFF00] animate-pulse select-none" />
+            <span className="inline-block w-2 h-4 bg-[#E10600] animate-pulse select-none" />
           )}
         </div>
 
         {/* Animated Output Lines */}
         {config.lines.slice(0, visibleCount).map((line, idx) => {
-          let colorClass = "text-[#BFFF00]";
+          let colorClass = "text-[#C0C0C0]";
           if (line.type === "warning") {
-            colorClass = "text-red-400 font-bold";
+            colorClass = "text-[#E10600] font-bold";
           } else if (line.type === "summary") {
-            colorClass = "text-emerald-300 font-semibold border-t border-[#BFFF00]/20 pt-1 mt-1";
+            colorClass = "text-white font-semibold border-t border-[#C0C0C0]/20 pt-1 mt-1";
           } else if (line.type === "accent") {
-            colorClass = "text-yellow-300";
+            colorClass = "text-[#E10600]";
           }
 
           return (
@@ -140,18 +140,18 @@ export default function SystemTerminal({ scenario }: SystemTerminalProps) {
         {/* Blinking cursor while running */}
         {isRunning && (
           <div className="flex items-center gap-1">
-            <span className="inline-block w-2 h-4 bg-[#BFFF00] animate-pulse select-none" />
+            <span className="inline-block w-2 h-4 bg-[#E10600] animate-pulse select-none" />
           </div>
         )}
       </div>
 
       {/* Button Bar */}
-      <div className="pt-2 mt-2 border-t border-[#BFFF00]/30 flex items-center gap-3">
+      <div className="pt-2 mt-2 border-t border-[#C0C0C0]/30 flex items-center gap-3">
         <button
           type="button"
           onClick={handleRun}
           disabled={isRunning}
-          className="bg-[#BFFF00] text-black font-mono font-black text-[9px] tracking-[0.15em] px-3.5 py-1.5 uppercase transition-all hover:translate-x-[1px] hover:-translate-y-[1px] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-x-0 disabled:hover:translate-y-0"
+          className="bg-[#E10600] text-white font-mono font-black text-[9px] tracking-[0.15em] px-3.5 py-1.5 uppercase transition-all hover:translate-x-[1px] hover:-translate-y-[1px] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-x-0 disabled:hover:translate-y-0"
         >
           {isRunning ? "RUNNING..." : "RUN"}
         </button>
@@ -159,7 +159,7 @@ export default function SystemTerminal({ scenario }: SystemTerminalProps) {
         <button
           type="button"
           onClick={handleReset}
-          className="border border-[#BFFF00] bg-transparent text-[#BFFF00] font-mono font-black text-[9px] tracking-[0.15em] px-3.5 py-1.5 uppercase transition-all hover:bg-[#BFFF00]/10"
+          className="border border-[#C0C0C0] bg-transparent text-[#C0C0C0] font-mono font-black text-[9px] tracking-[0.15em] px-3.5 py-1.5 uppercase transition-all hover:bg-[#C0C0C0]/10"
         >
           RESET
         </button>

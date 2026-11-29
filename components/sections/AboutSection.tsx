@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import CinematicPretextBio from "./CinematicPretextBio";
+import { useResumeModal } from "@/components/ResumeModalProvider";
 
 const skills = [
     "SPRING BOOT", "NEXT.JS", "NODE.JS", "REACT.JS", "MONGODB", "POSTGRESQL", "KAFKA", "REDIS", "DOCKER", "AWS", "JAVA", "PYTHON"
@@ -13,6 +14,7 @@ const stats = [
 ];
 
 export default function AboutSection() {
+    const { openResumeModal } = useResumeModal();
     return (
         <section
             id="about"
@@ -53,7 +55,7 @@ export default function AboutSection() {
                                 text="Full-Stack Software Engineer (9.39 SGPA, Top 5–10%) with 4 production-grade projects spanning distributed systems, AI-integrated fintech, and accessible EdTech. Proficient in Java Spring Boot, MERN stack, Python, Apache Kafka, Redis, PostgreSQL, Docker, and AWS. Proven ability to architect high-concurrency backends, design event-driven microservices, and ship AI-powered products end-to-end."
                                 font='500 18px Inter, -apple-system, system-ui, sans-serif'
                                 lineHeight={28}
-                                className="font-sans text-neutral-600 dark:text-neutral-400 font-medium"
+                                className="font-sans text-[#2A2A2A] dark:text-[#C0C0C0] font-medium"
                             />
 
                             {/* <div className="flex items-center gap-3">
@@ -81,7 +83,7 @@ export default function AboutSection() {
                                     <div className="font-sans font-black text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-accent leading-none">
                                         {stat.num}
                                     </div>
-                                    <div className="font-mono text-[9px] sm:text-[10px] md:text-[11px] font-black uppercase tracking-[0.25em] sm:tracking-[0.3em] text-neutral-400 dark:text-neutral-500 mt-3 sm:mt-5 leading-tight">
+                                    <div className="font-mono text-[9px] sm:text-[10px] md:text-[11px] font-black uppercase tracking-[0.25em] sm:tracking-[0.3em] text-[#2A2A2A]/70 dark:text-[#C0C0C0] mt-3 sm:mt-5 leading-tight">
                                         {stat.label.split(' / ').map((line, idx) => (
                                             <div key={idx}>{line}</div>
                                         ))}
@@ -90,7 +92,7 @@ export default function AboutSection() {
                             ))}
                         </div>
 
-                        <div className="w-full h-px bg-neutral-100 dark:bg-neutral-900 border-none" />
+                        <div className="w-full h-px bg-[#C0C0C0]/40 dark:bg-neutral-800 border-none" />
 
                         {/* Skills Grid */}
                         <div className="grid grid-cols-2 xs:grid-cols-2 sm:grid-cols-4 gap-2">
@@ -101,7 +103,7 @@ export default function AboutSection() {
                                     whileInView={{ opacity: 1 }}
                                     transition={{ delay: i * 0.05 }}
                                     viewport={{ once: true }}
-                                    className="border border-neutral-100 dark:border-neutral-900 px-2 sm:px-3 py-3 sm:py-3.5 flex items-center justify-center text-center transition-all hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black cursor-default font-mono text-[9px] sm:text-[10px] font-black tracking-widest uppercase"
+                                    className="border border-[#C0C0C0]/50 dark:border-neutral-700 bg-white dark:bg-[#2A2A2A] text-[#2A2A2A] dark:text-[#C0C0C0] px-2 sm:px-3 py-3 sm:py-3.5 flex items-center justify-center text-center transition-all hover:border-accent hover:text-accent cursor-default font-mono text-[9px] sm:text-[10px] font-black tracking-widest uppercase"
                                 >
                                     {skill}
                                 </motion.div>
@@ -114,15 +116,15 @@ export default function AboutSection() {
                             whileInView={{ opacity: 1, scale: 1 }}
                             transition={{ delay: 0.5 }}
                             viewport={{ once: true }}
-                            className="mt-2 sm:mt-4"
+                            className="mt-2 sm:mt-4 flex flex-wrap gap-3"
                         >
-                            <a
-                                href="/Shvet_Resume.pdf"
-                                download
-                                className="inline-block bg-accent text-black font-mono font-black text-[10px] sm:text-xs tracking-[0.15em] sm:tracking-[0.2em] px-8 sm:px-12 py-4 sm:py-5 uppercase transition-all hover:translate-x-1 hover:-translate-y-1 hover:shadow-[8px_8px_0_0_#000000] sm:hover:shadow-[10px_10px_0_0_#000000] dark:hover:shadow-[8px_8px_0_0_#ffffff] sm:dark:hover:shadow-[10px_10px_0_0_#ffffff]"
+                            <button
+                                type="button"
+                                onClick={openResumeModal}
+                                className="inline-block bg-accent text-white font-mono font-black text-[10px] sm:text-xs tracking-[0.15em] sm:tracking-[0.2em] px-8 sm:px-12 py-4 sm:py-5 uppercase transition-all hover:translate-x-1 hover:-translate-y-1 hover:shadow-[8px_8px_0_0_#2A2A2A] sm:hover:shadow-[10px_10px_0_0_#2A2A2A] dark:hover:shadow-[8px_8px_0_0_#C0C0C0] sm:dark:hover:shadow-[10px_10px_0_0_#C0C0C0]"
                             >
-                                DOWNLOAD_RESUME
-                            </a>
+                                VIEW_RESUME
+                            </button>
                         </motion.div>
                     </div>
                 </div>

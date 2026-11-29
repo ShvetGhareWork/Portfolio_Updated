@@ -4,7 +4,7 @@ import React from 'react';
 
 interface ThemeToggleProps {
     isDark: boolean;
-    onToggle: () => void;
+    onToggle: (event: React.MouseEvent<HTMLButtonElement>) => void;
 }
 
 export default function ThemeToggle({ isDark, onToggle }: ThemeToggleProps) {
@@ -21,8 +21,8 @@ export default function ThemeToggle({ isDark, onToggle }: ThemeToggleProps) {
     return (
         <button
             type="button"
-            onClick={onToggle}
-            className="relative w-14 h-7 rounded-full transition-colors duration-300 focus:outline-none"
+            onClick={(e) => onToggle(e)}
+            className="relative w-14 h-7 rounded-full transition-colors duration-300 focus:outline-none cursor-pointer"
             style={{
                 backgroundColor: isDark ? 'hsl(0 0% 18%)' : 'hsl(0 0% 88%)',
             }}
@@ -31,7 +31,7 @@ export default function ThemeToggle({ isDark, onToggle }: ThemeToggleProps) {
             <div
                 className="absolute top-[3px] left-[3px] w-[22px] h-[22px] rounded-full transition-transform duration-300"
                 style={{
-                    backgroundColor: isDark ? '#C3E41D' : 'hsl(0 0% 10%)',
+                    backgroundColor: isDark ? '#E10600' : 'hsl(0 0% 10%)',
                     transform: isDark ? 'translateX(28px)' : 'translateX(0)',
                 }}
             />

@@ -32,7 +32,7 @@ export default function ExperienceSection() {
             <div className="max-w-7xl mx-auto w-full relative z-10">
                 <div className="relative">
                     {/* Vertical line — starts after the date column on md+ */}
-                    <div className="absolute left-[100px] sm:left-[120px] md:left-[135px] top-4 bottom-0 w-px bg-neutral-100 dark:bg-neutral-900 hidden md:block" />
+                    <div className="absolute left-[100px] sm:left-[120px] md:left-[135px] top-4 bottom-0 w-px bg-[#C0C0C0]/50 dark:bg-neutral-800 hidden md:block" />
 
                     <div className="flex flex-col gap-12 md:gap-24">
                         {experiences.map((exp, i) => (
@@ -46,25 +46,25 @@ export default function ExperienceSection() {
                             >
                                 {/* Left side: Dates */}
                                 <div className="md:w-[120px] md:flex-shrink-0 mb-3 md:mb-0">
-                                    <span className="font-mono text-[10px] sm:text-[11px] font-black tracking-widest text-neutral-400 dark:text-neutral-500 uppercase">
+                                    <span className="font-mono text-[10px] sm:text-[11px] font-black tracking-widest text-[#2A2A2A]/70 dark:text-[#C0C0C0] uppercase">
                                         {exp.dates}
                                     </span>
                                 </div>
 
                                 {/* Timeline Node */}
                                 <div className="hidden md:flex absolute left-[135px] -translate-x-1/2 top-1.5 z-20 items-center justify-center">
-                                    <div className="w-2.5 h-2.5 bg-accent dark:bg-accent rotate-45 transform transition-all duration-500 group-hover:scale-150 group-hover:shadow-[0_0_15px_rgba(195,228,29,0.5)]" />
+                                    <div className="w-2.5 h-2.5 bg-accent dark:bg-accent rotate-45 transform transition-all duration-500 group-hover:scale-150 group-hover:shadow-[0_0_15px_rgba(225,6,0,0.5)]" />
                                 </div>
 
                                 {/* Mobile timeline dot */}
                                 <div className="md:hidden flex items-center gap-3 mb-3">
                                     <div className="w-2 h-2 bg-accent rotate-45 flex-shrink-0" />
-                                    <div className="flex-1 h-px bg-neutral-100 dark:bg-neutral-800" />
+                                    <div className="flex-1 h-px bg-[#C0C0C0]/50 dark:bg-neutral-800" />
                                 </div>
 
                                 {/* Right side: Content */}
                                 <div className="md:pl-20 flex-1 min-w-0">
-                                    <h3 className="font-sans font-black text-[clamp(22px,5vw,48px)] tracking-tighter uppercase leading-none mb-2 md:mb-3 text-black dark:text-white group-hover:text-accent transition-colors duration-300">
+                                    <h3 className="font-sans font-black text-[clamp(22px,5vw,48px)] tracking-tighter uppercase leading-none mb-2 md:mb-3 text-[#2A2A2A] dark:text-white group-hover:text-accent transition-colors duration-300">
                                         {exp.role}
                                     </h3>
                                     <p className="font-mono text-[11px] sm:text-[12px] md:text-[13px] font-black tracking-[0.2em] text-accent uppercase mb-5 md:mb-8">
@@ -75,7 +75,7 @@ export default function ExperienceSection() {
                                         {exp.bullets.map((bullet, j) => (
                                             <li
                                                 key={j}
-                                                className="flex gap-3 md:gap-4 font-body text-[14px] md:text-[15px] lg:text-[16px] text-neutral-500 dark:text-neutral-400 leading-relaxed group/item transition-colors"
+                                                className="flex gap-3 md:gap-4 font-body text-[14px] md:text-[15px] lg:text-[16px] text-[#2A2A2A]/80 dark:text-[#C0C0C0] leading-relaxed group/item transition-colors"
                                             >
                                                 <span className="text-accent font-mono font-black mt-1 flex-shrink-0 transition-transform group-hover/item:translate-x-1">
                                                     
