@@ -174,10 +174,10 @@ export default function ContactSection() {
                         >
                             OR EMAIL DIRECTLY:{" "}
                             <a
-                                href="mailto:shvetgharework@gmail.com"
+                                href="mailto:ghareshvet2006@gmail.com"
                                 className="text-[#2A2A2A] dark:text-white hover:text-[#E10600] dark:hover:text-[#E10600] transition-colors underline underline-offset-4 font-bold"
                             >
-                                shvetgharework@gmail.com
+                                ghareshvet2006@gmail.com
                             </a>
                         </motion.p>
                     </div>
@@ -319,7 +319,7 @@ export default function ContactSection() {
                     <button type="button" onClick={openResumeModal} className="hover:text-[#E10600] transition-colors uppercase cursor-pointer">RESUME</button>
                     <a href="https://github.com/ShvetGhareWork" className="hover:text-[#E10600] transition-colors">GITHUB</a>
                     <a href="https://www.linkedin.com/in/shvetghare1234" className="hover:text-[#E10600] transition-colors">LINKEDIN</a>
-                    <a href="mailto:shvetgharework@gmail.com" className="hover:text-[#E10600] transition-colors">EMAIL</a>
+                    <a href="mailto:ghareshvet2006@gmail.com" className="hover:text-[#E10600] transition-colors">EMAIL</a>
                 </div>
             </div>
         </section>
