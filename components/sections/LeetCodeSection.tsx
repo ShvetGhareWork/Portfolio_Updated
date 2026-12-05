@@ -212,15 +212,23 @@ const DEFAULT_LEETCODE_STATS: LeetCodeStats = {
 const DEFAULT_CODEFORCES_STATS: CodeforcesStats = {
   handle: "notshvet.exe",
   avatar: "/images/codeforces-avatar.jpg",
-  rank: "Unrated",
-  maxRank: "Unrated",
-  rating: 0,
-  maxRating: 0,
+  rank: "Newbie",
+  maxRank: "Newbie",
+  rating: 371,
+  maxRating: 371,
   contribution: 0,
-  totalSolved: 5,
-  totalSubmissions: 8,
-  contestsCount: 0,
-  ratingHistory: [],
+  totalSolved: 17,
+  totalSubmissions: 26,
+  contestsCount: 1,
+  ratingHistory: [
+    {
+      contestId: 2294,
+      contestName: "Codeforces Round 1139 (Div. 2)",
+      rank: 7787,
+      oldRating: 0,
+      newRating: 371,
+    },
+  ],
   topTags: [
     { tag: "Math", count: 3 },
     { tag: "Implementation", count: 2 },
@@ -527,9 +535,17 @@ export default function LeetCodeSection() {
         .then((r) => (r.ok ? r.json() : null))
         .catch(() => null);
 
-      const rRes = await fetch(`https://codeforces.com/api/user.rating?handle=${cfHandle}`)
+      let rRes = await fetch(`https://codeforces.com/api/user.rating?handle=${cfHandle}`)
         .then((r) => (r.ok ? r.json() : null))
         .catch(() => null);
+
+      // Codeforces API rate-limits rapid consecutive requests; retry once after a short delay if needed
+      if (!rRes || rRes.status !== "OK") {
+        await new Promise((resolve) => setTimeout(resolve, 1100));
+        rRes = await fetch(`https://codeforces.com/api/user.rating?handle=${cfHandle}`)
+          .then((r) => (r.ok ? r.json() : null))
+          .catch(() => null);
+      }
 
       if (uRes && uRes.status === "OK" && uRes.result?.[0]) {
         const u = uRes.result[0];
@@ -580,6 +596,13 @@ export default function LeetCodeSection() {
           .sort((a, b) => b.count - a.count)
           .slice(0, 5);
 
+        const resolvedHistory =
+          ratingHistory.length > 0
+            ? ratingHistory
+            : u.rating > 0
+            ? DEFAULT_CODEFORCES_STATS.ratingHistory
+            : [];
+
         setCfStats({
           handle: u.handle || cfHandle,
           avatar: "/images/codeforces-avatar.jpg",
@@ -590,8 +613,8 @@ export default function LeetCodeSection() {
           contribution: u.contribution || 0,
           totalSolved,
           totalSubmissions: submissions.length > 0 ? submissions.length : DEFAULT_CODEFORCES_STATS.totalSubmissions,
-          contestsCount: ratingHistory.length,
-          ratingHistory,
+          contestsCount: resolvedHistory.length,
+          ratingHistory: resolvedHistory,
           topTags: topTags.length > 0 ? topTags : DEFAULT_CODEFORCES_STATS.topTags,
           calendarDates: Object.keys(cfDateMap).length > 0 ? cfDateMap : DEFAULT_CODEFORCES_STATS.calendarDates,
         });
