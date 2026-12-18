@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shvet Ghare — Editorial Magazine</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#F7F1E7',
+            'ivory-card': '#FCF8F2',
+            plum: '#3B2A2F',
+            'plum-surface': '#48353B',
+            'plum-muted': '#DFD3D7',
+            rose: '#D98E82',
+            'rose-hover': '#C8786B',
+            'rose-text': '#A85245',
+            apricot: '#F2C9A0',
+            muted: '#6E5A60',
+            rule: '#DFD2C3',
+          },
+          fontFamily: {
+            display: ['Fraunces', 'Georgia', 'serif'],
+            body: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @keyframes slow-marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: slow-marquee 38s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+    @keyframes gentle-spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: gentle-spin 22s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-marquee,
+      .animate-spin-slow {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-ivory text-plum font-body antialiased selection:bg-rose selection:text-plum">
+  <div class="min-h-screen overflow-x-hidden">
+    <!-- Top Editorial Masthead -->
+    <header class="px-12 pt-8 pb-6 border-b border-rule">
+      <div class="max-w-[1200px] mx-auto flex items-center justify-between gap-6">
+        <div class="flex items-baseline gap-4">
+          <span class="font-display text-2xl tracking-tight text-plum">Shvet Ghare</span>
+          <span class="font-mono text-xs text-muted hidden sm:inline">Issue 01 · Backend &amp; Distributed Systems</span>
+        </div>
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-8 text-sm font-medium">
+          <a href="#about" class="hover:text-rose-hover transition-colors">Profile</a>
+          <a href="#projects" class="hover:text-rose-hover transition-colors">Spreads</a>
+          <a href="#experience" class="hover:text-rose-hover transition-colors">Experience</a>
+          <a href="#skills" class="hover:text-rose-hover transition-colors">Index</a>
+          <a href="#contact" class="px-5 py-2 rounded-full bg-plum text-ivory hover:bg-plum-surface transition-colors">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero: Editorial cover without portrait photo + rotating craft badge -->
+      <section class="relative px-12 pt-16 pb-20 overflow-hidden">
+        <!-- Subtle editorial system-map motif -->
+        <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-20" viewBox="0 0 1440 620" fill="none" aria-hidden="true">
+          <path d="M80 180 C 260 180, 310 100, 490 100 L 780 100 C 910 100, 960 200, 1100 200 L 1360 200" stroke="#D98E82" stroke-width="1.25" stroke-dasharray="5 5" />
+          <path d="M120 430 L 380 430 C 500 430, 560 320, 700 320 L 960 320 C 1080 320, 1160 450, 1340 450" stroke="#D98E82" stroke-width="1.25" />
+          <circle cx="490" cy="100" r="5" fill="#D98E82" />
+          <circle cx="700" cy="320" r="5" fill="#D98E82" />
+          <circle cx="1100" cy="200" r="4.5" fill="#F7F1E7" stroke="#D98E82" stroke-width="1.5" />
+        </svg>
+
+        <div class="relative z-10 max-w-[1200px] mx-auto grid grid-cols-12 gap-10 items-end">
+          <div class="col-span-12 lg:col-span-8 flex flex-col gap-8">
+            <p class="font-mono text-xs text-muted"></p>
+            <h1 class="font-display text-[88px] lg:text-[132px] leading-none tracking-tight text-plum">
+              Shvet <em class="italic font-normal text-rose-text">Ghare</em>
+            </h1>
+            <div class="max-w-xl pt-6 border-t border-rule flex flex-col gap-6">
+              <p class="text-lg leading-relaxed text-plum">
+                Final-year Computer Engineering student building distributed, concurrent, and fault-tolerant backend systems using Java 21, Spring Boot, Apache Kafka, Redis, and Kubernetes.
+              </p>
+              <div class="flex flex-wrap items-center gap-4">
+                <a href="#projects" class="px-7 py-3.5 rounded-full bg-rose text-plum font-medium hover:bg-rose-hover transition-colors inline-flex items-center gap-2">
+                  <span>Read project spreads</span>
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_downward</span>
+                </a>
+                <a href="#contact" class="px-7 py-3.5 rounded-full border border-plum/30 text-plum font-medium hover:border-plum transition-colors inline-flex items-center gap-2">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">mail</span>
+                  <span>Get in touch</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Editorial Colophon & Rotating Craft Badge -->
+          <div class="col-span-12 lg:col-span-4 flex flex-col items-start lg:items-end justify-between gap-8">
+            <div class="relative w-32 h-32 rounded-full bg-ivory-card border border-rule shadow-[0_12px_28px_-10px_rgba(59,42,47,0.14)] flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 120 120" class="w-28 h-28 animate-spin-slow" aria-label="Code · Systems · Craft">
+                <defs>
+                  <path id="badgeCirclePath" d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0" />
+                </defs>
+                <text fill="#3B2A2F" font-family="JetBrains Mono, monospace" font-size="10.2" letter-spacing="1.8">
+                  <textPath href="#badgeCirclePath" startOffset="0%">Code · Systems · Craft · </textPath>
+                </text>
+              </svg>
+              <span class="absolute w-3 h-3 rounded-full bg-rose-hover" aria-hidden="true"></span>
+            </div>
+
+            <div class="w-full bg-ivory-card border border-rule rounded-3xl p-6 flex flex-col gap-3">
+              <div class="flex items-center justify-between font-mono text-xs text-muted">
+                <span>Editorial Brief</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-apricot text-plum">Backend Focus</span>
+              </div>
+              <p class="font-display text-2xl text-plum leading-snug">
+                Zero overselling across <em class="italic">10,000+</em> concurrent requests.
+              </p>
+              <p class="font-mono text-xs text-muted">
+                Universal College of Engineering · Aug 2023 – Present
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tech Stack Carousel Strip (Warm apricot/yellow band from Portfolio 1) -->
+      <section aria-label="Core technologies" class="bg-apricot text-plum border-y border-rule py-5 overflow-hidden">
+        <div class="animate-marquee items-center gap-10">
+          <div class="flex items-center gap-10 shrink-0 pr-10">
+            <span class="font-display text-3xl text-plum">Java 21</span>
+            <span class="w-2 h-2 rounded-full bg-rose-hover shrink-0" aria-hidden="true"></span>
+            <span class="font-display text-3xl text-plum">Spring Boot</span>
+            <span class="w-2 h-2 rounded-full bg-rose-hover shrink-0" aria-hidden="true"></span>
+            <span class="font-display text-3xl text-plum">Apache Kafka</span>
+            <span class="w-2 h-2 rounded-full bg-rose-hover shrink-0" aria-hidden="true"></span>
+            <span class="font-display text-3xl text-plum">Redis Lua</span>
+            <span class="w-2 h-2 rounded-full bg-rose-hover shrink-0" aria-hidden="true"></span>
+            <span class="font-display text-3xl text-plum">Kubernetes</span>
+            <span class="w-2 h-2 rounded-full bg-rose-hover shrink-0" aria-hidden="true"></span>
+            <span class="font-display text-3xl text-plum">Docker</span>
+            <span class="w-2 h-2 rounded-full bg-rose-hover shrink-0" aria-hidden="true"></span>
+            <span class="font-display text-3xl text-plum">PostgreSQL</span>
+            <span class="w-2 h-2 rounded-full bg-rose-hover shrink-0" aria-hidden="true"></span>
+            <span class="font-display text-3xl text-plum">AWS</span>
+            <span class="w-2 h-2 rounded-full bg-rose-hover shrink-0" aria-hidden="true"></span>
+          </div>
+          <div class="flex items-center gap-10 shrink-0 pr-10" aria-hidden="true">
+            <span class="font-display text-3xl text-plum">Java 21</span>
+            <span class="w-2 h-2 rounded-full bg-rose-hover shrink-0"></span>
+            <span class="font-display text-3xl text-plum">Spring Boot</span>
+            <span class="w-2 h-2 rounded-full bg-rose-hover shrink-0"></span>
+            <span class="font-display text-3xl text-plum">Apache Kafka</span>
+            <span class="w-2 h-2 rounded-full bg-rose-hover shrink-0"></span>
+            <span class="font-display text-3xl text-plum">Redis Lua</span>
+            <span class="w-2 h-2 rounded-full bg-rose-hover shrink-0"></span>
+            <span class="font-display text-3xl text-plum">Kubernetes</span>
+            <span class="w-2 h-2 rounded-full bg-rose-hover shrink-0"></span>
+            <span class="font-display text-3xl text-plum">Docker</span>
+            <span class="w-2 h-2 rounded-full bg-rose-hover shrink-0"></span>
+            <span class="font-display text-3xl text-plum">PostgreSQL</span>
+            <span class="w-2 h-2 rounded-full bg-rose-hover shrink-0"></span>
+            <span class="font-display text-3xl text-plum">AWS</span>
+            <span class="w-2 h-2 rounded-full bg-rose-hover shrink-0"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- About: Asymmetric 12-column editorial spread -->
+      <section id="about" class="px-12 py-24 border-b border-rule">
+        <div class="max-w-[1200px] mx-auto grid grid-cols-12 gap-8 items-start">
+          <div class="col-span-12 lg:col-span-4 flex flex-col gap-3">
+            <span class="font-mono text-xs text-muted">00 / Profile</span>
+            <h2 class="font-display text-4xl lg:text-5xl leading-tight text-plum">
+              Calm software under <em class="italic">heavy load</em>
+            </h2>
+          </div>
+
+          <div class="col-span-12 lg:col-span-8 flex flex-col gap-10">
+            <p class="text-lg leading-relaxed text-plum max-w-2xl">
+              I focus on the parts of software recruiters only notice when they fail: atomic seat locks, multi-broker event pipelines, and self-healing services. At Universal College of Engineering, I balance systems engineering with leading hackathon teams and serving as Cultural Secretary on the student council.
+            </p>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-8 border-t border-rule">
+              <div>
+                <p class="font-mono text-xs text-muted mb-2">Degree</p>
+                <p class="font-display text-xl text-plum">B.E. Computer Engineering</p>
+                <p class="font-mono text-xs text-muted mt-1">Aug 2023 – Present</p>
+              </div>
+              <div>
+                <p class="font-mono text-xs text-muted mb-2">Standing</p>
+                <p class="font-display text-3xl text-plum tabular-nums">9.34 / 10</p>
+                <p class="font-mono text-xs text-muted mt-1">Cumulative GPA</p>
+              </div>
+              <div>
+                <p class="font-mono text-xs text-muted mb-2">Hackathons</p>
+                <p class="font-display text-xl text-plum">1st Place · 5th Place</p>
+                <p class="font-mono text-xs text-muted mt-1">CODE AUTOMATA · NEXTHACK</p>
+              </div>
+              <div>
+                <p class="font-mono text-xs text-muted mb-2">Leadership</p>
+                <p class="font-display text-xl text-plum">Cultural Secretary</p>
+                <p class="font-mono text-xs text-muted mt-1">College Student Council</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects: Four Magazine Spreads on Deep Plum-Brown -->
+      <section id="projects" class="bg-plum text-ivory px-12 py-24">
+        <div class="max-w-[1200px] mx-auto flex flex-col gap-20">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-ivory/20">
+            <div>
+              <span class="font-mono text-xs text-plum-muted">Selected Works</span>
+              <h2 class="font-display text-5xl lg:text-6xl text-ivory mt-2">
+                Four <em class="italic text-apricot">magazine spreads</em>
+              </h2>
+            </div>
+            <p class="text-sm text-plum-muted max-w-sm">
+              Distributed backend systems, high-concurrency engines, and desktop tooling built for resilience and observability.
+            </p>
+          </div>
+
+          <!-- Spread 01: Medicore -->
+          <article class="grid grid-cols-12 gap-8 items-center pb-16 border-b border-ivory/20">
+            <div class="col-span-12 lg:col-span-1 self-start">
+              <span class="font-display text-6xl italic text-apricot">01</span>
+            </div>
+            <div class="col-span-12 lg:col-span-6">
+              <figure class="rounded-3xl overflow-hidden border border-ivory/15 bg-plum-surface">
+                <img src="../../images/project_self_healing.jpg" alt="Medicore self-healing microservices platform" class="w-full aspect-video object-cover">
+                <figcaption class="px-5 py-3 font-mono text-xs text-plum-muted border-t border-ivory/15">
+                  Fig 01.1 — Prometheus metrics → Python ML anomaly detector → Kafka → Kubernetes remediation
+                </figcaption>
+              </figure>
+            </div>
+            <div class="col-span-12 lg:col-span-5 flex flex-col gap-5">
+              <div class="flex items-center justify-between font-mono text-xs text-apricot">
+                <span>Aug 2026 – Present</span>
+                <span>In development</span>
+              </div>
+              <h3 class="font-display text-4xl text-ivory">Medicore</h3>
+              <p class="text-base leading-relaxed text-plum-muted text-balance">
+                Self-healing microservices architecture for a hospital system with Kubernetes orchestration, Kafka event streaming, Prometheus monitoring, and ML-driven anomaly detection.
+              </p>
+              <p class="text-sm leading-relaxed text-plum-muted">
+                Implemented admin and clinical services, the Python ML anomaly-detection module, and the automated failure-detection and remediation control loop.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full border border-ivory/20 font-mono text-xs text-ivory">Kubernetes</span>
+                <span class="px-3 py-1 rounded-full border border-ivory/20 font-mono text-xs text-ivory">Apache Kafka</span>
+                <span class="px-3 py-1 rounded-full border border-ivory/20 font-mono text-xs text-ivory">Prometheus</span>
+                <span class="px-3 py-1 rounded-full border border-ivory/20 font-mono text-xs text-ivory">Python</span>
+              </div>
+              <a href="https://github.com/ShvetGhareWork" class="inline-flex items-center gap-2 text-sm font-medium text-apricot hover:text-ivory transition-colors w-fit pt-2">
+                <span>View repository on GitHub →</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Spread 02: Ticketizer (asymmetric flip) -->
+          <article class="grid grid-cols-12 gap-8 items-center pb-16 border-b border-ivory/20">
+            <div class="col-span-12 lg:col-span-1 self-start">
+              <span class="font-display text-6xl italic text-apricot">02</span>
+            </div>
+            <div class="col-span-12 lg:col-span-5 flex flex-col gap-5 order-2 lg:order-1">
+              <div class="flex items-center justify-between font-mono text-xs text-apricot">
+                <span>Jun 2026 – Oct 2026</span>
+                <span>10,000+ reqs · 0 oversell</span>
+              </div>
+              <h3 class="font-display text-4xl text-ivory">Ticketizer</h3>
+              <p class="text-base leading-relaxed text-plum-muted">
+                Distributed high-concurrency booking engine using Redis atomic Lua scripts for seat locking and HMAC-SHA256 validated payment webhooks.
+              </p>
+              <p class="text-sm leading-relaxed text-plum-muted">
+                Achieved zero overselling across 10,000+ simultaneous booking requests; Kafka event pipeline absorbed write bursts of 10,000+ events/sec while keeping PostgreSQL available.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full border border-ivory/20 font-mono text-xs text-ivory">Java 21</span>
+                <span class="px-3 py-1 rounded-full border border-ivory/20 font-mono text-xs text-ivory">Spring Boot</span>
+                <span class="px-3 py-1 rounded-full border border-ivory/20 font-mono text-xs text-ivory">Next.js 15</span>
+                <span class="px-3 py-1 rounded-full border border-ivory/20 font-mono text-xs text-ivory">Redis Lua</span>
+                <span class="px-3 py-1 rounded-full border border-ivory/20 font-mono text-xs text-ivory">Apache Kafka</span>
+                <span class="px-3 py-1 rounded-full border border-ivory/20 font-mono text-xs text-ivory">PostgreSQL</span>
+              </div>
+              <a href="https://github.com/ShvetGhareWork" class="inline-flex items-center gap-2 text-sm font-medium text-apricot hover:text-ivory transition-colors w-fit pt-2">
+                <span>View repository on GitHub →</span>
+              </a>
+            </div>
+            <div class="col-span-12 lg:col-span-6 order-1 lg:order-2">
+              <figure class="rounded-3xl overflow-hidden border border-ivory/15 bg-plum-surface">
+                <img src="../../images/project_ticketizer.jpg" alt="Ticketizer booking engine interface" class="w-full aspect-video object-cover">
+                <figcaption class="px-5 py-3 font-mono text-xs text-plum-muted border-t border-ivory/15">
+                  Fig 02.1 — Atomic Redis Lua seat lock → HMAC-SHA256 webhook → Kafka 10k/s → PostgreSQL
+                </figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <!-- Spread 03: Atlas -->
+          <article class="grid grid-cols-12 gap-8 items-center pb-16 border-b border-ivory/20">
+            <div class="col-span-12 lg:col-span-1 self-start">
+              <span class="font-display text-6xl italic text-apricot">03</span>
+            </div>
+            <div class="col-span-12 lg:col-span-6">
+              <figure class="rounded-3xl overflow-hidden border border-ivory/15 bg-plum-surface">
+                <img src="../../images/project_atlas.jpg" alt="Atlas microservices supply chain platform" class="w-full aspect-video object-cover">
+                <figcaption class="px-5 py-3 font-mono text-xs text-plum-muted border-t border-ivory/15">
+                  Fig 03.1 — 5 Microservices · SAGA Pattern · Zipkin Tracing · Prometheus &amp; Grafana
+                </figcaption>
+              </figure>
+            </div>
+            <div class="col-span-12 lg:col-span-5 flex flex-col gap-5">
+              <div class="flex items-center justify-between font-mono text-xs text-apricot">
+                <span>Apr 2026 – May 2026</span>
+                <span>5 Microservices</span>
+              </div>
+              <h3 class="font-display text-4xl text-ivory">Atlas</h3>
+              <p class="text-base leading-relaxed text-plum-muted">
+                Inventory and supply chain microservices platform spanning 5 services (API Gateway, Identity, Inventory, Order, AI Optimizer) with SAGA orchestration and Optimistic Locking.
+              </p>
+              <p class="text-sm leading-relaxed text-plum-muted">
+                Multi-broker Kafka high availability, full Zipkin distributed tracing, Prometheus/Grafana metrics, and automated Docker deployments via GitHub Actions CI/CD.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full border border-ivory/20 font-mono text-xs text-ivory">Spring Boot</span>
+                <span class="px-3 py-1 rounded-full border border-ivory/20 font-mono text-xs text-ivory">Apache Kafka</span>
+                <span class="px-3 py-1 rounded-full border border-ivory/20 font-mono text-xs text-ivory">PostgreSQL</span>
+                <span class="px-3 py-1 rounded-full border border-ivory/20 font-mono text-xs text-ivory">Zipkin</span>
+                <span class="px-3 py-1 rounded-full border border-ivory/20 font-mono text-xs text-ivory">Prometheus</span>
+                <span class="px-3 py-1 rounded-full border border-ivory/20 font-mono text-xs text-ivory">Docker</span>
+              </div>
+              <a href="https://github.com/ShvetGhareWork" class="inline-flex items-center gap-2 text-sm font-medium text-apricot hover:text-ivory transition-colors w-fit pt-2">
+                <span>View repository on GitHub →</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Spread 04: Sonance -->
+          <article class="grid grid-cols-12 gap-8 items-center">
+            <div class="col-span-12 lg:col-span-1 self-start">
+              <span class="font-display text-6xl italic text-apricot">04</span>
+            </div>
+            <div class="col-span-12 lg:col-span-5 flex flex-col gap-5">
+              <div class="flex items-center justify-between font-mono text-xs text-apricot">
+                <span>Oct 2026 – Nov 2026</span>
+                <span>Desktop Application</span>
+              </div>
+              <h3 class="font-display text-4xl text-ivory">Sonance</h3>
+              <p class="text-base leading-relaxed text-plum-muted">
+                Keyless cinematic Windows desktop music player powered by a Java 21 Spring Boot backend.
+              </p>
+              <a href="https://github.com/ShvetGhareWork" class="inline-flex items-center gap-2 text-sm font-medium text-apricot hover:text-ivory transition-colors w-fit pt-1">
+                <span>View repository on GitHub →</span>
+              </a>
+            </div>
+            <div class="col-span-12 lg:col-span-6 bg-plum-surface border border-ivory/15 rounded-3xl p-8 flex flex-col gap-5">
+              <div class="bg-plum/70 border border-ivory/15 rounded-2xl px-4 py-3">
+                <svg viewBox="0 0 420 40" class="w-full h-10" fill="none" aria-label="Sonance architecture flow">
+                  <line x1="56" y1="16" x2="148" y2="16" stroke="#D98E82" stroke-width="1.25" />
+                  <line x1="172" y1="16" x2="262" y2="16" stroke="#D98E82" stroke-width="1.25" />
+                  <line x1="286" y1="16" x2="366" y2="16" stroke="#D98E82" stroke-width="1.25" />
+                  <circle cx="46" cy="16" r="4.5" fill="#D98E82" />
+                  <circle cx="160" cy="16" r="4.5" fill="#3B2A2F" stroke="#D98E82" stroke-width="1.5" />
+                  <circle cx="274" cy="16" r="4.5" fill="#3B2A2F" stroke="#D98E82" stroke-width="1.5" />
+                  <circle cx="374" cy="16" r="4.5" fill="#F2C9A0" />
+                  <text x="46" y="34" text-anchor="middle" fill="#DFD3D7" font-family="JetBrains Mono, monospace" font-size="9">Electron</text>
+                  <text x="160" y="34" text-anchor="middle" fill="#DFD3D7" font-family="JetBrains Mono, monospace" font-size="9">Range Proxy</text>
+                  <text x="274" y="34" text-anchor="middle" fill="#DFD3D7" font-family="JetBrains Mono, monospace" font-size="9">SSE Import</text>
+                  <text x="374" y="34" text-anchor="middle" fill="#DFD3D7" font-family="JetBrains Mono, monospace" font-size="9">SQLite</text>
+                </svg>
+              </div>
+              <p class="text-sm leading-relaxed text-plum-muted">
+                Streams audio without API keys using an HTTP Range proxy for seeking and automatic stream URL recovery with a yt-dlp fallback. Includes Spotify and YouTube playlist import with real-time SSE progress, a fuzzy-scoring song matcher, synced lyrics, and persistent SQLite state.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full border border-ivory/20 font-mono text-xs text-ivory">Java 21</span>
+                <span class="px-3 py-1 rounded-full border border-ivory/20 font-mono text-xs text-ivory">Spring Boot</span>
+                <span class="px-3 py-1 rounded-full border border-ivory/20 font-mono text-xs text-ivory">React</span>
+                <span class="px-3 py-1 rounded-full border border-ivory/20 font-mono text-xs text-ivory">TypeScript</span>
+                <span class="px-3 py-1 rounded-full border border-ivory/20 font-mono text-xs text-ivory">Electron</span>
+                <span class="px-3 py-1 rounded-full border border-ivory/20 font-mono text-xs text-ivory">SQLite</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Experience & Recognition -->
+      <section id="experience" class="px-12 py-24 border-b border-rule">
+        <div class="max-w-[1200px] mx-auto grid grid-cols-12 gap-8 items-start">
+          <div class="col-span-12 lg:col-span-4">
+            <span class="font-mono text-xs text-muted">04 / Experience &amp; Awards</span>
+            <h2 class="font-display text-4xl lg:text-5xl text-plum mt-2">
+              Leadership in <em class="italic">delivery</em>
+            </h2>
+            <p class="text-sm text-muted mt-4 leading-relaxed">
+              From leading hackathon-winning teams to organizing campus-wide cultural festivals as Cultural Secretary on the College Student Council.
+            </p>
+          </div>
+
+          <div class="col-span-12 lg:col-span-8 flex flex-col gap-8">
+            <article class="bg-ivory-card border border-rule rounded-3xl p-8 flex flex-col gap-5">
+              <div class="flex flex-wrap items-baseline justify-between gap-3">
+                <div>
+                  <h3 class="font-display text-3xl text-plum">Project Lead &amp; Full-Stack Developer — EduAble</h3>
+                  <p class="font-mono text-xs text-muted mt-1">Feb 2026 · Accessibility-First LMS · Next.js, Node.js, MongoDB, FFmpeg, n8n, Google Cloud Storage</p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-apricot text-plum font-mono text-xs font-medium">
+                  <span class="material-symbols-outlined text-sm text-rose-hover" aria-hidden="true">emoji_events</span>
+                  <span>1st Place · CODE AUTOMATA VER. 2.0</span>
+                </span>
+              </div>
+              <ul class="flex flex-col gap-3 text-base text-plum leading-relaxed list-disc pl-5">
+                <li>Reduced caption setup time by ~80% by engineering an automated n8n webhook and FFmpeg pipeline that extracts audio and generates SRT subtitle files on every upload.</li>
+                <li>Designed and deployed a full-stack LMS across 3 disability categories (visual, hearing, cognitive) with accessible video streaming, AI transcripts, and JWT authentication, serving 100+ users.</li>
+                <li>Led the team and owned delivery of EduAble, winning 1st place at CODE AUTOMATA VER. 2.0 (CSMIT Panvel) among 20+ teams.</li>
+              </ul>
+            </article>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div class="bg-ivory-card border border-rule rounded-2xl p-6 flex flex-col gap-3">
+                <span class="font-mono text-xs text-muted">Achievements &amp; Assessments</span>
+                <ul class="flex flex-col gap-2.5 text-sm text-plum leading-relaxed">
+                  <li><strong>NEXTHACK 2.0, IITM Janakpuri, Delhi</strong> — 5th place among 500+ teams.</li>
+                  <li><strong>TCS iON NQT – IT (Aug 2026)</strong> — 72.95% Cognitive, 71.12% Advanced Aptitude.</li>
+                  <li><strong>Cultural Secretary</strong> — College Student Council leadership.</li>
+                </ul>
+              </div>
+              <div class="bg-ivory-card border border-rule rounded-2xl p-6 flex flex-col gap-3">
+                <span class="font-mono text-xs text-muted">Certifications &amp; Coursework</span>
+                <ul class="flex flex-col gap-2.5 text-sm text-plum leading-relaxed">
+                  <li><strong>AWS Cloud Practitioner Essentials</strong> (AWS, 2024)</li>
+                  <li><strong>MongoDB Basics</strong> (MongoDB University, 2024)</li>
+                  <li><strong>Coursework:</strong> AWS Solutions Architect, Node.js, React, Docker.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills & Coding Index -->
+      <section id="skills" class="px-12 py-24">
+        <div class="max-w-[1200px] mx-auto flex flex-col gap-12">
+          <div class="grid grid-cols-12 gap-8 items-start">
+            <div class="col-span-12 lg:col-span-4">
+              <span class="font-mono text-xs text-muted">05 / Technical Index</span>
+              <h2 class="font-display text-4xl lg:text-5xl text-plum mt-2">
+                Tools &amp; <em class="italic">craft</em>
+              </h2>
+              <p class="text-sm text-muted mt-4 leading-relaxed">
+                Spoken languages: English, Marathi, Hindi, Japanese (learning).
+              </p>
+            </div>
+
+            <div class="col-span-12 lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div class="p-6 rounded-2xl bg-ivory-card border border-rule flex flex-col gap-3">
+                <h3 class="font-mono text-xs text-muted">Languages</h3>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1 rounded-full bg-ivory border border-rule text-xs font-medium text-plum">Java</span>
+                  <span class="px-3 py-1 rounded-full bg-ivory border border-rule text-xs font-medium text-plum">Python</span>
+                  <span class="px-3 py-1 rounded-full bg-ivory border border-rule text-xs font-medium text-plum">TypeScript</span>
+                  <span class="px-3 py-1 rounded-full bg-ivory border border-rule text-xs font-medium text-plum">SQL</span>
+                  <span class="px-3 py-1 rounded-full bg-ivory border border-rule text-xs font-medium text-plum">Lua</span>
+                </div>
+              </div>
+
+              <div class="p-6 rounded-2xl bg-ivory-card border border-rule flex flex-col gap-3">
+                <h3 class="font-mono text-xs text-muted">Frameworks &amp; Libraries</h3>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1 rounded-full bg-ivory border border-rule text-xs font-medium text-plum">Spring Boot</span>
+                  <span class="px-3 py-1 rounded-full bg-ivory border border-rule text-xs font-medium text-plum">FastAPI</span>
+                  <span class="px-3 py-1 rounded-full bg-ivory border border-rule text-xs font-medium text-plum">Next.js</span>
+                  <span class="px-3 py-1 rounded-full bg-ivory border border-rule text-xs font-medium text-plum">React.js</span>
+                  <span class="px-3 py-1 rounded-full bg-ivory border border-rule text-xs font-medium text-plum">Node.js</span>
+                  <span class="px-3 py-1 rounded-full bg-ivory border border-rule text-xs font-medium text-plum">LangChain</span>
+                  <span class="px-3 py-1 rounded-full bg-ivory border border-rule text-xs font-medium text-plum">Electron</span>
+                </div>
+              </div>
+
+              <div class="p-6 rounded-2xl bg-ivory-card border border-rule flex flex-col gap-3">
+                <h3 class="font-mono text-xs text-muted">Databases &amp; Messaging</h3>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1 rounded-full bg-ivory border border-rule text-xs font-medium text-plum">Apache Kafka</span>
+                  <span class="px-3 py-1 rounded-full bg-ivory border border-rule text-xs font-medium text-plum">Redis</span>
+                  <span class="px-3 py-1 rounded-full bg-ivory border border-rule text-xs font-medium text-plum">PostgreSQL</span>
+                  <span class="px-3 py-1 rounded-full bg-ivory border border-rule text-xs font-medium text-plum">MongoDB</span>
+                  <span class="px-3 py-1 rounded-full bg-ivory border border-rule text-xs font-medium text-plum">SQLite</span>
+                </div>
+              </div>
+
+              <div class="p-6 rounded-2xl bg-ivory-card border border-rule flex flex-col gap-3">
+                <h3 class="font-mono text-xs text-muted">Cloud, DevOps &amp; Tooling</h3>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1 rounded-full bg-ivory border border-rule text-xs font-medium text-plum">AWS (EC2, S3, IAM, Route 53)</span>
+                  <span class="px-3 py-1 rounded-full bg-ivory border border-rule text-xs font-medium text-plum">Docker</span>
+                  <span class="px-3 py-1 rounded-full bg-ivory border border-rule text-xs font-medium text-plum">Kubernetes</span>
+                  <span class="px-3 py-1 rounded-full bg-ivory border border-rule text-xs font-medium text-plum">GitHub Actions</span>
+                  <span class="px-3 py-1 rounded-full bg-ivory border border-rule text-xs font-medium text-plum">Prometheus</span>
+                  <span class="px-3 py-1 rounded-full bg-ivory border border-rule text-xs font-medium text-plum">Grafana</span>
+                  <span class="px-3 py-1 rounded-full bg-ivory border border-rule text-xs font-medium text-plum">Zipkin</span>
+                  <span class="px-3 py-1 rounded-full bg-ivory border border-rule text-xs font-medium text-plum">REST &amp; JWT</span>
+                  <span class="px-3 py-1 rounded-full bg-ivory border border-rule text-xs font-medium text-plum">Maven</span>
+                  <span class="px-3 py-1 rounded-full bg-ivory border border-rule text-xs font-medium text-plum">Postman</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coding Profiles: LeetCode, GitHub & Codeforces with Avatar Circles, Graphs & Heatmaps -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+            <!-- LeetCode -->
+            <a href="https://leetcode.com/u/notshvet-exe" class="p-6 rounded-3xl bg-ivory-card border border-rule hover:border-rose-hover transition-colors flex flex-col justify-between gap-4 shadow-[0_10px_28px_-14px_rgba(59,42,47,0.1)]">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <!-- Circular profile image import slot -->
+                  <div class="w-11 h-11 rounded-full border-2 border-dashed border-rose-hover bg-ivory flex items-center justify-center shrink-0" title="Import LeetCode profile avatar (@notshvet-exe)">
+                    <span class="font-mono text-xs font-medium text-plum">SG</span>
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-1.5">
+                      <span class="material-symbols-outlined text-rose-hover text-base" aria-hidden="true">code_blocks</span>
+                      <span class="font-display text-xl text-plum">LeetCode</span>
+                    </div>
+                    <span class="font-mono text-xs text-muted">@notshvet-exe</span>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-apricot text-plum font-mono text-xs">
+                  <span class="material-symbols-outlined text-sm" aria-hidden="true">account_tree</span>
+                  <span>DP</span>
+                </span>
+              </div>
+
+              <div class="flex items-baseline justify-between gap-2">
+                <span class="font-display text-2xl text-plum tabular-nums">415+ solved · 1500</span>
+                <span class="material-symbols-outlined text-rose-hover text-lg shrink-0" aria-hidden="true">arrow_outward</span>
+              </div>
+
+              <!-- Rating trend sparkline graph -->
+              <div class="bg-ivory border border-rule rounded-2xl p-3 flex flex-col gap-2">
+                <div class="flex items-center justify-between font-mono text-[10px] text-muted">
+                  <span>Contest Rating Trend</span>
+                  <span>1500</span>
+                </div>
+                <svg viewBox="0 0 220 42" class="w-full h-10" fill="none" aria-hidden="true">
+                  <path d="M4 34 C 30 32, 48 28, 72 26 C 96 24, 114 18, 138 19 C 162 20, 184 11, 214 8 L 214 40 L 4 40 Z" fill="#F2C9A0" opacity="0.45" />
+                  <path d="M4 34 C 30 32, 48 28, 72 26 C 96 24, 114 18, 138 19 C 162 20, 184 11, 214 8" stroke="#C8786B" stroke-width="2" stroke-linecap="round" />
+                  <circle cx="72" cy="26" r="2.5" fill="#3B2A2F" />
+                  <circle cx="138" cy="19" r="2.5" fill="#3B2A2F" />
+                  <circle cx="214" cy="8" r="3.5" fill="#C8786B" />
+                </svg>
+              </div>
+
+              <!-- Editorial warm-palette activity heatmap -->
+              <svg viewBox="0 0 216 34" class="w-full h-auto" aria-hidden="true">
+                <rect x="0" y="0" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="12" y="0" width="8" height="8" rx="2" fill="#F2C9A0" />
+                <rect x="24" y="0" width="8" height="8" rx="2" fill="#D98E82" opacity="0.65" />
+                <rect x="36" y="0" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="48" y="0" width="8" height="8" rx="2" fill="#C8786B" />
+                <rect x="60" y="0" width="8" height="8" rx="2" fill="#F2C9A0" />
+                <rect x="72" y="0" width="8" height="8" rx="2" fill="#D98E82" />
+                <rect x="84" y="0" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="96" y="0" width="8" height="8" rx="2" fill="#C8786B" />
+                <rect x="108" y="0" width="8" height="8" rx="2" fill="#F2C9A0" />
+                <rect x="120" y="0" width="8" height="8" rx="2" fill="#D98E82" opacity="0.7" />
+                <rect x="132" y="0" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="144" y="0" width="8" height="8" rx="2" fill="#C8786B" />
+                <rect x="156" y="0" width="8" height="8" rx="2" fill="#F2C9A0" />
+                <rect x="168" y="0" width="8" height="8" rx="2" fill="#D98E82" />
+                <rect x="180" y="0" width="8" height="8" rx="2" fill="#C8786B" />
+                <rect x="192" y="0" width="8" height="8" rx="2" fill="#F2C9A0" />
+                <rect x="204" y="0" width="8" height="8" rx="2" fill="#C8786B" />
+                <rect x="0" y="12" width="8" height="8" rx="2" fill="#F2C9A0" />
+                <rect x="12" y="12" width="8" height="8" rx="2" fill="#C8786B" />
+                <rect x="24" y="12" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="36" y="12" width="8" height="8" rx="2" fill="#D98E82" />
+                <rect x="48" y="12" width="8" height="8" rx="2" fill="#F2C9A0" />
+                <rect x="60" y="12" width="8" height="8" rx="2" fill="#C8786B" />
+                <rect x="72" y="12" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="84" y="12" width="8" height="8" rx="2" fill="#F2C9A0" />
+                <rect x="96" y="12" width="8" height="8" rx="2" fill="#D98E82" />
+                <rect x="108" y="12" width="8" height="8" rx="2" fill="#C8786B" />
+                <rect x="120" y="12" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="132" y="12" width="8" height="8" rx="2" fill="#D98E82" />
+                <rect x="144" y="12" width="8" height="8" rx="2" fill="#F2C9A0" />
+                <rect x="156" y="12" width="8" height="8" rx="2" fill="#C8786B" />
+                <rect x="168" y="12" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="180" y="12" width="8" height="8" rx="2" fill="#F2C9A0" />
+                <rect x="192" y="12" width="8" height="8" rx="2" fill="#D98E82" />
+                <rect x="204" y="12" width="8" height="8" rx="2" fill="#F2C9A0" />
+                <rect x="0" y="24" width="8" height="8" rx="2" fill="#D98E82" />
+                <rect x="12" y="24" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="24" y="24" width="8" height="8" rx="2" fill="#F2C9A0" />
+                <rect x="36" y="24" width="8" height="8" rx="2" fill="#C8786B" />
+                <rect x="48" y="24" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="60" y="24" width="8" height="8" rx="2" fill="#D98E82" />
+                <rect x="72" y="24" width="8" height="8" rx="2" fill="#F2C9A0" />
+                <rect x="84" y="24" width="8" height="8" rx="2" fill="#C8786B" />
+                <rect x="96" y="24" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="108" y="24" width="8" height="8" rx="2" fill="#F2C9A0" />
+                <rect x="120" y="24" width="8" height="8" rx="2" fill="#C8786B" />
+                <rect x="132" y="24" width="8" height="8" rx="2" fill="#F2C9A0" />
+                <rect x="144" y="24" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="156" y="24" width="8" height="8" rx="2" fill="#D98E82" />
+                <rect x="168" y="24" width="8" height="8" rx="2" fill="#C8786B" />
+                <rect x="180" y="24" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="192" y="24" width="8" height="8" rx="2" fill="#C8786B" />
+                <rect x="204" y="24" width="8" height="8" rx="2" fill="#D98E82" />
+              </svg>
+            </a>
+
+            <!-- GitHub -->
+            <a href="https://github.com/ShvetGhareWork" class="p-6 rounded-3xl bg-ivory-card border border-rule hover:border-rose-hover transition-colors flex flex-col justify-between gap-4 shadow-[0_10px_28px_-14px_rgba(59,42,47,0.1)]">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <!-- Circular profile image import slot -->
+                  <div class="w-11 h-11 rounded-full border-2 border-dashed border-plum/50 bg-ivory flex items-center justify-center shrink-0" title="Import GitHub profile avatar (@ShvetGhareWork)">
+                    <span class="font-mono text-xs font-medium text-plum">SG</span>
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-1.5">
+                      <span class="material-symbols-outlined text-rose-hover text-base" aria-hidden="true">commit</span>
+                      <span class="font-display text-xl text-plum">GitHub</span>
+                    </div>
+                    <span class="font-mono text-xs text-muted">@ShvetGhareWork</span>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-ivory border border-rule font-mono text-xs text-muted">Activity</span>
+              </div>
+
+              <div class="flex items-baseline justify-between gap-2">
+                <span class="font-display text-2xl text-plum">Open source &amp; systems</span>
+                <span class="material-symbols-outlined text-rose-hover text-lg shrink-0" aria-hidden="true">arrow_outward</span>
+              </div>
+
+              <!-- Commit velocity sparkline graph -->
+              <div class="bg-ivory border border-rule rounded-2xl p-3 flex flex-col gap-2">
+                <div class="flex items-center justify-between font-mono text-[10px] text-muted">
+                  <span>Commit Velocity</span>
+                  <span>2026</span>
+                </div>
+                <svg viewBox="0 0 220 42" class="w-full h-10" fill="none" aria-hidden="true">
+                  <path d="M4 30 C 28 24, 46 32, 68 20 C 90 8, 112 22, 136 16 C 160 10, 186 14, 214 6 L 214 40 L 4 40 Z" fill="#D98E82" opacity="0.25" />
+                  <path d="M4 30 C 28 24, 46 32, 68 20 C 90 8, 112 22, 136 16 C 160 10, 186 14, 214 6" stroke="#3B2A2F" stroke-width="2" stroke-linecap="round" />
+                  <circle cx="68" cy="20" r="2.5" fill="#C8786B" />
+                  <circle cx="136" cy="16" r="2.5" fill="#C8786B" />
+                  <circle cx="214" cy="6" r="3.5" fill="#3B2A2F" />
+                </svg>
+              </div>
+
+              <!-- Editorial plum-toned contribution heatmap -->
+              <svg viewBox="0 0 216 34" class="w-full h-auto" aria-hidden="true">
+                <rect x="0" y="0" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.2" />
+                <rect x="12" y="0" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.55" />
+                <rect x="24" y="0" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.8" />
+                <rect x="36" y="0" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.35" />
+                <rect x="48" y="0" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.9" />
+                <rect x="60" y="0" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.45" />
+                <rect x="72" y="0" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.75" />
+                <rect x="84" y="0" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="96" y="0" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.85" />
+                <rect x="108" y="0" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.5" />
+                <rect x="120" y="0" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.7" />
+                <rect x="132" y="0" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.3" />
+                <rect x="144" y="0" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.9" />
+                <rect x="156" y="0" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.6" />
+                <rect x="168" y="0" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.8" />
+                <rect x="180" y="0" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.95" />
+                <rect x="192" y="0" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.5" />
+                <rect x="204" y="0" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.85" />
+                <rect x="0" y="12" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.6" />
+                <rect x="12" y="12" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.85" />
+                <rect x="24" y="12" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="36" y="12" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.7" />
+                <rect x="48" y="12" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.4" />
+                <rect x="60" y="12" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.9" />
+                <rect x="72" y="12" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.3" />
+                <rect x="84" y="12" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.65" />
+                <rect x="96" y="12" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.75" />
+                <rect x="108" y="12" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.95" />
+                <rect x="120" y="12" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="132" y="12" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.8" />
+                <rect x="144" y="12" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.45" />
+                <rect x="156" y="12" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.9" />
+                <rect x="168" y="12" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.35" />
+                <rect x="180" y="12" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.7" />
+                <rect x="192" y="12" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.85" />
+                <rect x="204" y="12" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.6" />
+                <rect x="0" y="24" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.45" />
+                <rect x="12" y="24" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="24" y="24" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.6" />
+                <rect x="36" y="24" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.9" />
+                <rect x="48" y="24" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="60" y="24" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.7" />
+                <rect x="72" y="24" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.5" />
+                <rect x="84" y="24" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.85" />
+                <rect x="96" y="24" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="108" y="24" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.55" />
+                <rect x="120" y="24" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.9" />
+                <rect x="132" y="24" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.6" />
+                <rect x="144" y="24" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="156" y="24" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.75" />
+                <rect x="168" y="24" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.95" />
+                <rect x="180" y="24" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="192" y="24" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.8" />
+                <rect x="204" y="24" width="8" height="8" rx="2" fill="#3B2A2F" opacity="0.9" />
+              </svg>
+            </a>
+
+            <!-- Codeforces -->
+            <a href="https://codeforces.com/profile/notshvet.exe" class="p-6 rounded-3xl bg-ivory-card border border-rule hover:border-rose-hover transition-colors flex flex-col justify-between gap-4 shadow-[0_10px_28px_-14px_rgba(59,42,47,0.1)]">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <!-- Circular profile image import slot -->
+                  <div class="w-11 h-11 rounded-full border-2 border-dashed border-rose-hover bg-ivory flex items-center justify-center shrink-0" title="Import Codeforces profile avatar (notshvet.exe)">
+                    <span class="font-mono text-xs font-medium text-plum">SG</span>
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-1.5">
+                      <span class="material-symbols-outlined text-rose-hover text-base" aria-hidden="true">bar_chart</span>
+                      <span class="font-display text-xl text-plum">Codeforces</span>
+                    </div>
+                    <span class="font-mono text-xs text-muted">notshvet.exe</span>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-ivory border border-rule font-mono text-xs text-muted">Contests</span>
+              </div>
+
+              <div class="flex items-baseline justify-between gap-2">
+                <span class="font-display text-2xl text-plum tabular-nums">45+ solved · 661 max</span>
+                <span class="material-symbols-outlined text-rose-hover text-lg shrink-0" aria-hidden="true">arrow_outward</span>
+              </div>
+
+              <!-- Contest rating curve graph -->
+              <div class="bg-ivory border border-rule rounded-2xl p-3 flex flex-col gap-2">
+                <div class="flex items-center justify-between font-mono text-[10px] text-muted">
+                  <span>Max Rating Curve</span>
+                  <span>661</span>
+                </div>
+                <svg viewBox="0 0 220 42" class="w-full h-10" fill="none" aria-hidden="true">
+                  <path d="M4 36 C 32 34, 56 26, 84 28 C 112 30, 136 18, 164 14 C 184 11, 198 12, 214 9 L 214 40 L 4 40 Z" fill="#F2C9A0" opacity="0.45" />
+                  <path d="M4 36 C 32 34, 56 26, 84 28 C 112 30, 136 18, 164 14 C 184 11, 198 12, 214 9" stroke="#C8786B" stroke-width="2" stroke-linecap="round" />
+                  <circle cx="84" cy="28" r="2.5" fill="#3B2A2F" />
+                  <circle cx="164" cy="14" r="2.5" fill="#3B2A2F" />
+                  <circle cx="214" cy="9" r="3.5" fill="#C8786B" />
+                </svg>
+              </div>
+
+              <!-- Editorial warm-palette activity heatmap -->
+              <svg viewBox="0 0 216 34" class="w-full h-auto" aria-hidden="true">
+                <rect x="0" y="0" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="12" y="0" width="8" height="8" rx="2" fill="#F2C9A0" />
+                <rect x="24" y="0" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="36" y="0" width="8" height="8" rx="2" fill="#D98E82" opacity="0.7" />
+                <rect x="48" y="0" width="8" height="8" rx="2" fill="#F2C9A0" />
+                <rect x="60" y="0" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="72" y="0" width="8" height="8" rx="2" fill="#C8786B" />
+                <rect x="84" y="0" width="8" height="8" rx="2" fill="#F2C9A0" />
+                <rect x="96" y="0" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="108" y="0" width="8" height="8" rx="2" fill="#D98E82" />
+                <rect x="120" y="0" width="8" height="8" rx="2" fill="#F2C9A0" />
+                <rect x="132" y="0" width="8" height="8" rx="2" fill="#C8786B" />
+                <rect x="144" y="0" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="156" y="0" width="8" height="8" rx="2" fill="#F2C9A0" />
+                <rect x="168" y="0" width="8" height="8" rx="2" fill="#D98E82" />
+                <rect x="180" y="0" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="192" y="0" width="8" height="8" rx="2" fill="#C8786B" />
+                <rect x="204" y="0" width="8" height="8" rx="2" fill="#F2C9A0" />
+                <rect x="0" y="12" width="8" height="8" rx="2" fill="#D98E82" />
+                <rect x="12" y="12" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="24" y="12" width="8" height="8" rx="2" fill="#F2C9A0" />
+                <rect x="36" y="12" width="8" height="8" rx="2" fill="#C8786B" />
+                <rect x="48" y="12" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="60" y="12" width="8" height="8" rx="2" fill="#F2C9A0" />
+                <rect x="72" y="12" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="84" y="12" width="8" height="8" rx="2" fill="#D98E82" />
+                <rect x="96" y="12" width="8" height="8" rx="2" fill="#C8786B" />
+                <rect x="108" y="12" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="120" y="12" width="8" height="8" rx="2" fill="#F2C9A0" />
+                <rect x="132" y="12" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="144" y="12" width="8" height="8" rx="2" fill="#D98E82" />
+                <rect x="156" y="12" width="8" height="8" rx="2" fill="#C8786B" />
+                <rect x="168" y="12" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="180" y="12" width="8" height="8" rx="2" fill="#F2C9A0" />
+                <rect x="192" y="12" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="204" y="12" width="8" height="8" rx="2" fill="#D98E82" />
+                <rect x="0" y="24" width="8" height="8" rx="2" fill="#F2C9A0" />
+                <rect x="12" y="24" width="8" height="8" rx="2" fill="#D98E82" />
+                <rect x="24" y="24" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="36" y="24" width="8" height="8" rx="2" fill="#F2C9A0" />
+                <rect x="48" y="24" width="8" height="8" rx="2" fill="#C8786B" />
+                <rect x="60" y="24" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="72" y="24" width="8" height="8" rx="2" fill="#F2C9A0" />
+                <rect x="84" y="24" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="96" y="24" width="8" height="8" rx="2" fill="#D98E82" />
+                <rect x="108" y="24" width="8" height="8" rx="2" fill="#C8786B" />
+                <rect x="120" y="24" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="132" y="24" width="8" height="8" rx="2" fill="#F2C9A0" />
+                <rect x="144" y="24" width="8" height="8" rx="2" fill="#C8786B" />
+                <rect x="156" y="24" width="8" height="8" rx="2" fill="#DFD2C3" />
+                <rect x="168" y="24" width="8" height="8" rx="2" fill="#F2C9A0" />
+                <rect x="180" y="24" width="8" height="8" rx="2" fill="#D98E82" />
+                <rect x="192" y="24" width="8" height="8" rx="2" fill="#C8786B" />
+                <rect x="204" y="24" width="8" height="8" rx="2" fill="#DFD2C3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact: Full-width Dusty Rose Block with Oversized Heading -->
+      <section id="contact" class="bg-rose text-plum px-12 py-24">
+        <div class="max-w-[1200px] mx-auto grid grid-cols-12 gap-10 items-center">
+          <div class="col-span-12 lg:col-span-6 flex flex-col gap-6">
+            <span class="font-mono text-xs text-plum">06 / Correspondence</span>
+            <h2 class="font-display text-7xl lg:text-8xl leading-none text-plum">
+              Let’s <em class="italic">talk</em>
+            </h2>
+            <p class="text-lg text-plum max-w-md">
+              Open to backend engineering internships and full-time backend roles.
+            </p>
+            <div class="flex flex-col gap-2 font-mono text-sm text-plum pt-2">
+              <a href="mailto:ghareshvet2006@gmail.com" class="hover:underline w-fit">ghareshvet2006@gmail.com</a>
+              <a href="tel:+917249832504" class="hover:underline w-fit">+91 7249832504</a>
+              <a href="https://linkedin.com/in/shvetghare1234" class="hover:underline w-fit">linkedin.com/in/shvetghare1234</a>
+              <a href="https://github.com/ShvetGhareWork" class="hover:underline w-fit">github.com/ShvetGhareWork</a>
+              <a href="https://shvet.vercel.app" class="hover:underline w-fit">shvet.vercel.app</a>
+            </div>
+          </div>
+
+          <div class="col-span-12 lg:col-span-6">
+            <form id="contact-form" class="bg-ivory rounded-3xl p-8 flex flex-col gap-5 shadow-[0_20px_48px_-16px_rgba(59,42,47,0.2)]">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="flex flex-col gap-1.5 text-sm font-medium text-plum">
+                  Name
+                  <input type="text" required placeholder="Your name" class="rounded-xl border border-rule bg-ivory-card px-4 py-3 text-plum focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plum">
+                </label>
+                <label class="flex flex-col gap-1.5 text-sm font-medium text-plum">
+                  Email
+                  <input type="email" required placeholder="you@company.com" class="rounded-xl border border-rule bg-ivory-card px-4 py-3 text-plum focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plum">
+                </label>
+              </div>
+              <label class="flex flex-col gap-1.5 text-sm font-medium text-plum">
+                Message
+                <textarea rows="3" required placeholder="Tell me about the role or team..." class="rounded-xl border border-rule bg-ivory-card px-4 py-3 text-plum focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plum resize-none"></textarea>
+              </label>
+              <div class="flex flex-wrap items-center justify-between gap-4">
+                <button type="submit" class="px-7 py-3.5 rounded-full bg-plum text-ivory font-medium hover:bg-plum-surface transition-colors w-fit">
+                  Send note
+                </button>
+                <p id="form-status" class="font-mono text-xs text-plum" hidden>
+                  Thanks for reaching out — Shvet will reply shortly.
+                </p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-plum text-plum-muted px-12 py-8">
+      <div class="max-w-[1200px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+        <span>Shvet Ghare · Editorial Edition, 2026</span>
+        <div class="flex items-center gap-6">
+          <a href="https://github.com/ShvetGhareWork" class="hover:text-ivory">GitHub</a>
+          <a href="https://linkedin.com/in/shvetghare1234" class="hover:text-ivory">LinkedIn</a>
+          <a href="https://leetcode.com/u/notshvet-exe" class="hover:text-ivory">LeetCode</a>
+          <a href="https://codeforces.com/profile/notshvet.exe" class="hover:text-ivory">Codeforces</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('contact-form');
+      var status = document.getElementById('form-status');
+      if (form && status) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          status.hidden = false;
+          form.reset();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,119 +1,85 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-display: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
+  --font-body: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", monospace;
+}
+
 @theme {
-  --color-accent: #E10600;
-  --color-silver: #C0C0C0;
-  --color-charcoal: #2A2A2A;
-  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-fira-code), ui-monospace, SFMono-Regular, monospace;
-  --font-logo: var(--font-logo), cursive;
-}
+  --color-warm-cream: #F6F0E6;
+  --color-soft-card: #FFFBF5;
+  --color-warm-charcoal: #2B2622;
+  --color-muted-taupe: #7A7168;
+  --color-warm-border: #E5DCCB;
 
-/* 
-   FONTS: 100% Identical Across All Devices
-   -----------------------------------------
-   Your primary 'font-sans' is set to Outfit (modern geometric) everywhere. 
-   Option 1 & 2 are still loaded in layout.tsx as alternatives if needed.
-*/
-/* @media (max-width: 767px) {
-  :root {
-    --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  }
-} */
+  --color-forest-ink: #1F2A24;
+  --color-on-forest-ink: #F6F0E6;
+  --color-forest-surface: #28332D;
+  --color-on-forest-surface: #F6F0E6;
+  --color-forest-border: #3E4943;
+  --color-forest-muted: #BDCAC1;
 
-/* Tailwind 4 Class-Based Dark Mode Variant */
-@variant dark (&:where(.dark, .dark *));
+  --color-terracotta: #C2562F;
+  --color-on-terracotta: #FFFFFF;
+  --color-terracotta-hover: #A23F19;
+  --color-terracotta-tint: #FFEDE8;
+  --color-on-terracotta-tint: #5D1900;
 
-:root {
-  --background: #EAEAEF;
-  --foreground: #2A2A2A;
-  --accent: #E10600;
-  --silver: #C0C0C0;
-  --charcoal: #2A2A2A;
-  --muted: #D8D8DE;
-  --border: #C0C0C0;
-  
-  color-scheme: light;
-}
-
-.dark {
-  --background: #212124;
-  --foreground: #F2F2F5;
-  --accent: #E10600;
-  --silver: #C0C0C0;
-  --charcoal: #2A2A2A;
-  --muted: #2A2A2A;
-  --border: #3A3A3E;
-
-  color-scheme: dark;
+  --color-butter-yellow: #F3D98B;
+  --color-on-butter-yellow: #2B2622;
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-    background-color: var(--background);
-    color: var(--foreground);
-  }
-  
+  html,
   body {
-    background-color: var(--background);
-    color: var(--foreground);
-    min-height: 100vh;
-    margin: 0;
+    overflow-x: clip;
+    background-color: #F6F0E6;
+    color: #2B2622;
   }
 
-  /* Robust dark utility support */
-  * {
-    border-color: var(--border);
+  :focus-visible {
+    outline: 2px solid #C2562F;
+    outline-offset: 2px;
   }
 }
 
-/* Circular View Transition from Click Origin (Top-Right to Bottom-Left) */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
+@keyframes slow-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
-::view-transition-old(root) {
-  z-index: 1;
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: slow-marquee 38s linear infinite;
 }
 
-::view-transition-new(root) {
-  z-index: 99999;
+.animate-marquee:hover {
+  animation-play-state: paused;
 }
 
-/* Failsafe Utility Classes */
-.bg-theme { background-color: var(--background); }
-.text-theme { color: var(--foreground); }
-
-/* Custom Themed Scrollbar */
-html, body, * {
-  scrollbar-width: thin;
-  scrollbar-color: #333333 var(--background);
+@keyframes gentle-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
-::-webkit-scrollbar {
-  width: 10px !important;
-  height: 10px !important;
+.animate-spin-slow {
+  animation: gentle-spin 22s linear infinite;
 }
 
-::-webkit-scrollbar-track {
-  background: var(--background) !important;
-  border-left: 1px solid var(--border) !important;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #333333 !important;
-  border: 3px solid transparent !important;
-  background-clip: content-box !important;
-  border-radius: 10px !important;
-}
-
-.dark ::-webkit-scrollbar-thumb {
-  background: #444444 !important;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #E10600 !important;
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-spin-slow {
+    animation: none;
+  }
 }

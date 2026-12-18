@@ -1,54 +1,42 @@
 import type { Metadata, Viewport } from "next";
+import { Instrument_Serif, DM_Sans, JetBrains_Mono } from "next/font/google";
+import "./globals.css";
+import { ThemeProvider } from "@/components/ThemeProvider";
+import { ResumeModalProvider } from "@/components/ResumeModalProvider";
+import SmoothScroll from "@/components/SmoothScroll";
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
+  themeColor: "#F6F0E6",
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
 };
 
-import { Carattere, Fira_Code, Outfit, Inter, Plus_Jakarta_Sans } from "next/font/google";
-import "./globals.css";
-
-const firaCode = Fira_Code({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-fira-code",
-  display: "swap",
-});
-
-const outfit = Outfit({
-  subsets: ["latin"],
-  weight: ["400", "500", "700", "900"],
-  variable: "--font-outfit",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-plus-jakarta",
-  display: "swap",
-});
-
-const fontLogo = Carattere({
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
-  variable: "--font-logo",
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-dm-sans",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-jetbrains",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Shvet Ghare",
-  description: "Backend and distributed systems engineer. Spring Boot, Kafka, Redis, Next.js. AWS certified.",
+  title: "Shvet Ghare — Backend & Distributed Systems Engineer",
+  description:
+    "Final-year Computer Engineering student building distributed, concurrent, and fault-tolerant backend systems using Java 21, Spring Boot, Apache Kafka, Redis, and Kubernetes.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
@@ -59,15 +47,11 @@ export const metadata: Metadata = {
     telephone: false,
   },
   openGraph: {
-    title: "Shvet Ghare",
-    description: "Backend and distributed systems engineer. Spring Boot, Kafka, Redis, Next.js. AWS certified.",
+    title: "Shvet Ghare — Backend & Distributed Systems Engineer",
+    description:
+      "Backend & Distributed Systems Engineer. Java 21, Spring Boot, Apache Kafka, Redis, Kubernetes.",
   },
 };
-
-
-import { ThemeProvider } from "@/components/ThemeProvider";
-import { ResumeModalProvider } from "@/components/ResumeModalProvider";
-import SmoothScroll from "@/components/SmoothScroll";
 
 export default function RootLayout({
   children,
@@ -75,13 +59,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className={`${firaCode.variable} ${outfit.variable} ${inter.variable} ${plusJakartaSans.variable} ${fontLogo.variable}`}>
+    <html
+      lang="en"
+      className={`scroll-smooth ${instrumentSerif.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="bg-warm-cream text-warm-charcoal font-body antialiased selection:bg-terracotta selection:text-on-terracotta">
         <ThemeProvider>
           <ResumeModalProvider>
-            <SmoothScroll>
-              {children}
-            </SmoothScroll>
+            <SmoothScroll>{children}</SmoothScroll>
           </ResumeModalProvider>
         </ThemeProvider>
       </body>
