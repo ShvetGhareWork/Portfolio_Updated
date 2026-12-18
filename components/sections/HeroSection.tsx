@@ -1,325 +1,224 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Github, Linkedin } from "lucide-react";
-import { BlurText } from "@/components/ui/BlurText";
-import ThemeToggle from "@/components/ui/ThemeToggle";
-import { useTheme } from "@/components/ThemeProvider";
+import { useState } from "react";
+import { ArrowDown, Mail, Menu, X } from "lucide-react";
 import { useResumeModal } from "@/components/ResumeModalProvider";
 
-const menuItems = [
-    { label: "HOME", href: "#hero", highlight: true },
-    { label: "ABOUT", href: "#about" },
-    { label: "PROJECTS", href: "#projects" },
-    { label: "EXPERIENCE", href: "#experience" },
-    { label: "SKILLS", href: "#skills" },
-    { label: "EDUCATION", href: "#education" },
-    { label: "ACCOLADES", href: "#writing" },
-    { label: "CODING", href: "#leetcode" },
-    { label: "CONTACT", href: "#contact" },
+const techItems = [
+  "Java 21",
+  "Spring Boot",
+  "Apache Kafka",
+  "Redis Lua",
+  "Kubernetes",
+  "Docker",
+  "PostgreSQL",
+  "AWS",
 ];
 
 export default function HeroSection() {
-    const { theme, toggleTheme } = useTheme();
-    const { openResumeModal } = useResumeModal();
-    const isDark = theme === "dark";
-    const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const [activeSection, setActiveSection] = useState("hero");
-    const [isMobile, setIsMobile] = useState(false);
-    const menuRef = useRef<HTMLDivElement>(null);
-    const buttonRef = useRef<HTMLButtonElement>(null);
+  const { openResumeModal } = useResumeModal();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-    useEffect(() => {
-        const checkMobile = () => setIsMobile(window.innerWidth < 1024);
-        checkMobile();
-        window.addEventListener('resize', checkMobile);
-        return () => window.removeEventListener('resize', checkMobile);
-    }, []);
+  return (
+    <>
+      {/* Solid Warm Cream Editorial Masthead */}
+      <header className="sticky top-0 z-30 px-12 pt-6 pb-5 border-b border-warm-border bg-soft-card">
+        <div className="max-w-[1200px] mx-auto flex items-center justify-between gap-6">
+          <div className="flex items-baseline gap-4">
+            <a href="#" className="font-display text-[26px] leading-none tracking-[-0.3px] text-warm-charcoal">
+              Shvet Ghare
+            </a>
+            <span className="font-mono text-xs text-muted-taupe hidden sm:inline">
+              Backend &amp; distributed systems
+            </span>
+          </div>
 
-    useEffect(() => {
-        const observerOptions = {
-            root: null,
-            rootMargin: "-20% 0px -70% 0px",
-            threshold: 0,
-        };
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8 text-[15px] font-medium text-warm-charcoal">
+            <a
+              href="#about"
+              className="hover:text-terracotta transition-colors duration-[180ms] ease-[cubic-bezier(0.2,0,0,1)]"
+            >
+              Profile
+            </a>
+            <a
+              href="#projects"
+              className="hover:text-terracotta transition-colors duration-[180ms] ease-[cubic-bezier(0.2,0,0,1)]"
+            >
+              Spreads
+            </a>
+            <a
+              href="#experience"
+              className="hover:text-terracotta transition-colors duration-[180ms] ease-[cubic-bezier(0.2,0,0,1)]"
+            >
+              Experience
+            </a>
+            <a
+              href="#skills"
+              className="hover:text-terracotta transition-colors duration-[180ms] ease-[cubic-bezier(0.2,0,0,1)]"
+            >
+              Index
+            </a>
+            <button
+              type="button"
+              onClick={openResumeModal}
+              className="hover:text-terracotta transition-colors duration-[180ms] ease-[cubic-bezier(0.2,0,0,1)] cursor-pointer"
+            >
+              Resume
+            </button>
+            <a
+              href="#contact"
+              className="px-5 py-2.5 rounded-full bg-terracotta text-on-terracotta hover:bg-terracotta-hover transition-colors duration-[180ms] ease-[cubic-bezier(0.2,0,0,1)]"
+            >
+              Contact
+            </a>
+          </nav>
 
-        const handleIntersect = (entries: IntersectionObserverEntry[]) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    setActiveSection(entry.target.id);
-                }
-            });
-        };
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
+            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-warm-border bg-warm-cream text-warm-charcoal cursor-pointer"
+          >
+            {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
 
-        const observer = new IntersectionObserver(handleIntersect, observerOptions);
-        const sectionIds = ["hero", "about", "projects", "experience", "skills", "education", "writing", "leetcode", "contact"];
+        {mobileMenuOpen && (
+          <nav
+            aria-label="Mobile navigation"
+            className="md:hidden max-w-[1200px] mx-auto pt-4 mt-4 border-t border-warm-border flex flex-col gap-2 text-[15px] font-medium"
+          >
+            <a href="#about" onClick={() => setMobileMenuOpen(false)} className="py-2 hover:text-terracotta">
+              Profile
+            </a>
+            <a href="#projects" onClick={() => setMobileMenuOpen(false)} className="py-2 hover:text-terracotta">
+              Spreads
+            </a>
+            <a href="#experience" onClick={() => setMobileMenuOpen(false)} className="py-2 hover:text-terracotta">
+              Experience
+            </a>
+            <a href="#skills" onClick={() => setMobileMenuOpen(false)} className="py-2 hover:text-terracotta">
+              Index
+            </a>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                openResumeModal();
+              }}
+              className="py-2 text-left hover:text-terracotta cursor-pointer"
+            >
+              Resume
+            </button>
+            <a
+              href="#contact"
+              onClick={() => setMobileMenuOpen(false)}
+              className="mt-1 px-5 py-2.5 rounded-full bg-terracotta text-on-terracotta text-center"
+            >
+              Contact
+            </a>
+          </nav>
+        )}
+      </header>
 
-        sectionIds.forEach((id) => {
-            const el = document.getElementById(id);
-            if (el) observer.observe(el);
-        });
-
-        return () => observer.disconnect();
-    }, []);
-
-    useEffect(() => {
-        document.body.style.overflow = isMenuOpen ? "hidden" : "";
-        return () => { document.body.style.overflow = ""; };
-    }, [isMenuOpen]);
-
-    useEffect(() => {
-        const handleClickOutside = (event: MouseEvent) => {
-            if (
-                isMenuOpen &&
-                menuRef.current &&
-                buttonRef.current &&
-                !menuRef.current.contains(event.target as Node) &&
-                !buttonRef.current.contains(event.target as Node)
-            ) {
-                setIsMenuOpen(false);
-            }
-        };
-        document.addEventListener("mousedown", handleClickOutside);
-        return () => document.removeEventListener("mousedown", handleClickOutside);
-    }, [isMenuOpen]);
-
-    return (
-        <section
-            id="hero"
-            className="relative min-h-screen bg-white transition-colors duration-700 dark:bg-black text-black dark:text-white overflow-hidden"
+      {/* Hero: Editorial cover with subtle terracotta system-map motif */}
+      <section className="relative px-12 pt-16 pb-24 overflow-hidden bg-warm-cream">
+        <svg
+          className="pointer-events-none absolute inset-0 w-full h-full opacity-25"
+          viewBox="0 0 1440 620"
+          fill="none"
+          aria-hidden="true"
         >
-            {/* Header / Navbar (Simplified for Minimalist Audit) */}
-            <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 py-6 sm:py-10 transition-all duration-500 bg-gradient-to-b from-black/10 to-transparent pointer-events-none">
-                <nav className="flex items-center justify-between max-w-screen-2xl mx-auto relative px-4 pointer-events-auto">
+          <path
+            d="M80 180 C 260 180, 310 100, 490 100 L 780 100 C 910 100, 960 200, 1100 200 L 1360 200"
+            stroke="#C2562F"
+            strokeWidth="1.25"
+            strokeDasharray="5 5"
+          />
+          <path
+            d="M120 430 L 380 430 C 500 430, 560 320, 700 320 L 960 320 C 1080 320, 1160 450, 1340 450"
+            stroke="#C2562F"
+            strokeWidth="1.25"
+          />
+          <circle cx="490" cy="100" r="5" fill="#C2562F" />
+          <circle cx="700" cy="320" r="5" fill="#C2562F" />
+          <circle cx="1100" cy="200" r="4.5" fill="#F6F0E6" stroke="#C2562F" strokeWidth="1.5" />
+        </svg>
 
-                    {/* Left: Global Menu Toggle (Transparent/Empty on Desktop) */}
-                    <div className="flex items-center md:hidden">
-                        <div className="relative">
-                            <button
-                                ref={buttonRef}
-                                type="button"
-                                onClick={() => setIsMenuOpen(!isMenuOpen)}
-                                className="group p-2 text-neutral-400 hover:text-accent transition-all duration-300 flex items-center gap-3"
-                                aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-                            >
-                                <div className="relative w-6 h-6 sm:w-8 sm:h-8 flex flex-col justify-center items-center gap-1.5 sm:gap-2">
-                                    <motion.span
-                                        animate={{ rotate: isMenuOpen ? 45 : 0, y: isMenuOpen ? 4.5 : 0 }}
-                                        className="w-full h-[1.5px] bg-current transition-all"
-                                    />
-                                    <motion.span
-                                        animate={{ opacity: isMenuOpen ? 0 : 1 }}
-                                        className="w-full h-[1.5px] bg-current"
-                                    />
-                                    <motion.span
-                                        animate={{ rotate: isMenuOpen ? -45 : 0, y: isMenuOpen ? -4.5 : 0 }}
-                                        className="w-full h-[1.5px] bg-current transition-all"
-                                    />
-                                </div>
-                                <span className="font-mono text-[9px] font-black tracking-[0.4em] hidden sm:inline-block">MENU</span>
-                            </button>
-
-                            <AnimatePresence>
-                                {isMenuOpen && (
-                                    <motion.div
-                                        ref={menuRef}
-                                        initial={{ opacity: 0, y: 10 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        exit={{ opacity: 0, y: 10 }}
-                                        className="absolute top-full left-0 w-56 bg-white dark:bg-neutral-900 border border-neutral-100 dark:border-neutral-800 rounded-2xl shadow-2xl mt-4 p-5 z-[100] backdrop-blur-xl"
-                                    >
-                                        {menuItems.map((item) => (
-                                            <a key={item.label}
-                                                href={item.href}
-                                                onClick={() => setIsMenuOpen(false)}
-                                                className="group flex justify-between items-center text-sm font-black font-mono tracking-widest py-3 px-3 transition-all duration-200 hover:text-accent"
-                                                style={{ color: activeSection === item.href.slice(1) ? "#E10600" : undefined }}
-                                            >
-                                                {item.label}
-                                                <div className={`w-1.5 h-1.5 bg-accent rounded-full transition-opacity ${activeSection === item.href.slice(1) ? "opacity-100" : "opacity-0 group-hover:opacity-40"}`} />
-                                            </a>
-                                        ))}
-                                        <button
-                                            type="button"
-                                            onClick={() => {
-                                                setIsMenuOpen(false);
-                                                openResumeModal();
-                                            }}
-                                            className="w-full mt-2 text-left text-sm font-black font-mono tracking-widest py-3 px-3 text-accent border-t border-neutral-200 dark:border-neutral-800 uppercase flex justify-between items-center"
-                                        >
-                                            RESUME
-                                            <span className="text-[10px] bg-accent text-black px-1.5 py-0.5">PDF</span>
-                                        </button>
-                                    </motion.div>
-                                )}
-                            </AnimatePresence>
-                        </div>
-                    </div>
-
-                    {/* Spacer for Desktop (replaces Menu) */}
-                    <div className="hidden md:block w-32" />
-
-                    {/* Center: Logo (Signature) */}
-                    <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 group pointer-events-none">
-                        <span
-                            className="relative text-3xl sm:text-4xl text-black dark:text-white font-logo font-bold select-none cursor-default transition-all duration-500 group-hover:scale-110 tracking-widest pointer-events-auto"
-                            style={{
-                                fontFamily: "'Brush Script MT', cursive, serif",
-                                textShadow: "0 0 25px rgba(225, 6, 0, 0.45)"
-                            }}
-                        >
-                            SG
-                        </span>
-                    </div>
-
-                    {/* Right: Theme Toggle & Resume */}
-                    <div className="flex items-center gap-3 justify-end">
-                        <button
-                            type="button"
-                            onClick={openResumeModal}
-                            className="hidden sm:inline-flex items-center px-3.5 py-1.5 border border-[#C0C0C0] hover:border-accent text-[11px] font-mono font-black uppercase tracking-wider text-[#2A2A2A] dark:text-[#C0C0C0] hover:text-accent transition-colors"
-                        >
-                            RESUME
-                        </button>
-                        <ThemeToggle isDark={isDark} onToggle={toggleTheme} />
-                    </div>
-                </nav>
-            </header>
-
-            {/* Main Content: Funnel Layout */}
-            <div className="relative min-h-screen flex items-center justify-center px-6 sm:px-10 md:px-16 lg:px-24 pt-20">
-                <div className="flex flex-col lg:flex-row items-center justify-between w-full max-w-7xl mx-auto gap-12 lg:gap-20">
-
-                    {/* Left: Information Pile */}
-                    <div className="relative z-20 flex flex-col items-start text-left w-full lg:w-[65%] order-2 lg:order-1">
-
-                        {/* Role Descriptor (Enhanced for Audit) */}
-                        <div className="mb-4 sm:mb-6">
-                            <span className="inline-flex items-center gap-2 font-mono text-[11px] sm:text-[12px] font-black tracking-[0.25em] uppercase px-3.5 py-1.5 bg-[#2A2A2A] text-[#C0C0C0] border border-[#C0C0C0]/50 shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-1000">
-                                <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-                                <span>BACKEND AND DISTRIBUTED SYSTEMS</span>
-                            </span>
-                        </div>
-
-                        {/* Name (Big, Left Aligned) */}
-                        <div
-                            className="relative flex flex-col items-start leading-[0.85] tracking-tighter mb-8 sm:mb-10"
-                            style={{ fontSize: "clamp(60px, 12vw, 220px)" }}
-                        >
-                            <BlurText
-                                text="SHVET"
-                                delay={80}
-                                animateBy="letters"
-                                direction="top"
-                                className="font-sans font-black uppercase text-[#2A2A2A] dark:text-[#C0C0C0]"
-                            />
-                            <div className="-mt-[0.05em]">
-                                <BlurText
-                                    text="GHARE"
-                                    delay={100}
-                                    animateBy="letters"
-                                    direction="top"
-                                    className="font-sans font-black uppercase text-accent"
-                                />
-                            </div>
-                        </div>
-
-                        {/* Tagline (High-Contrast White, Corrected for Audit) */}
-                        <div className="max-w-xl mb-12 sm:mb-16">
-                            <p className="text-[20px] sm:text-[22px] md:text-[24px] font-medium text-[#2A2A2A] dark:text-[#C0C0C0] leading-relaxed tracking-tight opacity-100">
-                                Backend and distributed systems engineer. Spring Boot, Kafka, Redis, Next.js. AWS certified.
-                            </p>
-                        </div>
-
-                        {/* Funnel CTAs */}
-                        <div className="flex flex-wrap gap-4 sm:gap-6 w-full sm:w-auto">
-                            <motion.div
-                                initial={{ opacity: 0, scale: 0.9 }}
-                                whileInView={{ opacity: 1, scale: 1 }}
-                                transition={{ delay: 0.5 }}
-                                viewport={{ once: true }}
-                                className="mt-2 sm:mt-4"
-                            >
-                                <a
-                                    href="#projects"
-                                    className="inline-block bg-accent text-white font-mono font-black text-[10px] sm:text-xs tracking-[0.15em] sm:tracking-[0.2em] px-8 sm:px-12 py-4 sm:py-5 uppercase transition-all hover:translate-x-1 hover:-translate-y-1 hover:shadow-[8px_8px_0_0_#2A2A2A] sm:hover:shadow-[10px_10px_0_0_#2A2A2A] dark:hover:shadow-[8px_8px_0_0_#C0C0C0] sm:dark:hover:shadow-[10px_10px_0_0_#C0C0C0]"
-                                >
-                                    SEE_MY_WORK
-                                </a>
-                            </motion.div>
-                            <motion.div
-                                initial={{ opacity: 0, scale: 0.9 }}
-                                whileInView={{ opacity: 1, scale: 1 }}
-                                transition={{ delay: 0.55 }}
-                                viewport={{ once: true }}
-                                className="mt-2 sm:mt-4"
-                            >
-                                <button
-                                    type="button"
-                                    onClick={openResumeModal}
-                                    className="inline-block border-2 border-[#2A2A2A] dark:border-[#C0C0C0] bg-[#2A2A2A]/5 dark:bg-[#2A2A2A]/60 text-[#2A2A2A] dark:text-[#C0C0C0] hover:bg-[#2A2A2A] dark:hover:bg-[#C0C0C0] hover:text-white dark:hover:text-[#2A2A2A] font-mono font-black text-[10px] sm:text-xs tracking-[0.15em] sm:tracking-[0.2em] px-8 sm:px-10 py-4 sm:py-5 uppercase transition-all shadow-sm"
-                                >
-                                    VIEW_RESUME
-                                </button>
-                            </motion.div>
-                            <motion.div
-                                initial={{ opacity: 0, scale: 0.9 }}
-                                whileInView={{ opacity: 1, scale: 1 }}
-                                transition={{ delay: 0.6 }}
-                                viewport={{ once: true }}
-                                className="mt-2 sm:mt-4"
-                            >
-                                <a
-                                    href="#contact"
-                                    className="inline-block border-2 border-[#C0C0C0] dark:border-[#3E3E42] bg-transparent text-[#2A2A2A] dark:text-[#C0C0C0] hover:border-accent hover:text-accent font-mono font-black text-[10px] sm:text-xs tracking-[0.15em] sm:tracking-[0.2em] px-8 sm:px-10 py-4 sm:py-5 uppercase transition-all"
-                                >
-                                    GET_IN_TOUCH
-                                </a>
-                            </motion.div>
-                        </div>
-                    </div>
-
-                    {/* Right: Portrait (Bottom Aligned and Floating) */}
-                    <div className="relative w-full max-w-[320px] sm:max-w-[420px] lg:max-w-[500px] lg:w-[45%] lg:absolute lg:right-4 xl:right-[5vw] lg:bottom-0 z-30 order-1 lg:order-2 flex justify-center items-end">
-                        <motion.div
-                            initial={{ opacity: 0, y: 40 }}
-                            animate={{
-                                opacity: 1,
-                                y: [10, -10, 10],
-                            }}
-                            transition={{
-                                opacity: { duration: 1.5 },
-                                y: { duration: 12, repeat: Infinity, ease: "easeInOut" }
-                            }}
-                            className="relative w-full aspect-[4/5] group"
-                        >
-                            {/* Decorative Glow */}
-                            <div className="absolute rounded-full hidden" />
-
-                            <div
-                                className="relative w-full h-full overflow-hidden rounded-t-[100px] sm:rounded-t-[140px] lg:rounded-t-[180px]"
-                                style={{
-                                    maskImage: 'linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%)',
-                                    WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%)'
-                                }}
-                            >
-                                <img
-                                    className="w-full h-full object-cover scale-110 object-top transition-all duration-1000"
-                                    alt="Shvet Portrait"
-                                    src="/images/hero-profile.jpg"
-                                />
-
-                                {/* Simple Interactive Overlay */}
-                                <div className="absolute inset-0 group-hover:bg-transparent duration-500" />
-                            </div>
-
-                            {/* Floating Metadata Tag */}
-
-                        </motion.div>
-                    </div>
-                </div>
+        <div className="relative z-10 max-w-[1200px] mx-auto grid grid-cols-12 gap-10 items-end">
+          <div className="col-span-12 lg:col-span-8 flex flex-col gap-8">
+            <p className="font-mono text-[13px] leading-[18px] text-muted-taupe">
+              
+            </p>
+            <h1 className="font-display text-[56px] sm:text-[84px] lg:text-[112px] lg:leading-[104px] tracking-[-2.2px] text-warm-charcoal font-normal">
+              Shvet <em className="italic text-terracotta">Ghare</em>
+            </h1>
+            <div className="max-w-xl pt-6 border-t border-warm-border flex flex-col gap-6">
+              <p className="text-[18px] leading-[28px] text-warm-charcoal">
+                Final-year Computer Engineering student building distributed, concurrent, and fault-tolerant backend systems using Java 21, Spring Boot, Apache Kafka, Redis, and Kubernetes.
+              </p>
+              <div className="flex flex-wrap items-center gap-4">
+                <a
+                  href="#projects"
+                  className="px-7 py-3.5 rounded-full bg-terracotta text-on-terracotta font-medium text-[15px] hover:bg-terracotta-hover transition-colors duration-[180ms] ease-[cubic-bezier(0.2,0,0,1)] inline-flex items-center gap-2"
+                >
+                  <span>Read project spreads</span>
+                  <ArrowDown size={16} aria-hidden="true" />
+                </a>
+                <a
+                  href="#contact"
+                  className="px-7 py-3.5 rounded-full border border-warm-border bg-soft-card text-warm-charcoal font-medium text-[15px] hover:border-warm-charcoal transition-colors duration-[180ms] ease-[cubic-bezier(0.2,0,0,1)] inline-flex items-center gap-2"
+                >
+                  <Mail size={16} aria-hidden="true" />
+                  <span>Get in touch</span>
+                </a>
+              </div>
             </div>
-        </section>
-    );
-}   
+          </div>
+
+          {/* Rotating Craft Badge */}
+          <div className="col-span-12 lg:col-span-4 flex flex-col items-start lg:items-end justify-end">
+            <div className="relative w-32 h-32 rounded-full bg-soft-card border border-warm-border shadow-[0_12px_32px_-12px_rgba(43,38,34,0.08)] flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 120 120" className="w-28 h-28 animate-spin-slow" aria-label="Code · Systems · Craft">
+                <defs>
+                  <path
+                    id="badgeCirclePath"
+                    d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0"
+                  />
+                </defs>
+                <text fill="#2B2622" fontFamily="JetBrains Mono, monospace" fontSize="10" letterSpacing="1.6">
+                  <textPath href="#badgeCirclePath" startOffset="0%">
+                    Code · Systems · Craft ·{" "}
+                  </textPath>
+                </text>
+              </svg>
+              <span className="absolute w-3 h-3 rounded-full bg-terracotta" aria-hidden="true" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Butter Yellow Tech Stack Marquee Band */}
+      <section
+        aria-label="Core technologies"
+        className="bg-butter-yellow text-on-butter-yellow border-y border-warm-border py-5 overflow-hidden"
+      >
+        <div className="animate-marquee items-center gap-10">
+          {[0, 1].map((dup) => (
+            <div key={dup} className="flex items-center gap-10 shrink-0 pr-10" aria-hidden={dup === 1}>
+              {techItems.map((tech) => (
+                <div key={`${dup}-${tech}`} className="flex items-center gap-10">
+                  <span className="font-display text-[32px] leading-[38px] text-on-butter-yellow">
+                    {tech}
+                  </span>
+                  <span className="w-2 h-2 rounded-full bg-terracotta shrink-0" aria-hidden="true" />
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}
