@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowDown, Mail, Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowDown, ArrowUpRight, Mail, Menu, X } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
 import { useResumeModal } from "@/components/ResumeModalProvider";
 
 const techItems = [
@@ -15,49 +16,111 @@ const techItems = [
   "AWS",
 ];
 
+const navLinks = [
+  { num: "01", label: "Profile", href: "#about" },
+  { num: "02", label: "Spreads", href: "#projects" },
+  { num: "03", label: "Experience", href: "#experience" },
+  { num: "04", label: "Index", href: "#skills" },
+];
+
 export default function HeroSection() {
   const { openResumeModal } = useResumeModal();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [navVisible, setNavVisible] = useState(true);
+  const lastScrollY = useRef(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+      setIsScrolled(currentY > 40);
+
+      if (mobileMenuOpen) {
+        setNavVisible(true);
+        lastScrollY.current = currentY;
+        return;
+      }
+
+      if (currentY < 60) {
+        setNavVisible(true);
+      } else if (currentY > lastScrollY.current + 8) {
+        setNavVisible(false);
+      } else if (currentY < lastScrollY.current - 8) {
+        setNavVisible(true);
+      }
+
+      lastScrollY.current = currentY;
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [mobileMenuOpen]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    window.__lenis?.stop();
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = originalOverflow;
+      window.__lenis?.start();
+    };
+  }, [mobileMenuOpen]);
 
   return (
     <>
-      {/* Solid Warm Cream Editorial Masthead */}
-      <header className="sticky top-0 z-30 px-5 sm:px-8 lg:px-12 pt-4 sm:pt-6 pb-4 sm:pb-5 border-b border-warm-border bg-soft-card">
-        <div className="max-w-[1200px] mx-auto flex items-center justify-between gap-4 sm:gap-6">
-          <div className="flex items-baseline gap-3 sm:gap-4 min-w-0">
-            <a href="#" className="font-display text-[22px] sm:text-[26px] leading-none tracking-[-0.3px] text-warm-charcoal shrink-0">
+      {/* Smart Scroll-Aware Editorial Navigation */}
+      <header
+        className={`sticky top-0 z-30 transition-transform duration-300 ease-[cubic-bezier(0.2,0,0,1)] ${
+          navVisible ? "translate-y-0" : "-translate-y-full"
+        } ${isScrolled ? "px-4 sm:px-6 pt-3 pb-1 pointer-events-none" : "px-5 sm:px-8 lg:px-12 py-3.5 border-b border-warm-border bg-soft-card"}`}
+      >
+        <div
+          className={`mx-auto flex items-center justify-between gap-4 transition-all duration-300 ease-[cubic-bezier(0.2,0,0,1)] pointer-events-auto ${
+            isScrolled
+              ? "max-w-[880px] rounded-full bg-soft-card border border-warm-border px-4 sm:px-6 py-2 shadow-[0_14px_34px_-12px_rgba(43,38,34,0.16)]"
+              : "max-w-[1200px]"
+          }`}
+        >
+          <div className="flex items-baseline gap-3 min-w-0">
+            <a
+              href="#"
+              className={`font-display leading-none tracking-[-0.3px] text-warm-charcoal shrink-0 transition-all duration-200 ${
+                isScrolled ? "text-[20px] sm:text-[22px]" : "text-[22px] sm:text-[25px]"
+              }`}
+            >
               Shvet Ghare
             </a>
-            <span className="font-mono text-xs text-muted-taupe hidden md:inline truncate">
-              Backend &amp; distributed systems
-            </span>
+            {!isScrolled && (
+              <span className="font-mono text-xs text-muted-taupe hidden md:inline truncate">
+                Backend &amp; distributed systems
+              </span>
+            )}
           </div>
 
-          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8 text-[15px] font-medium text-warm-charcoal">
-            <a
-              href="#about"
-              className="hover:text-terracotta transition-colors duration-[180ms] ease-[cubic-bezier(0.2,0,0,1)]"
-            >
-              Profile
-            </a>
-            <a
-              href="#projects"
-              className="hover:text-terracotta transition-colors duration-[180ms] ease-[cubic-bezier(0.2,0,0,1)]"
-            >
-              Spreads
-            </a>
-            <a
-              href="#experience"
-              className="hover:text-terracotta transition-colors duration-[180ms] ease-[cubic-bezier(0.2,0,0,1)]"
-            >
-              Experience
-            </a>
-            <a
-              href="#skills"
-              className="hover:text-terracotta transition-colors duration-[180ms] ease-[cubic-bezier(0.2,0,0,1)]"
-            >
-              Index
-            </a>
+          <nav
+            aria-label="Primary navigation"
+            className={`hidden md:flex items-center font-medium text-warm-charcoal transition-all duration-200 ${
+              isScrolled ? "gap-5 text-[14px]" : "gap-7 text-[15px]"
+            }`}
+          >
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="hover:text-terracotta transition-colors duration-[180ms] ease-[cubic-bezier(0.2,0,0,1)]"
+              >
+                {link.label}
+              </a>
+            ))}
             <button
               type="button"
               onClick={openResumeModal}
@@ -67,7 +130,9 @@ export default function HeroSection() {
             </button>
             <a
               href="#contact"
-              className="px-5 py-2.5 rounded-full bg-terracotta text-on-terracotta hover:bg-terracotta-hover transition-colors duration-[180ms] ease-[cubic-bezier(0.2,0,0,1)]"
+              className={`rounded-full bg-terracotta text-on-terracotta hover:bg-terracotta-hover transition-all duration-[180ms] ease-[cubic-bezier(0.2,0,0,1)] ${
+                isScrolled ? "px-4 py-1.5 text-[13px]" : "px-5 py-2 text-[14px]"
+              }`}
             >
               Contact
             </a>
@@ -75,52 +140,135 @@ export default function HeroSection() {
 
           <button
             type="button"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            aria-label="Toggle navigation menu"
+            onClick={() => setMobileMenuOpen(true)}
+            aria-label="Open navigation menu"
             aria-expanded={mobileMenuOpen}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-warm-border bg-warm-cream text-warm-charcoal cursor-pointer"
+            className={`md:hidden inline-flex items-center gap-2 rounded-full border border-warm-border bg-warm-cream text-warm-charcoal hover:border-terracotta transition-colors duration-[180ms] cursor-pointer ${
+              isScrolled ? "px-3 py-1.5 text-xs font-mono" : "px-3.5 py-2 text-xs font-mono"
+            }`}
           >
-            {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+            <span>Menu</span>
+            <Menu size={15} aria-hidden="true" />
           </button>
         </div>
-
-        {mobileMenuOpen && (
-          <nav
-            aria-label="Mobile navigation"
-            className="md:hidden max-w-[1200px] mx-auto pt-4 mt-4 border-t border-warm-border flex flex-col gap-2 text-[15px] font-medium"
-          >
-            <a href="#about" onClick={() => setMobileMenuOpen(false)} className="py-2 hover:text-terracotta">
-              Profile
-            </a>
-            <a href="#projects" onClick={() => setMobileMenuOpen(false)} className="py-2 hover:text-terracotta">
-              Spreads
-            </a>
-            <a href="#experience" onClick={() => setMobileMenuOpen(false)} className="py-2 hover:text-terracotta">
-              Experience
-            </a>
-            <a href="#skills" onClick={() => setMobileMenuOpen(false)} className="py-2 hover:text-terracotta">
-              Index
-            </a>
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                openResumeModal();
-              }}
-              className="py-2 text-left hover:text-terracotta cursor-pointer"
-            >
-              Resume
-            </button>
-            <a
-              href="#contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="mt-1 px-5 py-2.5 rounded-full bg-terracotta text-on-terracotta text-center"
-            >
-              Contact
-            </a>
-          </nav>
-        )}
       </header>
+
+      {/* Modern Mobile / Tablet Slide-Over Editorial Drawer */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <div
+            className="fixed inset-0 z-50 md:hidden flex justify-end p-3 sm:p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
+          >
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}
+              onClick={() => setMobileMenuOpen(false)}
+              className="fixed inset-0 bg-forest-ink/65"
+            />
+
+            <motion.aside
+              initial={{ x: "100%", opacity: 0.6 }}
+              animate={{ x: 0, opacity: 1 }}
+              exit={{ x: "100%", opacity: 0.6 }}
+              transition={{ duration: 0.28, ease: [0.2, 0, 0, 1] }}
+              className="relative z-10 w-full max-w-[360px] h-full rounded-[24px] bg-soft-card text-warm-charcoal border border-warm-border shadow-[0_24px_56px_-16px_rgba(31,42,36,0.35)] flex flex-col justify-between p-6 overflow-y-auto"
+            >
+              <div>
+                <div className="flex items-center justify-between pb-5 border-b border-warm-border">
+                  <div className="flex flex-col">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted-taupe">
+                      Index
+                    </span>
+                    <span className="font-display text-2xl text-warm-charcoal">
+                      Shvet Ghare
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setMobileMenuOpen(false)}
+                    aria-label="Close navigation menu"
+                    className="w-10 h-10 rounded-full border border-warm-border bg-warm-cream text-warm-charcoal hover:border-terracotta hover:text-terracotta flex items-center justify-center transition-colors duration-[180ms] cursor-pointer"
+                  >
+                    <X size={17} />
+                  </button>
+                </div>
+
+                <nav className="flex flex-col divide-y divide-warm-border/70 mt-4">
+                  {navLinks.map((link, idx) => (
+                    <motion.a
+                      key={link.href}
+                      href={link.href}
+                      initial={{ opacity: 0, x: 12 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.04 + idx * 0.04, duration: 0.22, ease: [0.2, 0, 0, 1] }}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="group flex items-center justify-between py-4"
+                    >
+                      <div className="flex items-baseline gap-3.5">
+                        <span className="font-mono text-xs text-muted-taupe group-hover:text-terracotta transition-colors">
+                          {link.num}
+                        </span>
+                        <span className="font-display text-[30px] leading-none text-warm-charcoal group-hover:text-terracotta transition-colors">
+                          {link.label}
+                        </span>
+                      </div>
+                      <ArrowUpRight
+                        size={17}
+                        className="text-muted-taupe group-hover:text-terracotta group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                        aria-hidden="true"
+                      />
+                    </motion.a>
+                  ))}
+
+                  <motion.button
+                    type="button"
+                    initial={{ opacity: 0, x: 12 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.2, duration: 0.22, ease: [0.2, 0, 0, 1] }}
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      openResumeModal();
+                    }}
+                    className="group flex items-center justify-between py-4 text-left cursor-pointer"
+                  >
+                    <div className="flex items-baseline gap-3.5">
+                      <span className="font-mono text-xs text-muted-taupe group-hover:text-terracotta transition-colors">
+                        05
+                      </span>
+                      <span className="font-display text-[30px] leading-none text-warm-charcoal group-hover:text-terracotta transition-colors">
+                        Resume
+                      </span>
+                    </div>
+                    <ArrowUpRight
+                      size={17}
+                      className="text-muted-taupe group-hover:text-terracotta group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                      aria-hidden="true"
+                    />
+                  </motion.button>
+                </nav>
+              </div>
+
+              <div className="pt-6 border-t border-warm-border flex flex-col gap-3">
+                <a
+                  href="#contact"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full px-6 py-3.5 rounded-full bg-terracotta text-on-terracotta font-medium text-[15px] text-center hover:bg-terracotta-hover transition-colors duration-[180ms]"
+                >
+                  Get in touch
+                </a>
+                <p className="font-mono text-[11px] text-muted-taupe text-center">
+                  Mumbai · Backend &amp; distributed systems
+                </p>
+              </div>
+            </motion.aside>
+          </div>
+        )}
+      </AnimatePresence>
 
       {/* Hero: Editorial cover with subtle terracotta system-map motif */}
       <section className="relative px-5 sm:px-8 lg:px-12 pt-10 sm:pt-14 lg:pt-16 pb-16 sm:pb-20 lg:pb-24 overflow-hidden bg-warm-cream">
