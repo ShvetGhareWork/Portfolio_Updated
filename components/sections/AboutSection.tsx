@@ -11,7 +11,7 @@ export default function AboutSection() {
 
         <div className="col-span-12 lg:col-span-8 flex flex-col gap-8 sm:gap-10">
           <p className="text-[16px] leading-[26px] sm:text-[18px] sm:leading-[28px] text-warm-charcoal max-w-2xl">
-            I focus on the parts of software engineers only notice when they fail: atomic seat locks, multi-broker event pipelines, and self-healing services. At Universal College of Engineering, I balance systems engineering with leading hackathon teams and serving as Cultural Secretary on the student council.
+            I'm a backend and distributed systems engineer from Mumbai. I focus on the parts of software engineers only notice when they fail: atomic seat locks, multi-broker event pipelines, and self-healing services. I design and build reliable, scalable systems that keep working under heavy load. At Universal College of Engineering, I balance systems engineering with leading hackathon teams and serving as Cultural Secretary on the student council.
           </p>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-6 pt-6 sm:pt-8 border-t border-warm-border">
