@@ -2,11 +2,11 @@ import { Trophy } from "lucide-react";
 
 export default function ExperienceSection() {
   return (
-    <section id="experience" className="px-12 py-24 border-b border-warm-border bg-warm-cream">
+    <section id="experience" className="px-5 sm:px-8 lg:px-12 py-16 sm:py-20 lg:py-24 border-b border-warm-border bg-warm-cream">
       <div className="max-w-[1200px] mx-auto grid grid-cols-12 gap-8 items-start">
         <div className="col-span-12 lg:col-span-4">
           <span className="font-mono text-xs text-muted-taupe">04 / Experience &amp; awards</span>
-          <h2 className="font-display text-[30px] sm:text-[44px] leading-[36px] sm:leading-[50px] tracking-[-0.6px] text-warm-charcoal mt-2 font-normal">
+          <h2 className="font-display text-[32px] sm:text-[40px] lg:text-[44px] leading-[38px] sm:leading-[46px] lg:leading-[50px] tracking-[-0.6px] text-warm-charcoal mt-2 font-normal">
             Leadership in <em className="italic text-terracotta">delivery</em>
           </h2>
           <p className="text-[14px] leading-[21px] text-muted-taupe mt-4">
@@ -14,11 +14,11 @@ export default function ExperienceSection() {
           </p>
         </div>
 
-        <div className="col-span-12 lg:col-span-8 flex flex-col gap-8">
-          <article className="bg-soft-card border border-warm-border rounded-[24px] p-8 flex flex-col gap-5 shadow-[0_12px_32px_-12px_rgba(43,38,34,0.08)]">
+        <div className="col-span-12 lg:col-span-8 flex flex-col gap-6 sm:gap-8">
+          <article className="bg-soft-card border border-warm-border rounded-[20px] sm:rounded-[24px] p-5 sm:p-8 flex flex-col gap-4 sm:gap-5 shadow-[0_12px_32px_-12px_rgba(43,38,34,0.08)]">
             <div className="flex flex-wrap items-baseline justify-between gap-3">
               <div>
-                <h3 className="font-display text-[32px] leading-[38px] tracking-[-0.3px] text-warm-charcoal font-normal">
+                <h3 className="font-display text-[24px] sm:text-[28px] lg:text-[32px] leading-[30px] sm:leading-[34px] lg:leading-[38px] tracking-[-0.3px] text-warm-charcoal font-normal">
                   Project lead &amp; full-stack developer — EduAble
                 </h3>
                 <p className="font-mono text-xs text-muted-taupe mt-1">
@@ -30,7 +30,7 @@ export default function ExperienceSection() {
                 <span>1st place · Code Automata ver. 2.0</span>
               </span>
             </div>
-            <ul className="flex flex-col gap-3 text-[16px] leading-[26px] text-warm-charcoal list-disc pl-5">
+            <ul className="flex flex-col gap-3 text-[15px] sm:text-[16px] leading-[24px] sm:leading-[26px] text-warm-charcoal list-disc pl-5">
               <li>
                 Reduced caption setup time by ~80% by engineering an automated n8n webhook and FFmpeg pipeline that extracts audio and generates SRT subtitle files on every upload.
               </li>

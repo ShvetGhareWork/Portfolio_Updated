@@ -231,12 +231,12 @@ export default function AllProjectsView() {
       className="min-h-screen bg-warm-cream text-warm-charcoal"
     >
       {/* Compact Sticky Header */}
-      <header className="sticky top-0 z-30 px-6 sm:px-12 py-3.5 border-b border-warm-border bg-soft-card">
+      <header className="sticky top-0 z-30 px-5 sm:px-8 lg:px-12 py-3.5 border-b border-warm-border bg-soft-card">
         <div className="max-w-[1200px] mx-auto flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/#projects"
             onClick={handleBackToPortfolio}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-warm-border bg-warm-cream text-warm-charcoal font-medium text-[14px] hover:border-terracotta hover:text-terracotta transition-colors duration-[180ms] ease-[cubic-bezier(0.2,0,0,1)]"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-warm-border bg-warm-cream text-warm-charcoal font-medium text-[13px] sm:text-[14px] hover:border-terracotta hover:text-terracotta transition-colors duration-[180ms] ease-[cubic-bezier(0.2,0,0,1)]"
           >
             <ArrowLeft size={15} aria-hidden="true" />
             <span>Back to portfolio</span>
@@ -245,7 +245,7 @@ export default function AllProjectsView() {
           <div
             role="tablist"
             aria-label="Filter project categories"
-            className="inline-flex p-1 rounded-full bg-warm-cream border border-warm-border"
+            className="inline-flex w-full sm:w-auto justify-between sm:justify-start p-1 rounded-full bg-warm-cream border border-warm-border"
           >
             {[
               { id: "all" as ViewMode, label: "All projects" },
@@ -258,7 +258,7 @@ export default function AllProjectsView() {
                 role="tab"
                 aria-selected={viewMode === tab.id}
                 onClick={() => setViewMode(tab.id)}
-                className={`px-4 py-1.5 rounded-full text-[13px] font-medium transition-colors duration-[180ms] ease-[cubic-bezier(0.2,0,0,1)] cursor-pointer ${
+                className={`flex-1 sm:flex-initial px-3 sm:px-4 py-1.5 rounded-full text-[12px] sm:text-[13px] font-medium transition-colors duration-[180ms] ease-[cubic-bezier(0.2,0,0,1)] cursor-pointer ${
                   viewMode === tab.id
                     ? "bg-terracotta text-on-terracotta"
                     : "text-muted-taupe hover:text-warm-charcoal"
@@ -272,7 +272,7 @@ export default function AllProjectsView() {
       </header>
 
       {/* Archive Intro */}
-      <section className="px-6 sm:px-12 pt-10 pb-10 border-b border-warm-border">
+      <section className="px-5 sm:px-8 lg:px-12 pt-8 sm:pt-10 pb-8 sm:pb-10 border-b border-warm-border">
         <div className="max-w-[1200px] mx-auto flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <p className="font-mono text-xs text-muted-taupe mb-2">
@@ -298,7 +298,7 @@ export default function AllProjectsView() {
         >
           {/* SECTION 1: IMPLEMENTATION & SYSTEM DESIGN */}
           {(viewMode === "all" || viewMode === "implementation") && (
-            <section className="bg-forest-ink text-on-forest-ink px-6 sm:px-12 py-16 border-b border-forest-border">
+            <section className="bg-forest-ink text-on-forest-ink px-5 sm:px-8 lg:px-12 py-12 sm:py-16 border-b border-forest-border">
               <div className="max-w-[1200px] mx-auto flex flex-col gap-8">
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-forest-border">
                   <div className="flex items-start gap-3">
@@ -334,7 +334,7 @@ export default function AllProjectsView() {
 
           {/* SECTION 2: IDEA-BASED PROJECTS */}
           {(viewMode === "all" || viewMode === "idea") && (
-            <section className="bg-warm-cream text-warm-charcoal px-6 sm:px-12 py-16">
+            <section className="bg-warm-cream text-warm-charcoal px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
               <div className="max-w-[1200px] mx-auto flex flex-col gap-8">
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-warm-border">
                   <div className="flex items-start gap-3">
@@ -371,7 +371,7 @@ export default function AllProjectsView() {
       </AnimatePresence>
 
       {/* Bottom Return Bar */}
-      <footer className="px-6 sm:px-12 py-8 border-t border-warm-border bg-soft-card">
+      <footer className="px-5 sm:px-8 lg:px-12 py-8 border-t border-warm-border bg-soft-card">
         <div className="max-w-[1200px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <span className="font-mono text-xs text-muted-taupe">
             Shvet Ghare · Project archive

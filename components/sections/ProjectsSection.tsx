@@ -53,43 +53,43 @@ export default function ProjectsSection() {
   };
 
   return (
-    <section id="projects" className="bg-forest-ink text-on-forest-ink px-12 py-24">
-      <div className="max-w-[1200px] mx-auto flex flex-col gap-20">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-forest-border">
+    <section id="projects" className="bg-forest-ink text-on-forest-ink px-5 sm:px-8 lg:px-12 py-16 sm:py-20 lg:py-24">
+      <div className="max-w-[1200px] mx-auto flex flex-col gap-12 sm:gap-16 lg:gap-20">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pb-6 sm:pb-8 border-b border-forest-border">
           <div>
             <span className="font-mono text-xs text-forest-muted">Selected works</span>
-            <h2 className="font-display text-[32px] sm:text-[64px] leading-[36px] sm:leading-[70px] tracking-[-1.2px] text-on-forest-ink mt-2 font-normal">
+            <h2 className="font-display text-[36px] sm:text-[52px] lg:text-[64px] leading-[40px] sm:leading-[58px] lg:leading-[70px] tracking-[-1px] sm:tracking-[-1.2px] text-on-forest-ink mt-2 font-normal">
               Four <em className="italic text-butter-yellow">magazine spreads</em>
             </h2>
           </div>
-          <p className="text-[16px] leading-[26px] text-forest-muted max-w-sm">
+          <p className="text-[15px] sm:text-[16px] leading-[24px] sm:leading-[26px] text-forest-muted max-w-sm">
             Distributed backend systems, high-concurrency engines, and desktop tooling built for resilience and observability.
           </p>
         </div>
 
         {/* Spread 01: Medicore */}
-        <article className="grid grid-cols-12 gap-8 items-center pb-16 border-b border-forest-border">
+        <article className="grid grid-cols-12 gap-6 lg:gap-8 items-center pb-12 sm:pb-16 border-b border-forest-border">
           <div className="col-span-12 lg:col-span-1 self-start">
-            <span className="font-display text-6xl italic text-butter-yellow">01</span>
+            <span className="font-display text-4xl sm:text-5xl lg:text-6xl italic text-butter-yellow">01</span>
           </div>
           <div className="col-span-12 lg:col-span-6">
-            <figure className="rounded-[24px] overflow-hidden border border-forest-border bg-forest-surface">
+            <figure className="rounded-[20px] sm:rounded-[24px] overflow-hidden border border-forest-border bg-forest-surface">
               <img
                 src="/projects/self-healing.png"
                 alt="Medicore self-healing microservices platform"
                 className="w-full aspect-video object-cover"
               />
-              <figcaption className="px-5 py-3 font-mono text-xs text-forest-muted border-t border-forest-border">
+              <figcaption className="px-4 sm:px-5 py-2.5 sm:py-3 font-mono text-[11px] sm:text-xs text-forest-muted border-t border-forest-border">
                 Fig 01.1 — Prometheus metrics → Python ML anomaly detector → Kafka → Kubernetes remediation
               </figcaption>
             </figure>
           </div>
-          <div className="col-span-12 lg:col-span-5 flex flex-col gap-5">
-            <div className="flex items-center justify-between font-mono text-xs text-butter-yellow">
+          <div className="col-span-12 lg:col-span-5 flex flex-col gap-4 sm:gap-5">
+            <div className="flex items-center justify-between gap-2 font-mono text-xs text-butter-yellow">
               <span>Aug 2026 – Present</span>
               <span>In development</span>
             </div>
-            <h3 className="font-display text-[36px] leading-[42px] text-on-forest-ink font-normal">Medicore</h3>
+            <h3 className="font-display text-[28px] sm:text-[32px] lg:text-[36px] leading-[34px] sm:leading-[38px] lg:leading-[42px] text-on-forest-ink font-normal">Medicore</h3>
             <p className="text-[16px] leading-[26px] text-forest-muted text-balance">
               Self-healing microservices architecture for a hospital system with Kubernetes orchestration, Kafka event streaming, Prometheus monitoring, and ML-driven anomaly detection.
             </p>
@@ -116,16 +116,16 @@ export default function ProjectsSection() {
         </article>
 
         {/* Spread 02: Ticketizer */}
-        <article className="grid grid-cols-12 gap-8 items-center pb-16 border-b border-forest-border">
+        <article className="grid grid-cols-12 gap-6 lg:gap-8 items-center pb-12 sm:pb-16 border-b border-forest-border">
           <div className="col-span-12 lg:col-span-1 self-start">
-            <span className="font-display text-6xl italic text-butter-yellow">02</span>
+            <span className="font-display text-4xl sm:text-5xl lg:text-6xl italic text-butter-yellow">02</span>
           </div>
-          <div className="col-span-12 lg:col-span-5 flex flex-col gap-5 order-2 lg:order-1">
-            <div className="flex items-center justify-between font-mono text-xs text-butter-yellow">
+          <div className="col-span-12 lg:col-span-5 flex flex-col gap-4 sm:gap-5 order-2 lg:order-1">
+            <div className="flex items-center justify-between gap-2 font-mono text-xs text-butter-yellow">
               <span>Jun 2026 – Oct 2026</span>
               <span>10,000+ reqs · 0 oversell</span>
             </div>
-            <h3 className="font-display text-[36px] leading-[42px] text-on-forest-ink font-normal">Ticketizer</h3>
+            <h3 className="font-display text-[28px] sm:text-[32px] lg:text-[36px] leading-[34px] sm:leading-[38px] lg:leading-[42px] text-on-forest-ink font-normal">Ticketizer</h3>
             <p className="text-[16px] leading-[26px] text-forest-muted">
               Distributed high-concurrency booking engine using Redis atomic Lua scripts for seat locking and HMAC-SHA256 validated payment webhooks. Achieved zero overselling across 10,000+ simultaneous requests.
             </p>
@@ -150,13 +150,13 @@ export default function ProjectsSection() {
             </a>
           </div>
           <div className="col-span-12 lg:col-span-6 order-1 lg:order-2">
-            <figure className="rounded-[24px] overflow-hidden border border-forest-border bg-forest-surface">
+            <figure className="rounded-[20px] sm:rounded-[24px] overflow-hidden border border-forest-border bg-forest-surface">
               <img
                 src="/projects/ticketizer.png"
                 alt="Ticketizer booking engine interface"
                 className="w-full aspect-video object-cover"
               />
-              <figcaption className="px-5 py-3 font-mono text-xs text-forest-muted border-t border-forest-border">
+              <figcaption className="px-4 sm:px-5 py-2.5 sm:py-3 font-mono text-[11px] sm:text-xs text-forest-muted border-t border-forest-border">
                 Fig 02.1 — Atomic Redis Lua seat lock → HMAC-SHA256 webhook → Kafka 10k/s → PostgreSQL
               </figcaption>
             </figure>
@@ -164,28 +164,28 @@ export default function ProjectsSection() {
         </article>
 
         {/* Spread 03: Atlas */}
-        <article className="grid grid-cols-12 gap-8 items-center pb-16 border-b border-forest-border">
+        <article className="grid grid-cols-12 gap-6 lg:gap-8 items-center pb-12 sm:pb-16 border-b border-forest-border">
           <div className="col-span-12 lg:col-span-1 self-start">
-            <span className="font-display text-6xl italic text-butter-yellow">03</span>
+            <span className="font-display text-4xl sm:text-5xl lg:text-6xl italic text-butter-yellow">03</span>
           </div>
           <div className="col-span-12 lg:col-span-6">
-            <figure className="rounded-[24px] overflow-hidden border border-forest-border bg-forest-surface">
+            <figure className="rounded-[20px] sm:rounded-[24px] overflow-hidden border border-forest-border bg-forest-surface">
               <img
                 src="/projects/atlas.png"
                 alt="Atlas microservices supply chain platform"
                 className="w-full aspect-video object-cover"
               />
-              <figcaption className="px-5 py-3 font-mono text-xs text-forest-muted border-t border-forest-border">
+              <figcaption className="px-4 sm:px-5 py-2.5 sm:py-3 font-mono text-[11px] sm:text-xs text-forest-muted border-t border-forest-border">
                 Fig 03.1 — 5 Microservices · SAGA Pattern · Zipkin Tracing · Prometheus &amp; Grafana
               </figcaption>
             </figure>
           </div>
-          <div className="col-span-12 lg:col-span-5 flex flex-col gap-5">
-            <div className="flex items-center justify-between font-mono text-xs text-butter-yellow">
+          <div className="col-span-12 lg:col-span-5 flex flex-col gap-4 sm:gap-5">
+            <div className="flex items-center justify-between gap-2 font-mono text-xs text-butter-yellow">
               <span>Apr 2026 – May 2026</span>
               <span>5 microservices</span>
             </div>
-            <h3 className="font-display text-[36px] leading-[42px] text-on-forest-ink font-normal">Atlas</h3>
+            <h3 className="font-display text-[28px] sm:text-[32px] lg:text-[36px] leading-[34px] sm:leading-[38px] lg:leading-[42px] text-on-forest-ink font-normal">Atlas</h3>
             <p className="text-[16px] leading-[26px] text-forest-muted">
               Inventory and supply chain microservices platform spanning 5 services (API Gateway, Identity, Inventory, Order, AI Optimizer) with SAGA orchestration, Zipkin tracing, and GitHub Actions CI/CD.
             </p>
@@ -212,16 +212,16 @@ export default function ProjectsSection() {
         </article>
 
         {/* Spread 04: Sonance */}
-        <article className="grid grid-cols-12 gap-8 items-center">
+        <article className="grid grid-cols-12 gap-6 lg:gap-8 items-center">
           <div className="col-span-12 lg:col-span-1 self-start">
-            <span className="font-display text-6xl italic text-butter-yellow">04</span>
+            <span className="font-display text-4xl sm:text-5xl lg:text-6xl italic text-butter-yellow">04</span>
           </div>
-          <div className="col-span-12 lg:col-span-5 flex flex-col gap-5 order-2 lg:order-1">
-            <div className="flex items-center justify-between font-mono text-xs text-butter-yellow">
+          <div className="col-span-12 lg:col-span-5 flex flex-col gap-4 sm:gap-5 order-2 lg:order-1">
+            <div className="flex items-center justify-between gap-2 font-mono text-xs text-butter-yellow">
               <span>Oct 2026 – Nov 2026</span>
               <span>Desktop application</span>
             </div>
-            <h3 className="font-display text-[36px] leading-[42px] text-on-forest-ink font-normal">Sonance</h3>
+            <h3 className="font-display text-[28px] sm:text-[32px] lg:text-[36px] leading-[34px] sm:leading-[38px] lg:leading-[42px] text-on-forest-ink font-normal">Sonance</h3>
             <p className="text-[16px] leading-[26px] text-forest-muted">
               Keyless cinematic Windows desktop music player powered by a Java 21 Spring Boot backend with HTTP Range proxy seeking, SSE playlist import, and SQLite state.
             </p>
@@ -246,13 +246,13 @@ export default function ProjectsSection() {
             </a>
           </div>
           <div className="col-span-12 lg:col-span-6 order-1 lg:order-2">
-            <figure className="rounded-[24px] overflow-hidden border border-forest-border bg-forest-surface">
+            <figure className="rounded-[20px] sm:rounded-[24px] overflow-hidden border border-forest-border bg-forest-surface">
               <img
                 src="/projects/sonance.jpg"
                 alt="Sonance desktop music player"
                 className="w-full aspect-video object-cover object-center"
               />
-              <figcaption className="px-5 py-3 font-mono text-xs text-forest-muted border-t border-forest-border">
+              <figcaption className="px-4 sm:px-5 py-2.5 sm:py-3 font-mono text-[11px] sm:text-xs text-forest-muted border-t border-forest-border">
                 Fig 04.1 — Electron shell → HTTP Range proxy → SSE playlist import → SQLite
               </figcaption>
             </figure>

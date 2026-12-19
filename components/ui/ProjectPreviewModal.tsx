@@ -117,10 +117,10 @@ export default function ProjectPreviewModal({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
             transition={{ duration: 0.24, ease: [0.2, 0, 0, 1] }}
-            className="relative z-10 w-full max-w-5xl h-[90vh] flex flex-col rounded-[28px] bg-warm-cream text-warm-charcoal border border-warm-border shadow-[0_24px_56px_-16px_rgba(31,42,36,0.32)] overflow-hidden"
+            className="relative z-10 w-full max-w-5xl h-[92dvh] sm:h-[90vh] flex flex-col rounded-[20px] sm:rounded-[28px] bg-warm-cream text-warm-charcoal border border-warm-border shadow-[0_24px_56px_-16px_rgba(31,42,36,0.32)] overflow-hidden"
           >
             {/* Header */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-6 py-4 bg-soft-card border-b border-warm-border">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 sm:px-6 py-3 sm:py-4 bg-soft-card border-b border-warm-border">
               <div className="flex flex-wrap items-center gap-3 min-w-0">
                 <span className="font-display text-2xl text-warm-charcoal truncate">
                   {project.title}

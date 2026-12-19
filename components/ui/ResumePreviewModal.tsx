@@ -73,10 +73,10 @@ export default function ResumePreviewModal({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
             transition={{ duration: 0.24, ease: [0.2, 0, 0, 1] }}
-            className="relative z-10 w-full max-w-5xl h-[92vh] sm:h-[90vh] flex flex-col rounded-[28px] bg-warm-cream text-warm-charcoal border border-warm-border shadow-[0_24px_56px_-16px_rgba(31,42,36,0.32)] overflow-hidden"
+            className="relative z-10 w-full max-w-5xl h-[92dvh] sm:h-[90vh] flex flex-col rounded-[20px] sm:rounded-[28px] bg-warm-cream text-warm-charcoal border border-warm-border shadow-[0_24px_56px_-16px_rgba(31,42,36,0.32)] overflow-hidden"
           >
             {/* Header */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-6 py-4 bg-soft-card border-b border-warm-border">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 sm:px-6 py-3 sm:py-4 bg-soft-card border-b border-warm-border">
               <div className="flex items-center gap-3.5 min-w-0">
                 <div className="w-10 h-10 rounded-full bg-butter-yellow text-on-butter-yellow flex items-center justify-center shrink-0">
                   <FileText size={17} />

@@ -319,12 +319,12 @@ export default function SkillsSection() {
   const ghWeekly = useMemo(() => buildWeeklySeries(gh.calendarDates, 12), [gh.calendarDates]);
 
   return (
-    <section id="skills" className="px-6 sm:px-12 py-24 bg-warm-cream">
-      <div className="max-w-[1200px] mx-auto flex flex-col gap-12">
+    <section id="skills" className="px-5 sm:px-8 lg:px-12 py-16 sm:py-20 lg:py-24 bg-warm-cream">
+      <div className="max-w-[1200px] mx-auto flex flex-col gap-10 sm:gap-12">
         <div className="grid grid-cols-12 gap-8 items-start">
           <div className="col-span-12 lg:col-span-4">
             <span className="font-mono text-xs text-muted-taupe">05 / Technical index</span>
-            <h2 className="font-display text-[30px] sm:text-[44px] leading-[36px] sm:leading-[50px] tracking-[-0.6px] text-warm-charcoal mt-2 font-normal">
+            <h2 className="font-display text-[32px] sm:text-[40px] lg:text-[44px] leading-[38px] sm:leading-[46px] lg:leading-[50px] tracking-[-0.6px] text-warm-charcoal mt-2 font-normal">
               Tools &amp; <em className="italic text-terracotta">craft</em>
             </h2>
             <p className="text-[14px] leading-[21px] text-muted-taupe mt-4">
@@ -355,13 +355,13 @@ export default function SkillsSection() {
         </div>
 
         {/* Coding Profiles: LeetCode, GitHub & Codeforces */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 pt-4">
           {/* LeetCode */}
           <a
             href={`https://leetcode.com/u/${lc.username}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-6 rounded-[24px] bg-soft-card border border-warm-border hover:border-terracotta transition-colors duration-[180ms] ease-[cubic-bezier(0.2,0,0,1)] flex flex-col justify-between gap-4 shadow-[0_12px_32px_-12px_rgba(43,38,34,0.08)]"
+            className="p-5 sm:p-6 rounded-[20px] sm:rounded-[24px] bg-soft-card border border-warm-border hover:border-terracotta transition-colors duration-[180ms] ease-[cubic-bezier(0.2,0,0,1)] flex flex-col justify-between gap-4 shadow-[0_12px_32px_-12px_rgba(43,38,34,0.08)]"
           >
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
@@ -387,7 +387,7 @@ export default function SkillsSection() {
               </span>
             </div>
 
-            <div className="flex items-baseline justify-between gap-2">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
               <span className="font-display text-2xl text-warm-charcoal tabular-nums">
                 {lc.totalSolved} solved
               </span>
@@ -412,7 +412,7 @@ export default function SkillsSection() {
             href={`https://github.com/${gh.username}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-6 rounded-[24px] bg-soft-card border border-warm-border hover:border-terracotta transition-colors duration-[180ms] ease-[cubic-bezier(0.2,0,0,1)] flex flex-col justify-between gap-4 shadow-[0_12px_32px_-12px_rgba(43,38,34,0.08)]"
+            className="p-5 sm:p-6 rounded-[20px] sm:rounded-[24px] bg-soft-card border border-warm-border hover:border-terracotta transition-colors duration-[180ms] ease-[cubic-bezier(0.2,0,0,1)] flex flex-col justify-between gap-4 shadow-[0_12px_32px_-12px_rgba(43,38,34,0.08)]"
           >
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
@@ -438,7 +438,7 @@ export default function SkillsSection() {
               </span>
             </div>
 
-            <div className="flex items-baseline justify-between gap-2">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
               <span className="font-display text-2xl text-warm-charcoal tabular-nums">
                 {gh.totalContributions} contributions
               </span>
@@ -466,7 +466,7 @@ export default function SkillsSection() {
             href={`https://codeforces.com/profile/${cf.handle}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-6 rounded-[24px] bg-soft-card border border-warm-border hover:border-terracotta transition-colors duration-[180ms] ease-[cubic-bezier(0.2,0,0,1)] flex flex-col justify-between gap-4 shadow-[0_12px_32px_-12px_rgba(43,38,34,0.08)]"
+            className="p-5 sm:p-6 rounded-[20px] sm:rounded-[24px] bg-soft-card border border-warm-border hover:border-terracotta transition-colors duration-[180ms] ease-[cubic-bezier(0.2,0,0,1)] flex flex-col justify-between gap-4 shadow-[0_12px_32px_-12px_rgba(43,38,34,0.08)] md:col-span-2 lg:col-span-1"
           >
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
@@ -492,7 +492,7 @@ export default function SkillsSection() {
               </span>
             </div>
 
-            <div className="flex items-baseline justify-between gap-2">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
               <span className="font-display text-2xl text-warm-charcoal tabular-nums">
                 {cf.rating} rating · {cf.maxRating} max
               </span>

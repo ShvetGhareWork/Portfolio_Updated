@@ -45,14 +45,14 @@ export default function ContactSection() {
   return (
     <>
       {/* Contact: Deep Forest Ink Color-Blocked Section */}
-      <section id="contact" className="bg-forest-ink text-on-forest-ink px-6 sm:px-12 py-24">
-        <div className="max-w-[1200px] mx-auto grid grid-cols-12 gap-10 items-center">
-          <div className="col-span-12 lg:col-span-5 flex flex-col gap-6">
+      <section id="contact" className="bg-forest-ink text-on-forest-ink px-5 sm:px-8 lg:px-12 py-16 sm:py-20 lg:py-24">
+        <div className="max-w-[1200px] mx-auto grid grid-cols-12 gap-8 sm:gap-10 items-center">
+          <div className="col-span-12 lg:col-span-5 flex flex-col gap-5 sm:gap-6">
             <span className="font-mono text-xs text-forest-muted">06 / Correspondence</span>
-            <h2 className="font-display text-[44px] sm:text-[64px] leading-[1.06] tracking-[-1.2px] text-on-forest-ink font-normal">
+            <h2 className="font-display text-[38px] sm:text-[52px] lg:text-[64px] leading-[1.06] tracking-[-1px] sm:tracking-[-1.2px] text-on-forest-ink font-normal">
               Let’s <em className="italic text-butter-yellow">talk</em>
             </h2>
-            <p className="text-[17px] leading-[27px] text-forest-muted max-w-md">
+            <p className="text-[16px] sm:text-[17px] leading-[25px] sm:leading-[27px] text-forest-muted max-w-md">
               Open to backend engineering internships and full-time backend roles.
             </p>
             <div className="flex flex-col gap-2.5 font-mono text-sm text-on-forest-ink pt-2">
@@ -103,7 +103,7 @@ export default function ContactSection() {
             <form
               id="contact-form"
               onSubmit={handleSubmit}
-              className="bg-soft-card text-warm-charcoal border border-warm-border rounded-[28px] p-7 sm:p-9 flex flex-col gap-6 shadow-[0_20px_48px_-16px_rgba(31,42,36,0.35)]"
+              className="bg-soft-card text-warm-charcoal border border-warm-border rounded-[22px] sm:rounded-[28px] p-5 sm:p-7 lg:p-9 flex flex-col gap-5 sm:gap-6 shadow-[0_20px_48px_-16px_rgba(31,42,36,0.35)]"
             >
               {/* Editorial Stationery Header */}
               <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-warm-border">
@@ -183,10 +183,10 @@ export default function ContactSection() {
         </div>
       </section>
 
-      <footer className="bg-forest-surface text-forest-muted px-6 sm:px-12 py-8 border-t border-forest-border">
+      <footer className="bg-forest-surface text-forest-muted px-5 sm:px-8 lg:px-12 py-8 border-t border-forest-border">
         <div className="max-w-[1200px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-[14px]">
           <span>Shvet Ghare </span>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-6">
             <a
               href="https://github.com/ShvetGhareWork"
               target="_blank"
