@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUpRight, Mail, Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useResumeModal } from "@/components/ResumeModalProvider";
@@ -27,34 +27,16 @@ export default function HeroSection() {
   const { openResumeModal } = useResumeModal();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [navVisible, setNavVisible] = useState(true);
-  const lastScrollY = useRef(0);
 
   useEffect(() => {
     const handleScroll = () => {
-      const currentY = window.scrollY;
-      setIsScrolled(currentY > 40);
-
-      if (mobileMenuOpen) {
-        setNavVisible(true);
-        lastScrollY.current = currentY;
-        return;
-      }
-
-      if (currentY < 60) {
-        setNavVisible(true);
-      } else if (currentY > lastScrollY.current + 8) {
-        setNavVisible(false);
-      } else if (currentY < lastScrollY.current - 8) {
-        setNavVisible(true);
-      }
-
-      lastScrollY.current = currentY;
+      setIsScrolled(window.scrollY > 40);
     };
 
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [mobileMenuOpen]);
+  }, []);
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -77,11 +59,12 @@ export default function HeroSection() {
 
   return (
     <>
-      {/* Smart Scroll-Aware Editorial Navigation */}
+      {/* Persistent Scroll-Aware Editorial Navigation */}
+      <div className="h-[64px]" aria-hidden="true" />
       <header
-        className={`sticky top-0 z-30 transition-transform duration-300 ease-[cubic-bezier(0.2,0,0,1)] ${
-          navVisible ? "translate-y-0" : "-translate-y-full"
-        } ${isScrolled ? "px-4 sm:px-6 pt-3 pb-1 pointer-events-none" : "px-5 sm:px-8 lg:px-12 py-3.5 border-b border-warm-border bg-soft-card"}`}
+        className={`fixed top-0 left-0 right-0 z-30 transition-all duration-300 ease-[cubic-bezier(0.2,0,0,1)] ${
+          isScrolled ? "px-4 sm:px-6 pt-3 pb-1 pointer-events-none" : "px-5 sm:px-8 lg:px-12 py-3.5 border-b border-warm-border bg-soft-card"
+        }`}
       >
         <div
           className={`mx-auto flex items-center justify-between gap-4 transition-all duration-300 ease-[cubic-bezier(0.2,0,0,1)] pointer-events-auto ${
