@@ -73,14 +73,19 @@ export default function HeroSection() {
               : "max-w-[1200px]"
           }`}
         >
-          <div className="flex items-baseline gap-3 min-w-0">
+          <div className="flex items-center gap-3 min-w-0">
             <a
               href="#"
-              className={`font-display leading-none tracking-[-0.3px] text-warm-charcoal shrink-0 transition-all duration-200 ${
-                isScrolled ? "text-[20px] sm:text-[22px]" : "text-[22px] sm:text-[25px]"
-              }`}
+              aria-label="Shvet Ghare — Home"
+              className="inline-flex items-center shrink-0 rounded-full"
             >
-              Shvet Ghare
+              <img
+                src="/logo-sg.webp"
+                alt="Shvet Ghare logo"
+                className={`object-contain mix-blend-multiply transition-all duration-200 select-none ${
+                  isScrolled ? "w-8 h-8 sm:w-9 sm:h-9" : "w-10 h-10 sm:w-11 sm:h-11"
+                }`}
+              />
             </a>
             {!isScrolled && (
               <span className="font-mono text-xs text-muted-taupe hidden md:inline truncate">

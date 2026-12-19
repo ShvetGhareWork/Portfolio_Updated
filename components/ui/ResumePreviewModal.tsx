@@ -86,7 +86,7 @@ export default function ResumePreviewModal({
                     Shvet Ghare — Resume
                   </span>
                   <span className="font-mono text-xs text-muted-taupe truncate">
-                    Shvet_Resume.pdf · ATS-standard format
+                    Shvet_Resume.pdf  Use
                   </span>
                 </div>
               </div>
