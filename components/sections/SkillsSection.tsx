@@ -149,34 +149,62 @@ function ActivityHeatmap({
   );
 }
 
+function computeStreakStats(calendarDates: Record<string, number>) {
+  const entries = Object.entries(calendarDates)
+    .filter(([, count]) => count > 0)
+    .map(([date]) => date)
+    .sort();
+  const activeDays = entries.length;
+  let longestStreak = 0;
+  let currentStreak = 0;
+  let prevTime: number | null = null;
+
+  for (const dateStr of entries) {
+    const time = new Date(`${dateStr}T00:00:00Z`).getTime();
+    if (prevTime !== null && Math.round((time - prevTime) / 86400000) === 1) {
+      currentStreak += 1;
+    } else {
+      currentStreak = 1;
+    }
+    if (currentStreak > longestStreak) longestStreak = currentStreak;
+    prevTime = time;
+  }
+
+  return { activeDays, longestStreak };
+}
+
 export default function SkillsSection() {
   const [lc, setLc] = useState({
     username: "notshvet-exe",
     avatar: "/images/hero-profile.jpg",
-    totalSolved: 415,
-    easySolved: 140,
-    mediumSolved: 215,
-    hardSolved: 60,
+    ranking: 287279,
+    totalSolved: 438,
+    easySolved: 158,
+    mediumSolved: 233,
+    hardSolved: 47,
     calendarDates: {} as Record<string, number>,
   });
 
   const [gh, setGh] = useState({
     username: "ShvetGhareWork",
     avatar: "https://avatars.githubusercontent.com/ShvetGhareWork",
-    publicRepos: 24,
-    totalContributions: 380,
+    publicRepos: 56,
+    followers: 5,
+    totalContributions: 2191,
     calendarDates: {} as Record<string, number>,
   });
 
   const [cf, setCf] = useState({
     handle: "notshvet.exe",
     avatar: "/images/codeforces-avatar.jpg",
-    rating: 371,
-    maxRating: 371,
+    rating: 661,
+    maxRating: 661,
     rank: "Newbie",
-    totalSolved: 17,
-    contestsCount: 1,
-    ratingSeries: [0, 371],
+    bestRank: 6995,
+    acceptanceRate: 65,
+    totalSolved: 58,
+    contestsCount: 2,
+    ratingSeries: [0, 371, 661],
     calendarDates: {} as Record<string, number>,
   });
 
@@ -212,6 +240,7 @@ export default function SkillsSection() {
       setLc((prev) => ({
         ...prev,
         avatar: profile?.avatar || prev.avatar,
+        ranking: typeof main?.ranking === "number" && main.ranking > 0 ? main.ranking : prev.ranking,
         totalSolved: typeof main?.totalSolved === "number" ? main.totalSolved : prev.totalSolved,
         easySolved: typeof main?.easySolved === "number" ? main.easySolved : prev.easySolved,
         mediumSolved: typeof main?.mediumSolved === "number" ? main.mediumSolved : prev.mediumSolved,
@@ -249,6 +278,7 @@ export default function SkillsSection() {
         username: user?.login || prev.username,
         avatar: user?.avatar_url || prev.avatar,
         publicRepos: typeof user?.public_repos === "number" ? user.public_repos : prev.publicRepos,
+        followers: typeof user?.followers === "number" ? user.followers : prev.followers,
         totalContributions: totalContribs > 0 ? totalContribs : prev.totalContributions,
         calendarDates: Object.keys(dateMap).length > 0 ? dateMap : prev.calendarDates,
       }));
@@ -294,6 +324,12 @@ export default function SkillsSection() {
             : u?.rating
             ? [0, u.rating]
             : [0, 371];
+        const bestRank =
+          history.length > 0
+            ? Math.min(...history.map((r: { rank: number }) => r.rank).filter((r: number) => r > 0))
+            : undefined;
+        const acceptanceRate =
+          subs.length > 0 ? Math.round((accepted.length / subs.length) * 100) : undefined;
 
         setCf((prev) => ({
           ...prev,
@@ -302,6 +338,8 @@ export default function SkillsSection() {
           rating: typeof u?.rating === "number" ? u.rating : prev.rating,
           maxRating: typeof u?.maxRating === "number" ? u.maxRating : prev.maxRating,
           rank: u?.rank ? u.rank.charAt(0).toUpperCase() + u.rank.slice(1) : prev.rank,
+          bestRank: bestRank && Number.isFinite(bestRank) ? bestRank : prev.bestRank,
+          acceptanceRate: typeof acceptanceRate === "number" ? acceptanceRate : prev.acceptanceRate,
           totalSolved: uniqueSolved > 0 ? uniqueSolved : prev.totalSolved,
           contestsCount: history.length > 0 ? history.length : prev.contestsCount,
           ratingSeries,
@@ -317,6 +355,9 @@ export default function SkillsSection() {
 
   const lcWeekly = useMemo(() => buildWeeklySeries(lc.calendarDates, 12), [lc.calendarDates]);
   const ghWeekly = useMemo(() => buildWeeklySeries(gh.calendarDates, 12), [gh.calendarDates]);
+  const lcStats = useMemo(() => computeStreakStats(lc.calendarDates), [lc.calendarDates]);
+  const ghStats = useMemo(() => computeStreakStats(gh.calendarDates), [gh.calendarDates]);
+  const lcMedHardPct = lc.totalSolved > 0 ? Math.round(((lc.mediumSolved + lc.hardSolved) / lc.totalSolved) * 100) : 64;
 
   return (
     <section id="skills" className="px-5 sm:px-8 lg:px-12 py-16 sm:py-20 lg:py-24 bg-warm-cream">
@@ -382,8 +423,8 @@ export default function SkillsSection() {
                   </span>
                 </div>
               </div>
-              <span className="px-2.5 py-1 rounded-full bg-butter-yellow text-on-butter-yellow font-mono text-[11px] shrink-0">
-                DSA
+              <span className="px-2.5 py-1 rounded-full bg-butter-yellow text-on-butter-yellow font-mono text-[11px] shrink-0 tabular-nums">
+                Rank #{lc.ranking.toLocaleString()}
               </span>
             </div>
 
@@ -394,6 +435,27 @@ export default function SkillsSection() {
               <span className="font-mono text-xs text-muted-taupe tabular-nums">
                 {lc.easySolved}E · {lc.mediumSolved}M · {lc.hardSolved}H
               </span>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2 pt-2.5 border-t border-warm-border/70">
+              <div>
+                <p className="font-mono text-[10px] text-muted-taupe">Global rank</p>
+                <p className="font-mono text-xs font-medium text-warm-charcoal tabular-nums">
+                  #{lc.ranking.toLocaleString()}
+                </p>
+              </div>
+              <div>
+                <p className="font-mono text-[10px] text-muted-taupe">Med + hard</p>
+                <p className="font-mono text-xs font-medium text-warm-charcoal tabular-nums">
+                  {lcMedHardPct}%
+                </p>
+              </div>
+              <div>
+                <p className="font-mono text-[10px] text-muted-taupe">Max streak</p>
+                <p className="font-mono text-xs font-medium text-warm-charcoal tabular-nums">
+                  {lcStats.longestStreak}d
+                </p>
+              </div>
             </div>
 
             <div className="bg-warm-cream border border-warm-border rounded-[16px] p-3 flex flex-col gap-1.5">
@@ -443,6 +505,27 @@ export default function SkillsSection() {
                 {gh.totalContributions} contributions
               </span>
               <span className="font-mono text-xs text-muted-taupe">Last 12m</span>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2 pt-2.5 border-t border-warm-border/70">
+              <div>
+                <p className="font-mono text-[10px] text-muted-taupe">Active days</p>
+                <p className="font-mono text-xs font-medium text-warm-charcoal tabular-nums">
+                  {ghStats.activeDays}d
+                </p>
+              </div>
+              <div>
+                <p className="font-mono text-[10px] text-muted-taupe">Max streak</p>
+                <p className="font-mono text-xs font-medium text-warm-charcoal tabular-nums">
+                  {ghStats.longestStreak}d
+                </p>
+              </div>
+              <div>
+                <p className="font-mono text-[10px] text-muted-taupe">Followers</p>
+                <p className="font-mono text-xs font-medium text-warm-charcoal tabular-nums">
+                  {gh.followers}
+                </p>
+              </div>
             </div>
 
             <div className="bg-warm-cream border border-warm-border rounded-[16px] p-3 flex flex-col gap-1.5">
@@ -501,9 +584,32 @@ export default function SkillsSection() {
               </span>
             </div>
 
+            <div className="grid grid-cols-3 gap-2 pt-2.5 border-t border-warm-border/70">
+              <div>
+                <p className="font-mono text-[10px] text-muted-taupe">Best rank</p>
+                <p className="font-mono text-xs font-medium text-warm-charcoal tabular-nums">
+                  #{cf.bestRank.toLocaleString()}
+                </p>
+              </div>
+              <div>
+                <p className="font-mono text-[10px] text-muted-taupe">Accuracy</p>
+                <p className="font-mono text-xs font-medium text-warm-charcoal tabular-nums">
+                  {cf.acceptanceRate}%
+                </p>
+              </div>
+              <div>
+                <p className="font-mono text-[10px] text-muted-taupe">Contests</p>
+                <p className="font-mono text-xs font-medium text-warm-charcoal tabular-nums">
+                  {cf.contestsCount}
+                </p>
+              </div>
+            </div>
+
             <div className="bg-warm-cream border border-warm-border rounded-[16px] p-3 flex flex-col gap-1.5">
               <div className="flex items-center justify-between font-mono text-[11px] text-muted-taupe">
-                <span>Contest rating ({cf.contestsCount} round)</span>
+                <span>
+                  Contest rating ({cf.contestsCount} {cf.contestsCount === 1 ? "round" : "rounds"})
+                </span>
                 <ArrowUpRight size={13} className="text-terracotta" aria-hidden="true" />
               </div>
               <SparklineChart values={cf.ratingSeries} strokeColor="#C2562F" fillColor="#F3D98B" />
