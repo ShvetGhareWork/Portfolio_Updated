@@ -86,7 +86,19 @@ function UniformProjectCard({
               isSonance ? "object-center" : "object-top"
             }`}
           />
-        ) : null}
+        ) : (
+          <div className="w-full h-full flex flex-col items-center justify-center gap-2.5 px-6 pt-8 bg-[#F7F1E8] text-[#3B2923]">
+            <span className="font-display italic text-2xl tracking-tight">
+              {project.title}
+            </span>
+            <div className="flex items-center gap-1.5">
+              <span className="w-3.5 h-3.5 rounded-full bg-[#3B2923] border border-[#E5DCCB]" />
+              <span className="w-3.5 h-3.5 rounded-full bg-[#B87559]" />
+              <span className="w-3.5 h-3.5 rounded-full bg-[#87927A]" />
+              <span className="w-3.5 h-3.5 rounded-full bg-[#C49A6C]" />
+            </div>
+          </div>
+        )}
 
         <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
           <span
@@ -349,7 +361,7 @@ export default function AllProjectsView() {
                     </div>
                   </div>
                   <p className="text-[14px] leading-[21px] text-muted-taupe max-w-sm">
-                    NiveshIQ, NutriSnap, CareerPath-AI, LuxeVault, and OpenGuild — built around user-facing problems.
+                    NiveshIQ, NutriSnap, CareerPath-AI, LuxeVault, OpenGuild, and Solène Café &amp; Bakery — built around user-facing problems and editorial craft.
                   </p>
                 </div>
 

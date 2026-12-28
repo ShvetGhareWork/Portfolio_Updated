@@ -268,6 +268,37 @@ export const projects: Project[] = [
       reliabilityScalability: "Low-latency WebSocket connections for real-time guild chat, off-chain calculation of matching algorithms to avoid gas fees, and decentralized escrow verification."
     }
   },
+  {
+    section: "IDEA",
+    category: "WEB DESIGN",
+    title: "Solène Café & Bakery",
+    description:
+      "Warm editorial multi-page Next.js storefront and hospitality experience crafted for independent specialty coffee shops, artisan bakeries, and neighbourhood cafés.",
+    technologies: ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS", "Framer Motion", "Zod"],
+    year: "2026",
+    href: "https://solenecafe.vercel.app/",
+    liveUrl: "https://solenecafe.vercel.app/",
+    idea: {
+      pitch:
+        "An editorial specialty coffee & bakehouse storefront pairing generous whitespace, asymmetrical compositions, and a 13-route e-commerce, reservation, and hospitality flow.",
+      whyItWasMade:
+        "Most café templates look like generic dashboards or recycled landing pages. Solène was designed around a cohesive editorial system with Warm Cream (#F7F1E8), Espresso Brown (#3B2923), and Terracotta (#B87559) accents.",
+      problemSolved:
+        "Gives every hospitality experience—menu, reservations, e-commerce, and story—its own dedicated route with Playfair Display, DM Sans, and Cormorant Garamond typography."
+    },
+    implementation: {
+      architecture:
+        "13-route Next.js 15 App Router architecture with React 19, TypeScript, Tailwind CSS, Framer Motion (with prefers-reduced-motion), React Hook Form, and Zod validation.",
+      systemDesignHighlights: [
+        "Cohesive editorial palette: Warm Cream (#F7F1E8), Soft White (#FFFCF7), Espresso Brown (#3B2923), Terracotta (#B87559), Muted Sage (#87927A), Caramel (#C49A6C)",
+        "Three-voice typography pairing Playfair Display, DM Sans, and Cormorant Garamond",
+        "13 dedicated routes covering storefront, ordering, reservations, and editorial storytelling",
+        "Type-safe forms and validation powered by React Hook Form and Zod"
+      ],
+      reliabilityScalability:
+        "App Router route isolation, reduced-motion accessibility support, and schema-validated hospitality and e-commerce flows."
+    }
+  },
 ];
 
 export const experiences: Experience[] = [
