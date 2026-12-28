@@ -276,6 +276,7 @@ export const projects: Project[] = [
       "Warm editorial multi-page Next.js storefront and hospitality experience crafted for independent specialty coffee shops, artisan bakeries, and neighbourhood cafés.",
     technologies: ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS", "Framer Motion", "Zod"],
     year: "2026",
+    image: "/projects/solene.jpg",
     href: "https://solenecafe.vercel.app/",
     liveUrl: "https://solenecafe.vercel.app/",
     idea: {
