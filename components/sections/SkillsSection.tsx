@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, BarChart3, Code2, GitCommitHorizontal } from "lucide-react";
+import { IonicCapital } from "@/components/ui/GreekArtifacts";
 
 const skillGroups = [
   {
@@ -420,9 +421,12 @@ export default function SkillsSection() {
         {/* Editorial Header + Interactive Filter */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-warm-border">
           <div>
-            <h2 className="font-display text-[38px] sm:text-[48px] lg:text-[56px] leading-[1.04] tracking-[-0.8px] text-warm-charcoal font-normal">
-              Tools &amp; <em className="italic text-terracotta">craft</em>
-            </h2>
+            <div className="flex items-center gap-3">
+              <h2 className="font-display text-[38px] sm:text-[48px] lg:text-[56px] leading-[1.04] tracking-[-0.8px] text-warm-charcoal font-normal">
+                Tools &amp; <em className="italic text-terracotta">craft</em>
+              </h2>
+              <IonicCapital className="w-7 h-7 sm:w-8 sm:h-8 text-terracotta/45 shrink-0" />
+            </div>
             <p className="font-mono text-[11px] tracking-[0.06em] text-muted-taupe mt-3">
               Spoken · English, Marathi, Hindi, Japanese (learning)
             </p>

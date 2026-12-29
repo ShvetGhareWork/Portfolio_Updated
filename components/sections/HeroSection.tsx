@@ -948,9 +948,9 @@ export default function HeroSection() {
               initial={false}
               animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
               transition={{ duration: 1.1, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="col-span-2 h-[146px] border-r border-b border-warm-border px-5 py-4 flex items-center bg-soft-card/65"
+              className="col-span-2 h-[146px] border-r border-b border-warm-border px-5 py-3 flex items-center bg-soft-card/65"
             >
-              <p className="text-[13px] xl:text-[14px] leading-[1.5] text-warm-charcoal">
+              <p className="font-handwriting text-[20px] xl:text-[22px] leading-[1.22] text-warm-charcoal">
                 Backend &amp; distributed systems engineer building fault-tolerant backends with Java 21, Spring Boot, Kafka, Redis &amp; k3s.
               </p>
             </motion.div>
@@ -1013,7 +1013,7 @@ export default function HeroSection() {
             </div>
 
             <div className="col-span-4 border-r border-b border-warm-border p-5 sm:p-6 bg-soft-card/65 flex flex-col gap-4">
-              <p className="text-[15px] sm:text-[16px] leading-[24px] text-warm-charcoal">
+              <p className="font-handwriting text-[21px] sm:text-[23px] leading-[1.28] text-warm-charcoal">
                 Backend &amp; distributed systems engineer building fault-tolerant backends with Java 21, Spring Boot, Apache Kafka, Redis, and Kubernetes.
               </p>
               <div className="flex flex-wrap items-center gap-3">

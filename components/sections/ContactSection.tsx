@@ -9,6 +9,7 @@ import {
   useSpring,
 } from "framer-motion";
 import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, Check, RotateCcw } from "lucide-react";
+import { AmphoraLine, DelphicSun } from "@/components/ui/GreekArtifacts";
 
 const SERVICE_OPTIONS = [
   "Backend & Systems",
@@ -748,9 +749,12 @@ export default function ContactSection() {
                   +91 7249832504
                 </a>
               </div>
-              <p className="font-mono text-[11px] text-muted-taupe">
-                Mumbai · India
-              </p>
+              <div className="flex items-center gap-2.5">
+                <AmphoraLine className="w-5 h-6 text-terracotta/55" />
+                <p className="font-mono text-[11px] text-muted-taupe">
+                  Mumbai · India
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -849,7 +853,10 @@ export default function ContactSection() {
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px] text-forest-muted">
-            <span>© {new Date().getFullYear()} Shvet Ghare</span>
+            <span className="inline-flex items-center gap-2">
+              <DelphicSun className="w-4 h-4 text-butter-yellow/75" />
+              <span>© {new Date().getFullYear()} Shvet Ghare</span>
+            </span>
             <span>Java 21 · Spring Boot · Kafka · Kubernetes</span>
           </div>
         </div>

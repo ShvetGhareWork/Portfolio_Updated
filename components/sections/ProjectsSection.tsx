@@ -7,6 +7,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { projects, getProjectSlug } from "@/lib/data";
 import type { Project } from "@/lib/types";
 import ProjectCaseStudyView from "@/components/sections/ProjectCaseStudyView";
+import { MeanderKey } from "@/components/ui/GreekArtifacts";
 
 const CURTAIN_EASE: [number, number, number, number] = [0.25, 0.1, 0.25, 1];
 
@@ -283,9 +284,12 @@ export default function ProjectsSection() {
         {/* Section Heading */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-warm-border">
           <div>
-            <span className="font-mono text-[11px] tracking-[0.16em] uppercase text-muted-taupe">
-              [ Selected works ]
-            </span>
+            <div className="flex items-center gap-3">
+              <span className="font-mono text-[11px] tracking-[0.16em] uppercase text-muted-taupe">
+                [ Selected works ]
+              </span>
+              <MeanderKey className="w-14 h-3.5 text-terracotta/40" />
+            </div>
             <h2 className="font-display text-[36px] sm:text-[52px] lg:text-[60px] leading-[1.06] tracking-[-1px] text-warm-charcoal mt-2 font-normal">
               Featured <em className="italic text-terracotta">systems</em>
             </h2>
