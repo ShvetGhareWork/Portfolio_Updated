@@ -8,6 +8,7 @@ import { ArrowLeft, ArrowUpRight, Github, Layers, Lightbulb, Palette, Server } f
 import { projects } from "@/lib/data";
 import type { Project } from "@/lib/types";
 import ProjectPreviewModal from "@/components/ui/ProjectPreviewModal";
+import FannedProjectDeck from "@/components/ui/FannedProjectDeck";
 
 type ViewMode = "all" | "implementation" | "idea" | "design";
 
@@ -390,17 +391,11 @@ export default function AllProjectsView() {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {ideaProjects.map((project, idx) => (
-                    <UniformProjectCard
-                      key={project.title}
-                      project={project}
-                      index={idx}
-                      variant="idea"
-                      onSelect={setSelectedProject}
-                    />
-                  ))}
-                </div>
+                <FannedProjectDeck
+                  projects={ideaProjects}
+                  onSelect={setSelectedProject}
+                  ctaLabel="Read details"
+                />
               </div>
             </section>
           )}
@@ -426,17 +421,11 @@ export default function AllProjectsView() {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {designProjects.map((project, idx) => (
-                    <UniformProjectCard
-                      key={project.title}
-                      project={project}
-                      index={idx}
-                      variant="design"
-                      onSelect={setSelectedProject}
-                    />
-                  ))}
-                </div>
+                <FannedProjectDeck
+                  projects={designProjects}
+                  onSelect={setSelectedProject}
+                  ctaLabel="Preview site"
+                />
               </div>
             </section>
           )}
