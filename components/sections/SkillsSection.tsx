@@ -1,23 +1,36 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, BarChart3, Code2, GitCommitHorizontal } from "lucide-react";
 
 const skillGroups = [
   {
+    id: "languages",
+    num: "01",
     title: "Languages",
+    subtitle: "Core systems, backend & scripting",
     items: ["Java", "Python", "TypeScript", "SQL", "Lua"],
   },
   {
+    id: "frameworks",
+    num: "02",
     title: "Frameworks & libraries",
+    subtitle: "Services, APIs & reactive interfaces",
     items: ["Spring Boot", "FastAPI", "Next.js", "React.js", "Node.js", "LangChain", "Electron"],
   },
   {
+    id: "databases",
+    num: "03",
     title: "Databases & messaging",
+    subtitle: "Persistence, locks & event streams",
     items: ["Apache Kafka", "Redis", "PostgreSQL", "MongoDB", "SQLite"],
   },
   {
+    id: "cloud",
+    num: "04",
     title: "Cloud, DevOps & tooling",
+    subtitle: "Orchestration, telemetry & delivery",
     items: [
       "AWS (EC2, S3, IAM, Route 53)",
       "Docker",
@@ -96,6 +109,37 @@ function SparklineChart({
       <circle cx={mid[0]} cy={mid[1]} r="2.2" fill="#1C1B2E" />
       <circle cx={last[0]} cy={last[1]} r="3.2" fill={strokeColor} />
     </svg>
+  );
+}
+
+function AvatarBadge({
+  src,
+  alt,
+  fallback,
+}: {
+  src: string;
+  alt: string;
+  fallback: string;
+}) {
+  const [failed, setFailed] = useState(false);
+
+  if (failed || !src) {
+    return (
+      <div className="w-11 h-11 rounded-[10px] border border-warm-border bg-terracotta-tint text-terracotta font-mono text-xs font-semibold flex items-center justify-center shrink-0">
+        {fallback}
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={src}
+      alt={alt}
+      width={44}
+      height={44}
+      onError={() => setFailed(true)}
+      className="w-11 h-11 rounded-[10px] object-cover border border-warm-border bg-warm-cream shrink-0"
+    />
   );
 }
 
@@ -359,70 +403,149 @@ export default function SkillsSection() {
   const ghStats = useMemo(() => computeStreakStats(gh.calendarDates), [gh.calendarDates]);
   const lcMedHardPct = lc.totalSolved > 0 ? Math.round(((lc.mediumSolved + lc.hardSolved) / lc.totalSolved) * 100) : 64;
 
+  const prefersReducedMotion = useReducedMotion();
+  const [activeGroup, setActiveGroup] = useState<string>("all");
+
+  const visibleGroups = useMemo(
+    () =>
+      activeGroup === "all"
+        ? skillGroups
+        : skillGroups.filter((g) => g.id === activeGroup),
+    [activeGroup]
+  );
+
   return (
     <section id="skills" className="px-5 sm:px-8 lg:px-12 py-16 sm:py-20 lg:py-24 bg-warm-cream">
       <div className="max-w-[1200px] mx-auto flex flex-col gap-10 sm:gap-12">
-        <div className="grid grid-cols-12 gap-8 items-start">
-          <div className="col-span-12 lg:col-span-4">
-            <h2 className="font-display text-[32px] sm:text-[40px] lg:text-[44px] leading-[38px] sm:leading-[46px] lg:leading-[50px] tracking-[-0.6px] text-warm-charcoal font-normal">
+        {/* Editorial Header + Interactive Filter */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-warm-border">
+          <div>
+            <h2 className="font-display text-[38px] sm:text-[48px] lg:text-[56px] leading-[1.04] tracking-[-0.8px] text-warm-charcoal font-normal">
               Tools &amp; <em className="italic text-terracotta">craft</em>
             </h2>
-            <p className="text-[14px] leading-[21px] text-muted-taupe mt-4">
-              Spoken languages: English, Marathi, Hindi, Japanese (learning).
+            <p className="font-mono text-[11px] tracking-[0.06em] text-muted-taupe mt-3">
+              Spoken · English, Marathi, Hindi, Japanese (learning)
             </p>
           </div>
 
-          <div className="col-span-12 lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {skillGroups.map((group) => (
-              <div
-                key={group.title}
-                className="p-6 rounded-[20px] bg-soft-card border border-warm-border flex flex-col gap-3 shadow-[0_12px_32px_-12px_rgba(43,38,34,0.08)]"
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setActiveGroup("all")}
+              className={`px-3.5 py-1.5 rounded-[8px] border font-mono text-[11px] tracking-[0.08em] uppercase transition-colors cursor-pointer ${
+                activeGroup === "all"
+                  ? "border-forest-ink bg-forest-ink text-on-forest-ink"
+                  : "border-warm-border bg-soft-card text-warm-charcoal hover:border-terracotta"
+              }`}
+            >
+              All ({skillGroups.reduce((sum, g) => sum + g.items.length, 0)})
+            </button>
+            {skillGroups.map((g) => (
+              <button
+                key={g.id}
+                type="button"
+                onClick={() => setActiveGroup(g.id)}
+                className={`px-3.5 py-1.5 rounded-[8px] border font-mono text-[11px] tracking-[0.08em] uppercase transition-colors cursor-pointer ${
+                  activeGroup === g.id
+                    ? "border-terracotta bg-terracotta text-on-terracotta"
+                    : "border-warm-border bg-soft-card text-warm-charcoal hover:border-terracotta"
+                }`}
               >
-                <h3 className="font-mono text-xs text-muted-taupe font-normal">{group.title}</h3>
-                <div className="flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <span
-                      key={item}
-                      className="px-3 py-1 rounded-full bg-warm-cream border border-warm-border font-mono text-xs text-warm-charcoal"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
+                {g.title.split(" ")[0].replace(/,$/, "")}
+              </button>
             ))}
           </div>
         </div>
 
-        {/* Coding Profiles: LeetCode, GitHub & Codeforces */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 pt-4">
+        {/* Architectural 2x2 Grid Matrix */}
+        <div
+          className={`grid grid-cols-1 ${
+            visibleGroups.length > 1 ? "md:grid-cols-2" : ""
+          } border-t border-l border-warm-border bg-soft-card`}
+        >
+          {visibleGroups.map((group, groupIdx) => (
+            <motion.div
+              key={group.id}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                duration: 0.55,
+                delay: groupIdx * 0.06,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="group p-6 sm:p-8 border-r border-b border-warm-border flex flex-col justify-between gap-6 hover:bg-warm-cream/40 transition-colors duration-200"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <div className="flex items-center gap-2.5">
+                    <span className="font-mono text-[10px] tracking-[0.14em] text-terracotta">
+                      {group.num}
+                    </span>
+                    <h3 className="font-display text-[26px] sm:text-[28px] leading-none text-warm-charcoal font-normal">
+                      {group.title}
+                    </h3>
+                  </div>
+                  <p className="font-mono text-[11px] text-muted-taupe mt-2">
+                    {group.subtitle}
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-3 shrink-0">
+                  <span className="font-mono text-[11px] tabular-nums text-muted-taupe">
+                    {String(group.items.length).padStart(2, "0")}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="font-mono text-base text-muted-taupe/60 group-hover:text-terracotta group-hover:rotate-90 transition-all duration-300 inline-block"
+                  >
+                    +
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <span
+                    key={item}
+                    className="px-3 py-1.5 rounded-[8px] bg-warm-cream/75 border border-warm-border font-mono text-[12px] text-warm-charcoal hover:border-terracotta hover:bg-terracotta-tint hover:text-on-terracotta-tint transition-colors duration-150"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Coding Profiles: Architectural 3-Column Grid with 3D Commit Skylines */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 border-t border-l border-warm-border bg-soft-card">
           {/* LeetCode */}
-          <a
-            href={`https://leetcode.com/u/${lc.username}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-5 sm:p-6 rounded-[20px] sm:rounded-[24px] bg-soft-card border border-warm-border hover:border-terracotta transition-colors duration-[180ms] ease-[cubic-bezier(0.2,0,0,1)] flex flex-col justify-between gap-4 shadow-[0_12px_32px_-12px_rgba(43,38,34,0.08)]"
-          >
+          <div className="group p-6 sm:p-7 border-r border-b border-warm-border hover:bg-warm-cream/35 transition-colors duration-200 flex flex-col justify-between gap-5">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
-                <img
+                <AvatarBadge
                   src={lc.avatar}
                   alt={`${lc.username} LeetCode avatar`}
-                  width={44}
-                  height={44}
-                  className="w-11 h-11 rounded-full object-cover border border-terracotta/50 bg-warm-cream shrink-0"
+                  fallback="LC"
                 />
                 <div className="min-w-0">
-                  <div className="flex items-center gap-1.5">
+                  <a
+                    href={`https://leetcode.com/u/${lc.username}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 hover:text-terracotta transition-colors"
+                  >
                     <Code2 size={15} className="text-terracotta shrink-0" aria-hidden="true" />
                     <span className="font-display text-2xl text-warm-charcoal">LeetCode</span>
-                  </div>
+                    <ArrowUpRight size={13} className="text-muted-taupe" aria-hidden="true" />
+                  </a>
                   <span className="font-mono text-xs text-muted-taupe truncate block">
                     @{lc.username}
                   </span>
                 </div>
               </div>
-              <span className="px-2.5 py-1 rounded-full bg-butter-yellow text-on-butter-yellow font-mono text-[11px] shrink-0 tabular-nums">
+              <span className="px-2.5 py-1 rounded-[8px] bg-butter-yellow text-on-butter-yellow font-mono text-[11px] shrink-0 tabular-nums">
                 Rank #{lc.ranking.toLocaleString()}
               </span>
             </div>
@@ -457,44 +580,42 @@ export default function SkillsSection() {
               </div>
             </div>
 
-            <div className="bg-warm-cream border border-warm-border rounded-[16px] p-3 flex flex-col gap-1.5">
-              <div className="flex items-center justify-between font-mono text-[11px] text-muted-taupe">
+            <div className="bg-warm-cream/70 border border-warm-border rounded-[10px] p-3 flex flex-col gap-1.5">
+              <div className="flex items-center justify-between font-mono text-[10px] text-muted-taupe">
                 <span>12-week submission velocity</span>
-                <ArrowUpRight size={13} className="text-terracotta" aria-hidden="true" />
               </div>
               <SparklineChart values={lcWeekly} strokeColor="#3B3FB6" fillColor="#D9B25F" />
             </div>
 
             <ActivityHeatmap calendarDates={lc.calendarDates} palette="warm" />
-          </a>
+          </div>
 
           {/* GitHub */}
-          <a
-            href={`https://github.com/${gh.username}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-5 sm:p-6 rounded-[20px] sm:rounded-[24px] bg-soft-card border border-warm-border hover:border-terracotta transition-colors duration-[180ms] ease-[cubic-bezier(0.2,0,0,1)] flex flex-col justify-between gap-4 shadow-[0_12px_32px_-12px_rgba(43,38,34,0.08)]"
-          >
+          <div className="group p-6 sm:p-7 border-r border-b border-warm-border hover:bg-warm-cream/35 transition-colors duration-200 flex flex-col justify-between gap-5">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
-                <img
+                <AvatarBadge
                   src={gh.avatar}
                   alt={`${gh.username} GitHub avatar`}
-                  width={44}
-                  height={44}
-                  className="w-11 h-11 rounded-full object-cover border border-forest-ink/40 bg-warm-cream shrink-0"
+                  fallback="GH"
                 />
                 <div className="min-w-0">
-                  <div className="flex items-center gap-1.5">
+                  <a
+                    href={`https://github.com/${gh.username}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 hover:text-terracotta transition-colors"
+                  >
                     <GitCommitHorizontal size={15} className="text-terracotta shrink-0" aria-hidden="true" />
                     <span className="font-display text-2xl text-warm-charcoal">GitHub</span>
-                  </div>
+                    <ArrowUpRight size={13} className="text-muted-taupe" aria-hidden="true" />
+                  </a>
                   <span className="font-mono text-xs text-muted-taupe truncate block">
                     @{gh.username}
                   </span>
                 </div>
               </div>
-              <span className="px-2.5 py-1 rounded-full bg-warm-cream border border-warm-border font-mono text-[11px] text-muted-taupe shrink-0">
+              <span className="px-2.5 py-1 rounded-[8px] bg-warm-cream border border-warm-border font-mono text-[11px] text-muted-taupe shrink-0">
                 {gh.publicRepos} repos
               </span>
             </div>
@@ -527,10 +648,9 @@ export default function SkillsSection() {
               </div>
             </div>
 
-            <div className="bg-warm-cream border border-warm-border rounded-[16px] p-3 flex flex-col gap-1.5">
-              <div className="flex items-center justify-between font-mono text-[11px] text-muted-taupe">
+            <div className="bg-warm-cream/70 border border-warm-border rounded-[10px] p-3 flex flex-col gap-1.5">
+              <div className="flex items-center justify-between font-mono text-[10px] text-muted-taupe">
                 <span>12-week commit history</span>
-                <ArrowUpRight size={13} className="text-terracotta" aria-hidden="true" />
               </div>
               <SparklineChart
                 values={ghWeekly}
@@ -541,35 +661,34 @@ export default function SkillsSection() {
             </div>
 
             <ActivityHeatmap calendarDates={gh.calendarDates} palette="forest" />
-          </a>
+          </div>
 
           {/* Codeforces */}
-          <a
-            href={`https://codeforces.com/profile/${cf.handle}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-5 sm:p-6 rounded-[20px] sm:rounded-[24px] bg-soft-card border border-warm-border hover:border-terracotta transition-colors duration-[180ms] ease-[cubic-bezier(0.2,0,0,1)] flex flex-col justify-between gap-4 shadow-[0_12px_32px_-12px_rgba(43,38,34,0.08)] md:col-span-2 lg:col-span-1"
-          >
+          <div className="group p-6 sm:p-7 border-r border-b border-warm-border hover:bg-warm-cream/35 transition-colors duration-200 flex flex-col justify-between gap-5">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
-                <img
+                <AvatarBadge
                   src={cf.avatar}
                   alt={`${cf.handle} Codeforces avatar`}
-                  width={44}
-                  height={44}
-                  className="w-11 h-11 rounded-full object-cover border border-terracotta/50 bg-warm-cream shrink-0"
+                  fallback="CF"
                 />
                 <div className="min-w-0">
-                  <div className="flex items-center gap-1.5">
+                  <a
+                    href={`https://codeforces.com/profile/${cf.handle}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 hover:text-terracotta transition-colors"
+                  >
                     <BarChart3 size={15} className="text-terracotta shrink-0" aria-hidden="true" />
                     <span className="font-display text-2xl text-warm-charcoal">Codeforces</span>
-                  </div>
+                    <ArrowUpRight size={13} className="text-muted-taupe" aria-hidden="true" />
+                  </a>
                   <span className="font-mono text-xs text-muted-taupe truncate block">
                     {cf.handle}
                   </span>
                 </div>
               </div>
-              <span className="px-2.5 py-1 rounded-full bg-warm-cream border border-warm-border font-mono text-[11px] text-muted-taupe shrink-0">
+              <span className="px-2.5 py-1 rounded-[8px] bg-warm-cream border border-warm-border font-mono text-[11px] text-muted-taupe shrink-0">
                 {cf.rank}
               </span>
             </div>
@@ -604,18 +723,17 @@ export default function SkillsSection() {
               </div>
             </div>
 
-            <div className="bg-warm-cream border border-warm-border rounded-[16px] p-3 flex flex-col gap-1.5">
-              <div className="flex items-center justify-between font-mono text-[11px] text-muted-taupe">
+            <div className="bg-warm-cream/70 border border-warm-border rounded-[10px] p-3 flex flex-col gap-1.5">
+              <div className="flex items-center justify-between font-mono text-[10px] text-muted-taupe">
                 <span>
                   Contest rating ({cf.contestsCount} {cf.contestsCount === 1 ? "round" : "rounds"})
                 </span>
-                <ArrowUpRight size={13} className="text-terracotta" aria-hidden="true" />
               </div>
               <SparklineChart values={cf.ratingSeries} strokeColor="#3B3FB6" fillColor="#D9B25F" />
             </div>
 
             <ActivityHeatmap calendarDates={cf.calendarDates} palette="warm" />
-          </a>
+          </div>
         </div>
       </div>
     </section>

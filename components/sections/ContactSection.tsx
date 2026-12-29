@@ -8,7 +8,7 @@ import {
   useReducedMotion,
   useSpring,
 } from "framer-motion";
-import { ArrowDown, ArrowRight, Check, RotateCcw } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, Check, RotateCcw } from "lucide-react";
 
 const SERVICE_OPTIONS = [
   "Backend & Systems",
@@ -756,42 +756,101 @@ export default function ContactSection() {
         </div>
       </section>
 
-      <footer className="bg-forest-surface text-forest-muted px-5 sm:px-8 lg:px-12 py-8 border-t border-forest-border">
-        <div className="max-w-[1200px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-[14px]">
-          <span>Shvet Ghare</span>
-          <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-6">
-            <a
-              href="https://github.com/ShvetGhareWork"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-on-forest-ink transition-colors duration-[180ms]"
-            >
-              GitHub
-            </a>
-            <a
-              href="https://www.linkedin.com/in/shvetghare1234"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-on-forest-ink transition-colors duration-[180ms]"
-            >
-              LinkedIn
-            </a>
-            <a
-              href="https://leetcode.com/u/notshvet-exe"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-on-forest-ink transition-colors duration-[180ms]"
-            >
-              LeetCode
-            </a>
-            <a
-              href="https://codeforces.com/profile/notshvet.exe"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-on-forest-ink transition-colors duration-[180ms]"
-            >
-              Codeforces
-            </a>
+      <footer className="bg-forest-ink text-on-forest-ink px-5 sm:px-8 lg:px-10 pt-14 sm:pt-16 pb-8 border-t border-forest-border">
+        <div className="max-w-[1380px] mx-auto flex flex-col gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-12 border-t border-l border-forest-border">
+            {/* Signature & Back to Top */}
+            <div className="md:col-span-6 p-6 sm:p-8 border-r border-b border-forest-border flex flex-col justify-between gap-8">
+              <div>
+                <p className="font-display text-[44px] sm:text-[56px] leading-[0.95] tracking-[-0.02em] text-on-forest-ink font-normal">
+                  Shvet <em className="font-editorial italic text-butter-yellow font-normal">Ghare</em>
+                </p>
+                <p className="font-mono text-xs text-forest-muted mt-3">
+                  Backend &amp; distributed systems engineer · Mumbai, India
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  if (window.__lenis) {
+                    window.__lenis.scrollTo(0);
+                  } else {
+                    window.scrollTo({
+                      top: 0,
+                      behavior: prefersReducedMotion ? "auto" : "smooth",
+                    });
+                  }
+                }}
+                className="group inline-flex items-center gap-2.5 px-4 py-2 rounded-[9px] border border-forest-border bg-forest-surface/70 text-on-forest-ink hover:border-butter-yellow hover:text-butter-yellow font-mono text-[11px] tracking-[0.12em] uppercase transition-colors w-fit cursor-pointer"
+              >
+                <ArrowUp
+                  size={13}
+                  className="transition-transform duration-200 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+                <span>Back to top</span>
+              </button>
+            </div>
+
+            {/* Index Links */}
+            <div className="md:col-span-3 p-6 sm:p-8 border-r border-b border-forest-border flex flex-col gap-4">
+              <span className="font-mono text-[10px] tracking-[0.16em] uppercase text-forest-muted">
+                Navigation
+              </span>
+              <nav aria-label="Footer navigation" className="flex flex-col gap-2.5 text-[14px]">
+                {[
+                  { label: "Profile", href: "#about" },
+                  { label: "Spreads", href: "#projects" },
+                  { label: "Experience", href: "#experience" },
+                  { label: "Tools & Craft", href: "#skills" },
+                  { label: "Contact", href: "#contact" },
+                ].map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    className="text-on-forest-ink/85 hover:text-butter-yellow transition-colors w-fit"
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </nav>
+            </div>
+
+            {/* External Profiles */}
+            <div className="md:col-span-3 p-6 sm:p-8 border-r border-b border-forest-border flex flex-col gap-4">
+              <span className="font-mono text-[10px] tracking-[0.16em] uppercase text-forest-muted">
+                Elsewhere
+              </span>
+              <div className="flex flex-col gap-2.5 text-[14px]">
+                {[
+                  { label: "GitHub", href: "https://github.com/ShvetGhareWork" },
+                  { label: "LinkedIn", href: "https://www.linkedin.com/in/shvetghare1234" },
+                  { label: "LeetCode", href: "https://leetcode.com/u/notshvet-exe" },
+                  { label: "Codeforces", href: "https://codeforces.com/profile/notshvet.exe" },
+                ].map((item) => (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-1.5 text-on-forest-ink/85 hover:text-butter-yellow transition-colors w-fit"
+                  >
+                    <span>{item.label}</span>
+                    <ArrowUpRight
+                      size={13}
+                      className="text-forest-muted group-hover:text-butter-yellow group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                      aria-hidden="true"
+                    />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px] text-forest-muted">
+            <span>© {new Date().getFullYear()} Shvet Ghare</span>
+            <span>Java 21 · Spring Boot · Kafka · Kubernetes</span>
           </div>
         </div>
       </footer>

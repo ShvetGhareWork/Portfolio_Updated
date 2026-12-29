@@ -682,7 +682,7 @@ export default function HeroSection() {
                         setDesktopMenuOpen(false);
                         openResumeModal();
                       }}
-                      className="flex items-center px-4 border-l border-forest-border hover:bg-forest-surface hover:text-butter-yellow transition-colors duration-[180ms] cursor-pointer"
+                      className="flex items-center px-4 border-l border-forest-border uppercase hover:bg-forest-surface hover:text-butter-yellow transition-colors duration-[180ms] cursor-pointer"
                     >
                       Resume
                     </button>
@@ -747,7 +747,7 @@ export default function HeroSection() {
         </div>
       </header>
 
-      {/* Modern Mobile / Tablet Slide-Over Editorial Drawer */}
+      {/* Architectural Mobile / Tablet Slide-Over Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <div
@@ -760,104 +760,134 @@ export default function HeroSection() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
               onClick={() => setMobileMenuOpen(false)}
-              className="fixed inset-0 bg-forest-ink/65"
+              className="fixed inset-0 bg-forest-ink/75 backdrop-blur-sm"
             />
 
             <motion.aside
-              initial={{ x: "100%", opacity: 0.6 }}
+              initial={{ x: "100%", opacity: 0.7 }}
               animate={{ x: 0, opacity: 1 }}
-              exit={{ x: "100%", opacity: 0.6 }}
-              transition={{ duration: 0.28, ease: [0.2, 0, 0, 1] }}
-              className="relative z-10 w-full max-w-[360px] h-full rounded-[24px] bg-soft-card text-warm-charcoal border border-warm-border shadow-[0_24px_56px_-16px_rgba(31,42,36,0.35)] flex flex-col justify-between p-6 overflow-y-auto"
+              exit={{ x: "100%", opacity: 0.7 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              className="relative z-10 w-full max-w-[360px] h-full rounded-[14px] bg-forest-ink text-on-forest-ink border border-forest-border shadow-[0_28px_64px_-16px_rgba(28,27,46,0.55)] flex flex-col justify-between overflow-hidden"
             >
-              <div>
-                <div className="flex items-center justify-between pb-5 border-b border-warm-border">
-                  <div className="flex flex-col">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted-taupe">
-                      Index
+              {/* Top Architectural Header */}
+              <div className="flex items-stretch justify-between border-b border-forest-border shrink-0">
+                <div className="flex items-center gap-3 px-4 py-3.5 min-w-0">
+                  <span className="w-9 h-9 rounded-[8px] bg-warm-cream flex items-center justify-center shrink-0">
+                    <img
+                      src="/logo-sg.webp"
+                      alt=""
+                      aria-hidden="true"
+                      className="w-6 h-6 object-contain mix-blend-multiply"
+                    />
+                  </span>
+                  <div className="flex flex-col min-w-0">
+                    <span className="font-display text-2xl leading-none text-on-forest-ink truncate">
+                      Shvet <em className="italic text-butter-yellow font-normal">Ghare</em>
                     </span>
-                    <span className="font-display text-2xl text-warm-charcoal">
-                      Shvet Ghare
+                    <span className="font-mono text-[10px] tracking-[0.12em] uppercase text-forest-muted mt-1 truncate">
+                      Mumbai · India
                     </span>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setMobileMenuOpen(false)}
-                    aria-label="Close navigation menu"
-                    className="w-10 h-10 rounded-full border border-warm-border bg-warm-cream text-warm-charcoal hover:border-terracotta hover:text-terracotta flex items-center justify-center transition-colors duration-[180ms] cursor-pointer"
-                  >
-                    <X size={17} />
-                  </button>
                 </div>
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen(false)}
+                  aria-label="Close navigation menu"
+                  className="w-14 border-l border-forest-border bg-forest-surface/70 text-on-forest-ink hover:bg-forest-surface hover:text-butter-yellow flex items-center justify-center transition-colors duration-[180ms] cursor-pointer shrink-0"
+                >
+                  <X size={17} />
+                </button>
+              </div>
 
-                <nav className="flex flex-col divide-y divide-warm-border/70 mt-4">
-                  {navLinks.map((link, idx) => (
-                    <motion.a
-                      key={link.href}
-                      href={link.href}
-                      initial={{ opacity: 0, x: 12 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.04 + idx * 0.04, duration: 0.22, ease: [0.2, 0, 0, 1] }}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="group flex items-center justify-between py-4"
-                    >
-                      <div className="flex items-baseline gap-3.5">
-                        <span className="font-mono text-xs text-muted-taupe group-hover:text-terracotta transition-colors">
-                          {link.num}
-                        </span>
-                        <span className="font-display text-[30px] leading-none text-warm-charcoal group-hover:text-terracotta transition-colors">
-                          {link.label}
-                        </span>
-                      </div>
-                      <ArrowUpRight
-                        size={17}
-                        className="text-muted-taupe group-hover:text-terracotta group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
-                        aria-hidden="true"
-                      />
-                    </motion.a>
-                  ))}
-
-                  <motion.button
-                    type="button"
-                    initial={{ opacity: 0, x: 12 }}
+              {/* Grid-Lined Navigation Cells */}
+              <nav className="flex-1 overflow-y-auto flex flex-col divide-y divide-forest-border">
+                {navLinks.map((link, idx) => (
+                  <motion.a
+                    key={link.href}
+                    href={link.href}
+                    initial={{ opacity: 0, x: 16 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.2, duration: 0.22, ease: [0.2, 0, 0, 1] }}
-                    onClick={() => {
-                      setMobileMenuOpen(false);
-                      openResumeModal();
-                    }}
-                    className="group flex items-center justify-between py-4 text-left cursor-pointer"
+                    transition={{ delay: 0.04 + idx * 0.04, duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="group flex items-center justify-between px-6 py-4.5 hover:bg-forest-surface transition-colors duration-[180ms]"
                   >
                     <div className="flex items-baseline gap-3.5">
-                      <span className="font-mono text-xs text-muted-taupe group-hover:text-terracotta transition-colors">
-                        05
+                      <span className="font-mono text-[11px] text-forest-muted group-hover:text-butter-yellow transition-colors">
+                        {link.num}
                       </span>
-                      <span className="font-display text-[30px] leading-none text-warm-charcoal group-hover:text-terracotta transition-colors">
-                        Resume
+                      <span className="font-display text-[32px] leading-none text-on-forest-ink group-hover:text-butter-yellow transition-colors">
+                        {link.label}
                       </span>
                     </div>
                     <ArrowUpRight
                       size={17}
-                      className="text-muted-taupe group-hover:text-terracotta group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                      className="text-forest-muted group-hover:text-butter-yellow group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
                       aria-hidden="true"
                     />
-                  </motion.button>
-                </nav>
-              </div>
+                  </motion.a>
+                ))}
 
-              <div className="pt-6 border-t border-warm-border flex flex-col gap-3">
+                <motion.button
+                  type="button"
+                  initial={{ opacity: 0, x: 16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.2, duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    openResumeModal();
+                  }}
+                  className="group flex items-center justify-between px-6 py-4.5 text-left hover:bg-forest-surface transition-colors duration-[180ms] cursor-pointer border-b border-forest-border"
+                >
+                  <div className="flex items-baseline gap-3.5">
+                    <span className="font-mono text-[11px] text-forest-muted group-hover:text-butter-yellow transition-colors">
+                      05
+                    </span>
+                    <span className="font-display text-[32px] leading-none text-on-forest-ink group-hover:text-butter-yellow transition-colors">
+                      Resume
+                    </span>
+                  </div>
+                  <ArrowUpRight
+                    size={17}
+                    className="text-forest-muted group-hover:text-butter-yellow group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                    aria-hidden="true"
+                  />
+                </motion.button>
+              </nav>
+
+              {/* Bottom CTA & Quick Links */}
+              <div className="p-5 border-t border-forest-border bg-forest-surface/50 flex flex-col gap-4 shrink-0">
                 <a
                   href="#contact"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full px-6 py-3.5 rounded-full bg-terracotta text-on-terracotta font-medium text-[15px] text-center hover:bg-terracotta-hover transition-colors duration-[180ms]"
+                  className="w-full px-6 py-3 rounded-[9px] bg-terracotta text-on-terracotta font-mono text-xs uppercase tracking-[0.12em] text-center hover:bg-terracotta-hover transition-colors duration-[180ms]"
                 >
                   Get in touch
                 </a>
-                <p className="font-mono text-[11px] text-muted-taupe text-center">
-                  Mumbai · Backend &amp; distributed systems
-                </p>
+
+                <div className="flex items-center justify-between font-mono text-[11px] text-forest-muted">
+                  <div className="flex items-center gap-4">
+                    <a
+                      href="https://github.com/ShvetGhareWork"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-butter-yellow transition-colors"
+                    >
+                      GitHub
+                    </a>
+                    <a
+                      href="https://www.linkedin.com/in/shvetghare1234"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-butter-yellow transition-colors"
+                    >
+                      LinkedIn
+                    </a>
+                  </div>
+                  <span>2026</span>
+                </div>
               </div>
             </motion.aside>
           </div>
@@ -976,7 +1006,7 @@ export default function HeroSection() {
             </motion.button>
 
             <div className="col-span-4 border-r border-b border-warm-border px-4 sm:px-6 py-8 sm:py-10 text-center overflow-hidden">
-              <h1 className="w-full text-center font-display text-[clamp(56px,13vw,96px)] leading-[0.92] tracking-[-0.03em] text-warm-charcoal font-normal">
+              <h1 className="w-full text-center font-display text-[clamp(48px,13vw,96px)] leading-[0.92] tracking-[-0.03em] text-warm-charcoal font-normal">
                 Sh<em className="font-editorial italic text-terracotta font-normal">vet</em>{" "}
                 Gh<em className="font-editorial italic font-normal">are</em>
               </h1>

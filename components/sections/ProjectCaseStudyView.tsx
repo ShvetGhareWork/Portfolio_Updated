@@ -10,7 +10,7 @@ import {
   useReducedMotion,
   useTransform,
 } from "framer-motion";
-import { ArrowDown, ArrowLeft, ArrowUpRight, Github } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowUpRight, Github, Maximize2, X } from "lucide-react";
 import type { Project } from "@/lib/types";
 import {
   getNextProject,
@@ -64,6 +64,8 @@ function CurtainMediaPlate({
   revealReady = true,
   duration = 1.55,
   delay = 0,
+  contain = false,
+  expandable = false,
 }: {
   src?: string;
   videoSrc?: string;
@@ -75,9 +77,12 @@ function CurtainMediaPlate({
   revealReady?: boolean;
   duration?: number;
   delay?: number;
+  contain?: boolean;
+  expandable?: boolean;
 }) {
   const prefersReducedMotion = useReducedMotion();
   const [revealed, setRevealed] = useState(priority && revealReady);
+  const [enlarged, setEnlarged] = useState(false);
 
   useEffect(() => {
     if (priority && revealReady) {
@@ -85,11 +90,169 @@ function CurtainMediaPlate({
     }
   }, [priority, revealReady]);
 
+  useEffect(() => {
+    if (!enlarged) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setEnlarged(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [enlarged]);
+
+  const canExpand = Boolean(expandable && src);
+
+  return (
+    <>
+      <motion.div
+        onViewportEnter={() => {
+          if (revealReady) setRevealed(true);
+        }}
+        viewport={{ once: true, amount: 0.18 }}
+        className="w-full"
+      >
+        <motion.div
+          initial={
+            prefersReducedMotion
+              ? { opacity: 1 }
+              : priority && videoSrc
+              ? { opacity: 0, y: 18, scale: 0.985 }
+              : { clipPath: "inset(0 0 100% 0)", opacity: 0.4 }
+          }
+          animate={
+            prefersReducedMotion || (revealReady && revealed)
+              ? priority && videoSrc
+                ? { opacity: 1, y: 0, scale: 1 }
+                : { clipPath: "inset(0 0 0% 0)", opacity: 1 }
+              : priority && videoSrc
+              ? { opacity: 0, y: 18, scale: 0.985 }
+              : { clipPath: "inset(0 0 100% 0)", opacity: 0.4 }
+          }
+          transition={{
+            duration: priority && videoSrc ? Math.min(duration, 0.85) : duration,
+            delay,
+            ease: CURTAIN_EASE,
+          }}
+          onClick={canExpand ? () => setEnlarged(true) : undefined}
+          role={canExpand ? "button" : undefined}
+          tabIndex={canExpand ? 0 : undefined}
+          onKeyDown={
+            canExpand
+              ? (e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setEnlarged(true);
+                  }
+                }
+              : undefined
+          }
+          aria-label={canExpand ? `Enlarge ${alt}` : undefined}
+          className={`group relative w-full ${aspectClass} rounded-[4px] overflow-hidden border border-warm-border ${
+            videoSrc
+              ? "bg-forest-ink"
+              : contain && src
+              ? "bg-[#0B0F19]"
+              : "bg-soft-card"
+          } ${canExpand ? "cursor-zoom-in" : ""}`}
+        >
+          {videoSrc && !prefersReducedMotion ? (
+            <video
+              src={videoSrc}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              className="w-full h-full object-cover"
+            />
+          ) : src ? (
+            <img
+              src={src}
+              alt={alt}
+              className={`w-full h-full ${
+                contain ? "object-contain p-2 sm:p-3" : `object-cover ${imagePosition}`
+              }`}
+            />
+          ) : (
+            <EditorialSkeleton label={skeletonLabel} />
+          )}
+
+          {canExpand && (
+            <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-forest-ink/85 text-on-forest-ink border border-white/15 font-mono text-[10px] uppercase tracking-[0.12em] opacity-85 group-hover:opacity-100 group-hover:bg-terracotta transition-all duration-200">
+              <Maximize2 size={11} aria-hidden="true" />
+              <span>Enlarge</span>
+            </span>
+          )}
+        </motion.div>
+      </motion.div>
+
+      <AnimatePresence>
+        {enlarged && src && (
+          <div
+            className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-8"
+            role="dialog"
+            aria-modal="true"
+            aria-label={alt}
+          >
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setEnlarged(false)}
+              className="fixed inset-0 bg-forest-ink/85 backdrop-blur-sm"
+            />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.24, ease: CURTAIN_EASE }}
+              className="relative z-10 max-w-[94vw] max-h-[90vh] rounded-[10px] border border-white/15 bg-[#0B0F19] p-3 sm:p-5 shadow-[0_32px_80px_-16px_rgba(0,0,0,0.65)] flex flex-col gap-3"
+            >
+              <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-2.5">
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-forest-muted">
+                  {skeletonLabel}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setEnlarged(false)}
+                  aria-label="Close enlarged view"
+                  className="w-8 h-8 rounded-[8px] border border-white/15 bg-white/5 text-on-forest-ink hover:bg-terracotta flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <X size={15} />
+                </button>
+              </div>
+              <img
+                src={src}
+                alt={alt}
+                className="max-w-[88vw] max-h-[76vh] w-auto h-auto object-contain mx-auto"
+              />
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
+
+function LiveSitePreviewPlate({
+  liveUrl,
+  repoUrl,
+  title,
+  duration = 1.6,
+  delay = 0.08,
+}: {
+  liveUrl: string | null;
+  repoUrl: string | null;
+  title: string;
+  duration?: number;
+  delay?: number;
+}) {
+  const prefersReducedMotion = useReducedMotion();
+  const [revealed, setRevealed] = useState(false);
+
   return (
     <motion.div
-      onViewportEnter={() => {
-        if (revealReady) setRevealed(true);
-      }}
+      onViewportEnter={() => setRevealed(true)}
       viewport={{ once: true, amount: 0.18 }}
       className="w-full"
     >
@@ -97,34 +260,97 @@ function CurtainMediaPlate({
         initial={
           prefersReducedMotion
             ? { opacity: 1 }
-            : { opacity: 0, y: 18, scale: 0.985 }
+            : { clipPath: "inset(0 0 100% 0)", opacity: 0.4 }
         }
         animate={
-          prefersReducedMotion || (revealReady && revealed)
-            ? { opacity: 1, y: 0, scale: 1 }
-            : { opacity: 0, y: 18, scale: 0.985 }
+          prefersReducedMotion || revealed
+            ? { clipPath: "inset(0 0 0% 0)", opacity: 1 }
+            : { clipPath: "inset(0 0 100% 0)", opacity: 0.4 }
         }
-        transition={{ duration: Math.min(duration, 0.85), delay, ease: CURTAIN_EASE }}
-        className="w-full ${aspectClass} rounded-[4px] overflow-hidden border border-warm-border bg-forest-ink"
+        transition={{ duration, delay, ease: CURTAIN_EASE }}
+        className="w-full aspect-[4/3] rounded-[4px] overflow-hidden border border-warm-border bg-soft-card flex flex-col"
       >
-        {videoSrc && !prefersReducedMotion ? (
-          <video
-            src={videoSrc}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            className="w-full h-full object-cover"
-          />
-        ) : src ? (
-          <img
-            src={src}
-            alt={alt}
-            className={`w-full h-full object-cover ${imagePosition}`}
-          />
+        {liveUrl ? (
+          <div className="group relative flex-1 flex flex-col overflow-hidden">
+            {/* Minimal Browser Top Bar */}
+            <div className="flex items-center justify-between gap-3 px-3.5 py-2 border-b border-warm-border bg-warm-cream/85 shrink-0">
+              <div className="flex items-center gap-1.5" aria-hidden="true">
+                <span className="w-2 h-2 rounded-full bg-warm-charcoal/20" />
+                <span className="w-2 h-2 rounded-full bg-terracotta/45" />
+                <span className="w-2 h-2 rounded-full bg-warm-charcoal/20" />
+              </div>
+              <span className="font-mono text-[10px] text-muted-taupe truncate max-w-[200px]">
+                {liveUrl.replace(/^https?:\/\//, "")}
+              </span>
+              <ArrowUpRight size={13} className="text-terracotta shrink-0" aria-hidden="true" />
+            </div>
+
+            {/* Live Scaled Site Iframe */}
+            <div className="relative flex-1 bg-warm-cream overflow-hidden">
+              <iframe
+                src={liveUrl}
+                title={`${title} live site preview`}
+                loading="lazy"
+                className="border-0 pointer-events-none origin-top-left"
+                style={{
+                  width: "166.66%",
+                  height: "166.66%",
+                  transform: "scale(0.6)",
+                }}
+              />
+              <a
+                href={liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open ${title} live site`}
+                className="absolute inset-0 z-10 flex items-end justify-end p-3.5 bg-transparent group-hover:bg-forest-ink/10 transition-colors duration-200"
+              >
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-forest-ink text-on-forest-ink group-hover:bg-terracotta font-mono text-[10px] uppercase tracking-[0.12em] shadow-[0_10px_24px_-8px_rgba(28,27,46,0.35)] transition-colors duration-200">
+                  <span>Open live site</span>
+                  <ArrowUpRight size={12} aria-hidden="true" />
+                </span>
+              </a>
+            </div>
+          </div>
         ) : (
-          <EditorialSkeleton label={skeletonLabel} />
+          <div className="flex-1 p-6 sm:p-7 flex flex-col justify-between bg-warm-cream/55">
+            <div className="flex items-center justify-between gap-2 pb-3 border-b border-warm-border">
+              <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-muted-taupe">
+                Fig 02 — Interface &amp; Layout
+              </span>
+              <span className="px-2.5 py-0.5 rounded-full border border-warm-border bg-soft-card font-mono text-[10px] uppercase tracking-[0.1em] text-muted-taupe">
+                Not deployed
+              </span>
+            </div>
+
+            <div className="my-auto py-4 flex flex-col gap-2">
+              <p className="font-display text-2xl sm:text-[26px] leading-tight text-warm-charcoal font-normal">
+                Live preview not <em className="italic text-terracotta">deployed</em>
+              </p>
+              <p className="text-[13px] leading-[1.55] text-muted-taupe max-w-sm">
+                This system runs as a backend or local desktop architecture without a public web deployment. Refer to GitHub for source code and setup.
+              </p>
+            </div>
+
+            <div className="pt-3 border-t border-warm-border flex items-center justify-between gap-3">
+              {repoUrl ? (
+                <a
+                  href={repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-[9px] bg-forest-ink text-on-forest-ink hover:bg-terracotta font-mono text-[11px] uppercase tracking-[0.1em] transition-colors"
+                >
+                  <Github size={13} aria-hidden="true" />
+                  <span>Refer GitHub for more</span>
+                  <ArrowUpRight size={12} aria-hidden="true" />
+                </a>
+              ) : (
+                <span className="font-mono text-[11px] text-muted-taupe">
+                  Source available on request
+                </span>
+              )}
+            </div>
+          </div>
         )}
       </motion.div>
     </motion.div>
@@ -169,6 +395,9 @@ export default function ProjectCaseStudyView({
 
   const extraGallery = project.gallery ?? [];
   const externalUrl = project.liveUrl || project.href;
+  const liveSiteUrl =
+    project.liveUrl ||
+    (project.href && !project.href.includes("github.com") ? project.href : null);
   const repoUrl = project.href?.includes("github.com") ? project.href : null;
 
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
@@ -455,23 +684,24 @@ export default function ProjectCaseStudyView({
         <section className="px-5 sm:px-8 lg:px-12 py-10 sm:py-14">
           <div className="max-w-[1280px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-start">
             <div className="md:col-span-5">
-              <CurtainMediaPlate
-                src={extraGallery[0]}
-                alt={`${displayTitle} interface detail`}
-                aspectClass="aspect-[4/3]"
-                skeletonLabel={`Fig 02 — Interface & Layout`}
+              <LiveSitePreviewPlate
+                liveUrl={liveSiteUrl}
+                repoUrl={repoUrl}
+                title={displayTitle}
                 duration={1.6}
                 delay={0.08}
               />
             </div>
             <div className="md:col-span-6 md:col-start-7 md:mt-16">
               <CurtainMediaPlate
-                src={extraGallery[1]}
+                src={project.archImage || extraGallery[1]}
                 alt={`${displayTitle} system architecture view`}
                 aspectClass="aspect-[16/10]"
                 skeletonLabel={`Fig 03 — Architecture Flow`}
                 duration={2.1}
                 delay={0.35}
+                contain
+                expandable
               />
             </div>
           </div>

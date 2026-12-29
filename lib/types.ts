@@ -20,6 +20,7 @@ export interface Project {
   year: string;
   image?: string;
   previewVideo?: string;
+  archImage?: string;
   gallery?: string[];
   href?: string;
   liveUrl?: string;
