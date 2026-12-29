@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUpRight, Mail, Menu, X } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useResumeModal } from "@/components/ResumeModalProvider";
 
 const techItems = [
@@ -25,8 +25,30 @@ const navLinks = [
 
 export default function HeroSection() {
   const { openResumeModal } = useResumeModal();
+  const prefersReducedMotion = useReducedMotion();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [heroReady, setHeroReady] = useState(false);
+
+  useEffect(() => {
+    if (
+      prefersReducedMotion ||
+      (typeof window !== "undefined" &&
+        (window as Window & { __sgIntroDone?: boolean }).__sgIntroDone)
+    ) {
+      setHeroReady(true);
+      return;
+    }
+
+    const onIntroComplete = () => setHeroReady(true);
+    window.addEventListener("sg-intro-complete", onIntroComplete, { once: true });
+    const safetyTimer = window.setTimeout(() => setHeroReady(true), 5600);
+
+    return () => {
+      window.removeEventListener("sg-intro-complete", onIntroComplete);
+      window.clearTimeout(safetyTimer);
+    };
+  }, [prefersReducedMotion]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -80,22 +102,33 @@ export default function HeroSection() {
               className="inline-flex items-center shrink-0 rounded-full"
             >
               <img
+                data-navbar-logo
                 src="/logo-sg.webp"
                 alt="Shvet Ghare logo"
-                className={`object-contain mix-blend-multiply transition-all duration-200 select-none ${
+                className={`object-contain mix-blend-multiply transition-all duration-300 select-none ${
+                  heroReady ? "opacity-100" : "opacity-0"
+                } ${
                   isScrolled ? "w-8 h-8 sm:w-9 sm:h-9" : "w-10 h-10 sm:w-11 sm:h-11"
                 }`}
               />
             </a>
             {!isScrolled && (
-              <span className="font-mono text-xs text-muted-taupe hidden md:inline truncate">
+              <motion.span
+                initial={false}
+                animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: -6 }}
+                transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                className="font-mono text-xs text-muted-taupe hidden md:inline truncate"
+              >
                 Backend &amp; distributed systems
-              </span>
+              </motion.span>
             )}
           </div>
 
-          <nav
+          <motion.nav
             aria-label="Primary navigation"
+            initial={false}
+            animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: -8 }}
+            transition={{ duration: 0.8, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
             className={`hidden md:flex items-center font-medium text-warm-charcoal transition-all duration-200 ${
               isScrolled ? "gap-5 text-[14px]" : "gap-7 text-[15px]"
             }`}
@@ -124,7 +157,7 @@ export default function HeroSection() {
             >
               Contact
             </a>
-          </nav>
+          </motion.nav>
 
           <button
             type="button"
@@ -287,10 +320,20 @@ export default function HeroSection() {
             <p className="font-mono text-[13px] leading-[18px] text-muted-taupe">
               
             </p>
-            <h1 className="font-display text-[48px] leading-[48px] sm:text-[80px] sm:leading-[78px] lg:text-[112px] lg:leading-[104px] tracking-[-1.6px] sm:tracking-[-2.2px] text-warm-charcoal font-normal">
+            <motion.h1
+              initial={false}
+              animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+              transition={{ duration: 0.9, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="font-display text-[48px] leading-[48px] sm:text-[80px] sm:leading-[78px] lg:text-[112px] lg:leading-[104px] tracking-[-1.6px] sm:tracking-[-2.2px] text-warm-charcoal font-normal"
+            >
               Shvet <em className="italic text-terracotta">Ghare</em>
-            </h1>
-            <div className="max-w-xl pt-5 sm:pt-6 border-t border-warm-border flex flex-col gap-5 sm:gap-6">
+            </motion.h1>
+            <motion.div
+              initial={false}
+              animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              transition={{ duration: 0.9, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="max-w-xl pt-5 sm:pt-6 border-t border-warm-border flex flex-col gap-5 sm:gap-6"
+            >
               <p className="text-[16px] leading-[26px] sm:text-[18px] sm:leading-[28px] text-warm-charcoal">
                 Final-year Computer Engineering student building distributed, concurrent, and fault-tolerant backend systems using Java 21, Spring Boot, Apache Kafka, Redis, and Kubernetes.
               </p>
@@ -310,11 +353,16 @@ export default function HeroSection() {
                   <span>Get in touch</span>
                 </a>
               </div>
-            </div>
+            </motion.div>
           </div>
 
           {/* Rotating Craft Badge */}
-          <div className="col-span-12 lg:col-span-4 flex flex-col items-start lg:items-end justify-end">
+          <motion.div
+            initial={false}
+            animate={heroReady ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
+            transition={{ duration: 0.9, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
+            className="col-span-12 lg:col-span-4 flex flex-col items-start lg:items-end justify-end"
+          >
             <div className="relative w-24 h-24 sm:w-28 sm:h-28 lg:w-32 lg:h-32 rounded-full bg-soft-card border border-warm-border shadow-[0_12px_32px_-12px_rgba(43,38,34,0.08)] flex items-center justify-center shrink-0">
               <svg viewBox="0 0 120 120" className="w-20 h-20 sm:w-24 sm:h-24 lg:w-28 lg:h-28 animate-spin-slow" aria-label="Code · Systems · Craft">
                 <defs>
@@ -331,7 +379,7 @@ export default function HeroSection() {
               </svg>
               <span className="absolute w-3 h-3 rounded-full bg-terracotta" aria-hidden="true" />
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 

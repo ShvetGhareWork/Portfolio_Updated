@@ -3,6 +3,7 @@ import type { Project, Experience, Education, Article, SkillCategory } from "./t
 export const projects: Project[] = [
   {
     section: "IMPLEMENTATION",
+    slug: "medicore",
     category: "DISTRIBUTED SYSTEMS",
     title: "Self-Healing Microservice Architecture",
     description: "Fault-tolerant microservice architecture featuring automated fault detection, health monitoring, dynamic rerouting, and self-healing mechanisms.",
@@ -78,6 +79,38 @@ export const projects: Project[] = [
       ],
       reliabilityScalability: "Handles burst traffic spikes by offloading transactional state to in-memory Redis locks, ensuring sub-15ms reservation confirmation and zero seat over-allocation."
     }
+  },
+  {
+    section: "IMPLEMENTATION",
+    slug: "sonance",
+    category: "DESKTOP & BACKEND",
+    title: "Sonance",
+    description:
+      "Keyless cinematic Windows desktop music player powered by a Java 21 Spring Boot backend with HTTP Range proxy seeking and SSE playlist import.",
+    technologies: ["Java 21", "Spring Boot", "React", "TypeScript", "Electron", "SQLite"],
+    year: "2026",
+    image: "/projects/sonance.jpg",
+    href: "https://github.com/ShvetGhareWork",
+    idea: {
+      pitch:
+        "A desktop music player that streams audio without third-party API keys while preserving fast seeking and local library state.",
+      whyItWasMade:
+        "Streaming desktop players often break when external API quotas expire or lack smooth range-based seeking across variable audio sources.",
+      problemSolved:
+        "Provides keyless audio streaming via an HTTP Range proxy, automatic stream URL recovery with yt-dlp fallback, and persistent SQLite state.",
+    },
+    implementation: {
+      architecture:
+        "Electron desktop shell backed by a local Java 21 Spring Boot service handling HTTP Range proxying, SSE import streams, and SQLite persistence.",
+      systemDesignHighlights: [
+        "HTTP Range proxy enabling instant audio seeking without external API keys",
+        "Automatic stream URL recovery with yt-dlp fallback",
+        "Spotify and YouTube playlist import with real-time Server-Sent Events (SSE) progress",
+        "Fuzzy-scoring song matcher, synced lyrics, and persistent SQLite library state",
+      ],
+      reliabilityScalability:
+        "Resilient stream recovery and local SQLite persistence keep playback responsive across network hiccups.",
+    },
   },
   {
     section: "IMPLEMENTATION",
@@ -270,6 +303,7 @@ export const projects: Project[] = [
   },
   {
     section: "DESIGN",
+    slug: "solene-cafe-bakery",
     category: "WEB DESIGN",
     title: "Solène Café & Bakery",
     description:
@@ -444,3 +478,30 @@ export const stats = [
   { num: "08+", label: "PLATFORMS SHIPPED" },
   { num: "01", label: "HACKATHON WIN" },
 ];
+
+export function getProjectSlug(project: Project): string {
+  if (project.slug) return project.slug;
+  return project.title
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
+
+export function getProjectDisplayTitle(project: Project): string {
+  if (project.title === "Self-Healing Microservice Architecture") {
+    return "Medicore";
+  }
+  return project.title;
+}
+
+export function getProjectBySlug(slug: string): Project | undefined {
+  return projects.find((p) => getProjectSlug(p) === slug);
+}
+
+export function getNextProject(currentSlug: string): Project {
+  const idx = projects.findIndex((p) => getProjectSlug(p) === currentSlug);
+  if (idx === -1) return projects[0];
+  return projects[(idx + 1) % projects.length];
+}

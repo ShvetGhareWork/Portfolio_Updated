@@ -12,38 +12,6 @@ import FannedProjectDeck from "@/components/ui/FannedProjectDeck";
 
 type ViewMode = "all" | "implementation" | "idea" | "design";
 
-const sonanceProject: Project = {
-  section: "IMPLEMENTATION",
-  category: "DESKTOP & BACKEND",
-  title: "Sonance",
-  description:
-    "Keyless cinematic Windows desktop music player powered by a Java 21 Spring Boot backend with HTTP Range proxy seeking and SSE playlist import.",
-  technologies: ["Java 21", "Spring Boot", "React", "TypeScript", "Electron", "SQLite"],
-  year: "2026",
-  image: "/projects/sonance.jpg",
-  href: "https://github.com/ShvetGhareWork",
-  idea: {
-    pitch:
-      "A desktop music player that streams audio without third-party API keys while preserving fast seeking and local library state.",
-    whyItWasMade:
-      "Streaming desktop players often break when external API quotas expire or lack smooth range-based seeking across variable audio sources.",
-    problemSolved:
-      "Provides keyless audio streaming via an HTTP Range proxy, automatic stream URL recovery with yt-dlp fallback, and persistent SQLite state.",
-  },
-  implementation: {
-    architecture:
-      "Electron desktop shell backed by a local Java 21 Spring Boot service handling HTTP Range proxying, SSE import streams, and SQLite persistence.",
-    systemDesignHighlights: [
-      "HTTP Range proxy enabling instant audio seeking without external API keys",
-      "Automatic stream URL recovery with yt-dlp fallback",
-      "Spotify and YouTube playlist import with real-time Server-Sent Events (SSE) progress",
-      "Fuzzy-scoring song matcher, synced lyrics, and persistent SQLite library state",
-    ],
-    reliabilityScalability:
-      "Resilient stream recovery and local SQLite persistence keep playback responsive across network hiccups.",
-  },
-};
-
 function UniformProjectCard({
   project,
   index,
@@ -234,7 +202,7 @@ export default function AllProjectsView() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   const implementationProjects = useMemo(
-    () => [...projects.filter((p) => p.section === "IMPLEMENTATION"), sonanceProject],
+    () => projects.filter((p) => p.section === "IMPLEMENTATION"),
     []
   );
 

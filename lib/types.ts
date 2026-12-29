@@ -12,12 +12,14 @@ export interface ProjectImplementation {
 
 export interface Project {
   section: "IMPLEMENTATION" | "IDEA" | "DESIGN";
+  slug?: string;
   category: string;
   title: string;
   description: string;
   technologies: string[];
   year: string;
   image?: string;
+  gallery?: string[];
   href?: string;
   liveUrl?: string;
   theme?: "lime" | "cyan";
