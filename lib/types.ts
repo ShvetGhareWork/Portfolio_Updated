@@ -19,6 +19,7 @@ export interface Project {
   technologies: string[];
   year: string;
   image?: string;
+  previewVideo?: string;
   gallery?: string[];
   href?: string;
   liveUrl?: string;

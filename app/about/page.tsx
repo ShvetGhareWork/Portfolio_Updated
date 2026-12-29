@@ -5,7 +5,7 @@ import AboutPageView from "@/components/sections/AboutPageView";
 export const metadata = {
   title: "About — Shvet Ghare",
   description:
-    "Backend & distributed systems engineer from Mumbai. B.E. Computer Engineering, hackathon winner, and Cultural Secretary.",
+    " engineer from Mumbai. B.E. Computer Engineering, hackathon winner, and Cultural Secretary.",
 };
 
 export default function AboutPage() {

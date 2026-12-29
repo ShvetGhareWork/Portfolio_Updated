@@ -35,6 +35,19 @@ function FeaturedProjectCard({
   const [hovered, setHovered] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const titleRef = useRef<HTMLButtonElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  const handleHoverChange = (nextHovered: boolean) => {
+    setHovered(nextHovered);
+    const vid = videoRef.current;
+    if (!vid || prefersReducedMotion) return;
+    if (nextHovered) {
+      vid.currentTime = 0;
+      vid.play().catch(() => {});
+    } else {
+      vid.pause();
+    }
+  };
 
   return (
     <motion.article
@@ -55,10 +68,10 @@ function FeaturedProjectCard({
         <button
           type="button"
           onClick={() => onSelect(project, titleRef.current)}
-          onMouseEnter={() => setHovered(true)}
-          onMouseLeave={() => setHovered(false)}
-          onFocus={() => setHovered(true)}
-          onBlur={() => setHovered(false)}
+          onMouseEnter={() => handleHoverChange(true)}
+          onMouseLeave={() => handleHoverChange(false)}
+          onFocus={() => handleHoverChange(true)}
+          onBlur={() => handleHoverChange(false)}
           aria-label={`Inspect ${displayTitle || project.title}`}
           style={{ backgroundColor: backdropTint }}
           className={`group relative w-full ${aspectClass} rounded-[4px] overflow-hidden border border-warm-border text-left cursor-pointer`}
@@ -92,11 +105,24 @@ function FeaturedProjectCard({
               className="pointer-events-none absolute inset-0 flex items-center justify-center p-5 sm:p-8"
             >
               <div className="w-[84%] max-w-[460px] aspect-[16/10] rounded-[4px] bg-soft-card border border-warm-charcoal/15 shadow-[0_24px_56px_-16px_rgba(31,42,36,0.28)] overflow-hidden">
-                <img
-                  src={project.image}
-                  alt=""
-                  className={`w-full h-full object-cover ${imagePosition}`}
-                />
+                {project.previewVideo && !prefersReducedMotion ? (
+                  <video
+                    ref={videoRef}
+                    src={project.previewVideo}
+                    poster={project.image}
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <img
+                    src={project.image}
+                    alt=""
+                    className={`w-full h-full object-cover ${imagePosition}`}
+                  />
+                )}
               </div>
             </motion.div>
           )}
@@ -228,14 +254,10 @@ export default function ProjectsSection() {
 
   const handleRowHover = (index: number, el: HTMLElement) => {
     setHoveredRowIndex(index);
-    const parent = tableRef.current;
-    if (!parent) return;
     const rowTop = el.offsetTop;
     const rowHeight = el.offsetHeight;
-    const cardHeight = 175;
-    const maxOffset = Math.max(0, parent.offsetHeight - cardHeight);
-    const targetY = Math.max(0, Math.min(maxOffset, rowTop + rowHeight / 2 - cardHeight / 2));
-    setPreviewY(targetY);
+    const cardHeight = window.innerWidth >= 1280 ? 225 : 180;
+    setPreviewY(rowTop + rowHeight / 2 - cardHeight / 2);
   };
 
   const handleViewArchive = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -374,7 +396,7 @@ export default function ProjectsSection() {
 
                   <span
                     data-row-title
-                    className={`relative z-10 sm:col-span-5 lg:col-span-4 font-display text-[24px] sm:text-[28px] leading-[1.15] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] w-fit ${
+                    className={`relative z-10 sm:col-span-5 lg:col-span-3 font-display text-[24px] sm:text-[28px] leading-[1.15] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] w-fit ${
                       isRowHovered
                         ? "translate-x-2 text-[#F8F7F4]"
                         : "translate-x-0 text-warm-charcoal"
@@ -384,7 +406,7 @@ export default function ProjectsSection() {
                   </span>
 
                   <span
-                    className={`relative z-10 sm:col-span-7 lg:col-span-5 font-mono text-[11px] tracking-[0.14em] uppercase transition-colors duration-300 ${
+                    className={`relative z-10 sm:col-span-7 lg:col-span-5 lg:col-start-4 font-mono text-[11px] tracking-[0.14em] uppercase transition-colors duration-300 ${
                       isRowHovered ? "text-butter-yellow" : "text-muted-taupe"
                     }`}
                   >
@@ -394,7 +416,7 @@ export default function ProjectsSection() {
               );
             })}
 
-            {/* Gliding Sharp-Edged Floating Preview Frame (Desktop lg+) */}
+            {/* Gliding Sharp-Edged Floating Preview Frame — Right Column (Desktop lg+) */}
             <AnimatePresence>
               {hoveredProject && hoveredProject.image && (
                 <motion.div
@@ -415,19 +437,36 @@ export default function ProjectsSection() {
                           scale: { duration: 0.22 },
                         }
                   }
-                  className="hidden lg:block pointer-events-none absolute right-2 top-0 w-[310px] h-[175px] z-20 rounded-none border border-warm-charcoal/15 bg-soft-card shadow-[0_24px_48px_-14px_rgba(43,38,34,0.24)] overflow-hidden"
+                  className="hidden lg:block pointer-events-none absolute right-2 top-0 w-[300px] xl:w-[380px] h-[180px] xl:h-[225px] z-20 rounded-[4px] border border-warm-charcoal/15 bg-soft-card shadow-[0_24px_48px_-14px_rgba(28,27,46,0.28)] overflow-hidden"
                 >
                   <AnimatePresence initial={false}>
-                    <motion.img
-                      key={hoveredProject.title}
-                      src={hoveredProject.image}
-                      alt=""
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.32, ease: CURTAIN_EASE }}
-                      className="absolute inset-0 w-full h-full object-cover object-top"
-                    />
+                    {hoveredProject.previewVideo && !prefersReducedMotion ? (
+                      <motion.video
+                        key={hoveredProject.title}
+                        src={hoveredProject.previewVideo}
+                        poster={hoveredProject.image}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.32, ease: CURTAIN_EASE }}
+                        className="absolute inset-0 w-full h-full object-cover"
+                      />
+                    ) : (
+                      <motion.img
+                        key={hoveredProject.title}
+                        src={hoveredProject.image}
+                        alt=""
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.32, ease: CURTAIN_EASE }}
+                        className="absolute inset-0 w-full h-full object-cover object-top"
+                      />
+                    )}
                   </AnimatePresence>
                 </motion.div>
               )}

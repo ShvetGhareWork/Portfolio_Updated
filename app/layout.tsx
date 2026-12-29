@@ -8,6 +8,7 @@ import {
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { ResumeModalProvider } from "@/components/ResumeModalProvider";
+import ScrollIndicator from "@/components/ScrollIndicator";
 import SmoothScroll from "@/components/SmoothScroll";
 
 export const viewport: Viewport = {
@@ -47,7 +48,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Shvet Ghare — Backend & Distributed Systems Engineer",
+  title: "Shvet Ghare —  Engineer",
   description:
     "Final-year Computer Engineering student building distributed, concurrent, and fault-tolerant backend systems using Java 21, Spring Boot, Apache Kafka, Redis, and Kubernetes.",
   manifest: "/manifest.json",
@@ -60,9 +61,9 @@ export const metadata: Metadata = {
     telephone: false,
   },
   openGraph: {
-    title: "Shvet Ghare — Backend & Distributed Systems Engineer",
+    title: "Shvet Ghare —  Engineer",
     description:
-      "Backend & Distributed Systems Engineer. Java 21, Spring Boot, Apache Kafka, Redis, Kubernetes.",
+      " Engineer. Java 21, Spring Boot, Apache Kafka, Redis, Kubernetes.",
   },
 };
 
@@ -80,7 +81,10 @@ export default function RootLayout({
       <body className="bg-warm-cream text-warm-charcoal font-body antialiased selection:bg-terracotta selection:text-on-terracotta">
         <ThemeProvider>
           <ResumeModalProvider>
-            <SmoothScroll>{children}</SmoothScroll>
+            <SmoothScroll>
+              <ScrollIndicator />
+              {children}
+            </SmoothScroll>
           </ResumeModalProvider>
         </ThemeProvider>
       </body>

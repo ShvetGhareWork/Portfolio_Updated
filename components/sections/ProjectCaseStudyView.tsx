@@ -55,6 +55,7 @@ function EditorialSkeleton({ label }: { label: string }) {
 
 function CurtainMediaPlate({
   src,
+  videoSrc,
   alt,
   aspectClass,
   skeletonLabel,
@@ -65,6 +66,7 @@ function CurtainMediaPlate({
   delay = 0,
 }: {
   src?: string;
+  videoSrc?: string;
   alt: string;
   aspectClass: string;
   skeletonLabel: string;
@@ -107,7 +109,17 @@ function CurtainMediaPlate({
         transition={{ duration, delay, ease: CURTAIN_EASE }}
         className={`w-full ${aspectClass} rounded-[4px] overflow-hidden border border-warm-border bg-soft-card`}
       >
-        {src ? (
+        {videoSrc && !prefersReducedMotion ? (
+          <video
+            src={videoSrc}
+            poster={src}
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="w-full h-full object-cover"
+          />
+        ) : src ? (
           <img
             src={src}
             alt={alt}
@@ -356,6 +368,7 @@ export default function ProjectCaseStudyView({
 
             <CurtainMediaPlate
               src={project.image}
+              videoSrc={project.previewVideo}
               alt={`${displayTitle} showcase`}
               aspectClass="aspect-[16/10]"
               skeletonLabel={`Fig 01 — ${displayTitle}`}

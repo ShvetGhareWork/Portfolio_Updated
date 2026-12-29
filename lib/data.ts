@@ -10,6 +10,7 @@ export const projects: Project[] = [
     technologies: ["Spring Boot", "Docker", "Kafka", "Redis", "Resilience4j", "Java"],
     year: "2026",
     image: "/projects/self-healing.png",
+    previewVideo: "/projects/videos/medicore.mp4",
     href: "https://github.com/ShvetGhareWork/Self-Healing-Microservice-Architecture",
     theme: "lime",
     idea: {
@@ -36,6 +37,7 @@ export const projects: Project[] = [
     technologies: ["Spring Boot", "Apache Kafka", "Redis", "FastAPI", "Python", "Kubernetes", "AWS EKS", "JWT", "GitHub Actions"],
     year: "2026",
     image: "/projects/atlas.png",
+    previewVideo: "/projects/videos/atlas.mp4",
     href: "https://github.com/ShvetGhareWork/Atlas",
     theme: "cyan",
     idea: {
@@ -62,6 +64,7 @@ export const projects: Project[] = [
     technologies: ["Spring Boot", "Redis", "Kafka", "JWT", "Razorpay", "Java", "Lua"],
     year: "2026",
     image: "/projects/ticketizer.png",
+    previewVideo: "/projects/videos/ticketizer.mp4",
     href: "https://github.com/ShvetGhareWork/Ticketizer",
     theme: "cyan",
     idea: {
@@ -90,6 +93,7 @@ export const projects: Project[] = [
     technologies: ["Java 21", "Spring Boot", "React", "TypeScript", "Electron", "SQLite"],
     year: "2026",
     image: "/projects/sonance.jpg",
+    previewVideo: "/projects/videos/sonance.mp4",
     href: "https://github.com/ShvetGhareWork",
     idea: {
       pitch:
@@ -120,6 +124,7 @@ export const projects: Project[] = [
     technologies: ["Android BLE 5.0", "Wi-Fi Direct", "AWS Fargate", "Bedrock AI", "Next.js", "TypeScript"],
     year: "2026",
     image: "/projects/zerogrid.png",
+    previewVideo: "/projects/videos/zerogrid.mp4",
     href: "https://master.dyb9dpeoxofx1.amplifyapp.com/",
     liveUrl: "https://master.dyb9dpeoxofx1.amplifyapp.com/",
     theme: "lime",

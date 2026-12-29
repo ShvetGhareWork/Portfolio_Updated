@@ -83,7 +83,6 @@ export default function IntroPreloader() {
 
     const timers: number[] = [];
 
-    // Independent staggered in & out timers for each plate
     plates.forEach((plate, idx) => {
       timers.push(
         window.setTimeout(() => {
@@ -138,13 +137,13 @@ export default function IntroPreloader() {
     timers.push(
       window.setTimeout(() => {
         fireIntroComplete();
-      }, 4450)
+      }, 4850)
     );
 
     timers.push(
       window.setTimeout(() => {
         setVisible(false);
-      }, 4850)
+      }, 5000)
     );
 
     return () => {
@@ -170,7 +169,7 @@ export default function IntroPreloader() {
           exit={{ opacity: 0 }}
           transition={{
             backgroundColor: { duration: 1.25, ease: "easeInOut" },
-            opacity: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
+            opacity: { duration: 0.75, ease: DOCK_EASE },
           }}
           className="fixed inset-0 z-[9999] overflow-hidden select-none bg-[#F8F7F4]"
         >
@@ -238,7 +237,7 @@ export default function IntroPreloader() {
                 opacity: docking ? 0 : 1,
                 y: docking ? -4 : 0,
               }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.55, ease: DOCK_EASE }}
               className="font-mono text-[11px] tracking-[0.18em] uppercase text-warm-charcoal/70"
             >
               Shvet Ghare · Portfolio
