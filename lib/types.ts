@@ -11,7 +11,7 @@ export interface ProjectImplementation {
 }
 
 export interface Project {
-  section: "IMPLEMENTATION" | "IDEA";
+  section: "IMPLEMENTATION" | "IDEA" | "DESIGN";
   category: string;
   title: string;
   description: string;

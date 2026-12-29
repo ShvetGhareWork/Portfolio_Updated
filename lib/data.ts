@@ -269,7 +269,7 @@ export const projects: Project[] = [
     }
   },
   {
-    section: "IDEA",
+    section: "DESIGN",
     category: "WEB DESIGN",
     title: "Solène Café & Bakery",
     description:
@@ -298,6 +298,38 @@ export const projects: Project[] = [
       ],
       reliabilityScalability:
         "App Router route isolation, reduced-motion accessibility support, and schema-validated hospitality and e-commerce flows."
+    }
+  },
+  {
+    section: "DESIGN",
+    category: "WEB DESIGN",
+    title: "Solara",
+    description:
+      "Luxury coastal resort website built with Next.js 15 (App Router), TypeScript, Tailwind CSS, Framer Motion, and React Hook Form + Zod — translated faithfully from a 38-screen Google Stitch design system with 19 responsive routes and an interactive 4-step booking flow.",
+    technologies: ["Next.js 15", "TypeScript", "Tailwind CSS", "Framer Motion", "React Hook Form", "Zod"],
+    year: "2026",
+    image: "/projects/solara.jpg",
+    href: "https://github.com/ShvetGhareWork/Solara",
+    liveUrl: "https://solararestro.vercel.app/",
+    idea: {
+      pitch:
+        "A luxury coastal resort web experience translated from a 38-screen Google Stitch design system into 19 responsive routes and a 4-step booking flow.",
+      whyItWasMade:
+        "Hospitality and resort sites often lose visual fidelity when moving from design tools to production code. Solara bridges high-craft visual direction with full multi-route Next.js engineering.",
+      problemSolved:
+        "Delivers cohesive coastal editorial layouts, responsive navigation across 19 routes, and a validated 4-step reservation workflow."
+    },
+    implementation: {
+      architecture:
+        "Next.js 15 App Router multi-route architecture with TypeScript, Tailwind CSS design tokens, Framer Motion transitions, and React Hook Form + Zod validation.",
+      systemDesignHighlights: [
+        "Faithful translation of a 38-screen Google Stitch design system into reusable UI primitives",
+        "19 responsive App Router routes covering suites, dining, wellness, experiences, and booking",
+        "Interactive 4-step booking flow with React Hook Form state and Zod schema validation",
+        "Smooth Framer Motion choreography tailored for desktop, tablet, and mobile viewports"
+      ],
+      reliabilityScalability:
+        "Strict TypeScript types, schema-validated booking inputs, and route-level code splitting via Next.js 15 App Router."
     }
   },
 ];

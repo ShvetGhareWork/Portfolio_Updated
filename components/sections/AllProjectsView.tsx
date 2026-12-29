@@ -4,12 +4,12 @@ import { useState, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, ArrowUpRight, Github, Layers, Lightbulb, Server } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Github, Layers, Lightbulb, Palette, Server } from "lucide-react";
 import { projects } from "@/lib/data";
 import type { Project } from "@/lib/types";
 import ProjectPreviewModal from "@/components/ui/ProjectPreviewModal";
 
-type ViewMode = "all" | "implementation" | "idea";
+type ViewMode = "all" | "implementation" | "idea" | "design";
 
 const sonanceProject: Project = {
   section: "IMPLEMENTATION",
@@ -51,12 +51,14 @@ function UniformProjectCard({
 }: {
   project: Project;
   index: number;
-  variant: "implementation" | "idea";
+  variant: "implementation" | "idea" | "design";
   onSelect: (project: Project) => void;
 }) {
   const isImpl = variant === "implementation";
+  const isDesign = variant === "design";
   const isGithub = project.href?.includes("github.com");
   const externalUrl = project.liveUrl || project.href;
+  const repoUrl = project.href?.includes("github.com") && project.liveUrl ? project.href : null;
   const isSonance = project.title === "Sonance";
 
   return (
@@ -137,7 +139,7 @@ function UniformProjectCard({
             isImpl ? "text-forest-muted" : "text-muted-taupe"
           }`}
         >
-          {isImpl ? project.implementation.architecture : project.idea.pitch}
+          {isImpl ? project.implementation.architecture : isDesign ? project.description : project.idea.pitch}
         </p>
 
         {/* Single-Row Tech Tags */}
@@ -187,22 +189,39 @@ function UniformProjectCard({
           <span>{isImpl ? "System breakdown" : "Read details"}</span>
         </button>
 
-        {externalUrl && (
-          <a
-            href={externalUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`inline-flex items-center gap-1 text-[13px] font-medium transition-colors duration-[180ms] ${
-              isImpl
-                ? "text-on-forest-ink hover:text-butter-yellow"
-                : "text-terracotta hover:text-terracotta-hover"
-            }`}
-          >
-            {isGithub ? <Github size={13} aria-hidden="true" /> : null}
-            <span>{isGithub ? "Repository" : "Live demo"}</span>
-            <ArrowUpRight size={13} aria-hidden="true" />
-          </a>
-        )}
+        <div className="flex items-center gap-3">
+          {repoUrl && (
+            <a
+              href={repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`inline-flex items-center gap-1 text-[13px] font-medium transition-colors duration-[180ms] ${
+                isImpl
+                  ? "text-forest-muted hover:text-butter-yellow"
+                  : "text-muted-taupe hover:text-warm-charcoal"
+              }`}
+            >
+              <Github size={13} aria-hidden="true" />
+              <span>Code</span>
+            </a>
+          )}
+          {externalUrl && (
+            <a
+              href={externalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`inline-flex items-center gap-1 text-[13px] font-medium transition-colors duration-[180ms] ${
+                isImpl
+                  ? "text-on-forest-ink hover:text-butter-yellow"
+                  : "text-terracotta hover:text-terracotta-hover"
+              }`}
+            >
+              {!project.liveUrl && isGithub ? <Github size={13} aria-hidden="true" /> : null}
+              <span>{!project.liveUrl && isGithub ? "Repository" : "Live demo"}</span>
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
+          )}
+        </div>
       </div>
     </article>
   );
@@ -220,6 +239,11 @@ export default function AllProjectsView() {
 
   const ideaProjects = useMemo(
     () => projects.filter((p) => p.section === "IDEA"),
+    []
+  );
+
+  const designProjects = useMemo(
+    () => projects.filter((p) => p.section === "DESIGN"),
     []
   );
 
@@ -257,12 +281,13 @@ export default function AllProjectsView() {
           <div
             role="tablist"
             aria-label="Filter project categories"
-            className="inline-flex w-full sm:w-auto justify-between sm:justify-start p-1 rounded-full bg-warm-cream border border-warm-border"
+            className="inline-flex flex-wrap w-full sm:w-auto justify-between sm:justify-start p-1 rounded-full bg-warm-cream border border-warm-border"
           >
             {[
               { id: "all" as ViewMode, label: "All projects" },
               { id: "implementation" as ViewMode, label: "Implementation" },
               { id: "idea" as ViewMode, label: "Idea-based" },
+              { id: "design" as ViewMode, label: "Web design" },
             ].map((tab) => (
               <button
                 key={tab.id}
@@ -288,14 +313,14 @@ export default function AllProjectsView() {
         <div className="max-w-[1200px] mx-auto flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <p className="font-mono text-xs text-muted-taupe mb-2">
-              Project archive · {implementationProjects.length} implementation · {ideaProjects.length} idea-based
+              Project archive · {implementationProjects.length} implementation · {ideaProjects.length} idea-based · {designProjects.length} web design
             </p>
             <h1 className="font-display text-[36px] sm:text-[52px] leading-[1.06] tracking-[-1px] text-warm-charcoal font-normal">
               Systems &amp; <em className="italic text-terracotta">product</em> archive
             </h1>
           </div>
           <p className="text-[15px] leading-[24px] text-muted-taupe max-w-md">
-            Separated into distributed systems architectures and idea-driven applied AI products.
+            Separated into distributed systems architectures, idea-driven applied AI products, and design-oriented websites.
           </p>
         </div>
       </section>
@@ -361,7 +386,7 @@ export default function AllProjectsView() {
                     </div>
                   </div>
                   <p className="text-[14px] leading-[21px] text-muted-taupe max-w-sm">
-                    NiveshIQ, NutriSnap, CareerPath-AI, LuxeVault, OpenGuild, and Solène Café &amp; Bakery — built around user-facing problems and editorial craft.
+                    NiveshIQ, NutriSnap, CareerPath-AI, LuxeVault, and OpenGuild — built around user-facing problems.
                   </p>
                 </div>
 
@@ -372,6 +397,42 @@ export default function AllProjectsView() {
                       project={project}
                       index={idx}
                       variant="idea"
+                      onSelect={setSelectedProject}
+                    />
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* SECTION 3: WEBSITE DESIGN SHOWCASE */}
+          {(viewMode === "all" || viewMode === "design") && (
+            <section className="bg-soft-card text-warm-charcoal px-5 sm:px-8 lg:px-12 py-12 sm:py-16 border-t border-warm-border">
+              <div className="max-w-[1200px] mx-auto flex flex-col gap-8">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-warm-border">
+                  <div className="flex items-start gap-3">
+                    <Palette size={20} className="text-terracotta mt-2 shrink-0" aria-hidden="true" />
+                    <div>
+                      <span className="font-mono text-xs text-muted-taupe">
+                        03 / Website design &amp; editorial craft
+                      </span>
+                      <h2 className="font-display text-[30px] sm:text-[40px] leading-[1.12] tracking-[-0.5px] text-warm-charcoal mt-1 font-normal">
+                        Web design <em className="italic text-terracotta">showcase</em>
+                      </h2>
+                    </div>
+                  </div>
+                  <p className="text-[14px] leading-[21px] text-muted-taupe max-w-sm">
+                    Design-oriented multi-page websites — Solène Café &amp; Bakery and Solara coastal resort.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {designProjects.map((project, idx) => (
+                    <UniformProjectCard
+                      key={project.title}
+                      project={project}
+                      index={idx}
+                      variant="design"
                       onSelect={setSelectedProject}
                     />
                   ))}
