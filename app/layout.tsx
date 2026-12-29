@@ -1,5 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, DM_Sans, JetBrains_Mono } from "next/font/google";
+import {
+  Instrument_Serif,
+  Cormorant_Garamond,
+  DM_Sans,
+  JetBrains_Mono,
+} from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { ResumeModalProvider } from "@/components/ResumeModalProvider";
@@ -16,6 +21,14 @@ const instrumentSerif = Instrument_Serif({
   weight: "400",
   style: ["normal", "italic"],
   variable: "--font-instrument-serif",
+  display: "swap",
+});
+
+const cormorantGaramond = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
   display: "swap",
 });
 
@@ -61,7 +74,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`scroll-smooth ${instrumentSerif.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
+      className={`scroll-smooth ${instrumentSerif.variable} ${cormorantGaramond.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <body className="bg-warm-cream text-warm-charcoal font-body antialiased selection:bg-terracotta selection:text-on-terracotta">

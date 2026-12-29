@@ -193,7 +193,7 @@ function FannedCard({
       {/* Top Corner Metadata */}
       <div className="relative z-10 flex items-baseline justify-between gap-2 px-1">
         <span
-          className={`font-display italic text-2xl leading-none transition-colors duration-300 ${
+          className={`font-editorial italic font-medium text-2xl leading-none transition-colors duration-300 ${
             isActive ? "text-butter-yellow" : "text-warm-charcoal"
           }`}
         >
@@ -241,7 +241,7 @@ function FannedCard({
       {/* Bottom Title & Reveal CTA */}
       <div className="relative z-10 flex flex-col items-center text-center gap-1.5 px-1 pb-1">
         <h3
-          className={`font-display text-[26px] leading-[30px] font-normal transition-colors duration-300 ${
+          className={`font-editorial font-medium text-[27px] leading-[31px] tracking-[-0.01em] transition-colors duration-300 ${
             isActive ? "text-[#FFFBF5]" : "text-warm-charcoal"
           }`}
         >

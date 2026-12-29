@@ -1,4 +1,4 @@
-import { Trophy } from "lucide-react";
+import { Briefcase, Trophy } from "lucide-react";
 
 export default function ExperienceSection() {
   return (
@@ -15,6 +15,31 @@ export default function ExperienceSection() {
         </div>
 
         <div className="col-span-12 lg:col-span-8 flex flex-col gap-6 sm:gap-8">
+          <article className="bg-soft-card border border-warm-border rounded-[20px] sm:rounded-[24px] p-5 sm:p-8 flex flex-col gap-4 sm:gap-5 shadow-[0_12px_32px_-12px_rgba(43,38,34,0.08)]">
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <div>
+                <h3 className="font-display text-[24px] sm:text-[28px] lg:text-[32px] leading-[30px] sm:leading-[34px] lg:leading-[38px] tracking-[-0.3px] text-warm-charcoal font-normal">
+                  Distributed Systems &amp; Software Engineering Research Intern — Redkross Research Foundation
+                </h3>
+                <p className="font-mono text-xs text-muted-taupe mt-1">
+                  Dec 2026 – Jun 2027 · Remote / Hybrid · DPIIT Recognised Startup (Section 8)
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-butter-yellow text-on-butter-yellow font-mono text-xs font-medium">
+                <Briefcase size={14} className="text-terracotta" aria-hidden="true" />
+                <span>6-month research fellowship</span>
+              </span>
+            </div>
+            <ul className="flex flex-col gap-3 text-[15px] sm:text-[16px] leading-[24px] sm:leading-[26px] text-warm-charcoal list-disc pl-5">
+              <li>
+                Working on live distributed systems and software engineering projects as part of the Redkross Research Foundation internship fellowship.
+              </li>
+              <li>
+                Participating in research and development activities under experienced mentor guidance, bridging academic systems engineering with real-world production challenges.
+              </li>
+            </ul>
+          </article>
+
           <article className="bg-soft-card border border-warm-border rounded-[20px] sm:rounded-[24px] p-5 sm:p-8 flex flex-col gap-4 sm:gap-5 shadow-[0_12px_32px_-12px_rgba(43,38,34,0.08)]">
             <div className="flex flex-wrap items-baseline justify-between gap-3">
               <div>
