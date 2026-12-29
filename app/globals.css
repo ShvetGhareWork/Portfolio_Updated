@@ -6,6 +6,8 @@
   --font-body: var(--font-inter), "Inter", system-ui, sans-serif;
   --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), "JetBrains Mono", monospace;
+  --font-condensed: var(--font-bebas), "Bebas Neue", Impact, sans-serif;
+  --font-handwriting: var(--font-caveat), "Caveat", cursive;
 }
 
 @theme {

@@ -20,9 +20,6 @@ export default function AboutPage() {
             <ArrowLeft size={14} aria-hidden="true" />
             <span>Back to home</span>
           </Link>
-          <span className="font-mono text-[11px] tracking-[0.14em] uppercase text-muted-taupe">
-            00 / Profile
-          </span>
         </div>
       </header>
 

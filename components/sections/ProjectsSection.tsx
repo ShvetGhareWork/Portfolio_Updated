@@ -77,7 +77,7 @@ function FeaturedProjectCard({
           className={`group relative w-full ${aspectClass} rounded-[4px] overflow-hidden border border-warm-border text-left cursor-pointer`}
         >
           {/* Base Cover Layer */}
-          {project.image && (
+          {(project.previewVideo || project.image) && (
             <img
               src={project.image}
               alt={`${displayTitle || project.title} cover`}
@@ -92,7 +92,7 @@ function FeaturedProjectCard({
           )}
 
           {/* Dual-Layer Hover UI Preview Window — Slides Up From Below to Center */}
-          {project.image && (
+          {(project.previewVideo || project.image) && (
             <motion.div
               aria-hidden="true"
               initial={false}
@@ -109,11 +109,10 @@ function FeaturedProjectCard({
                   <video
                     ref={videoRef}
                     src={project.previewVideo}
-                    poster={project.image}
                     muted
                     loop
                     playsInline
-                    preload="metadata"
+                    preload="auto"
                     className="w-full h-full object-cover"
                   />
                 ) : (
@@ -351,13 +350,7 @@ export default function ProjectsSection() {
             <span className="font-mono text-[11px] tracking-[0.16em] uppercase text-muted-taupe">
               [ More projects ]
             </span>
-            <Link
-              href="/projects"
-              onClick={handleViewArchive}
-              className="font-mono text-[11px] tracking-[0.12em] uppercase text-terracotta hover:text-terracotta-hover transition-colors"
-            >
-              Open full archive →
-            </Link>
+            
           </div>
 
           <div
@@ -444,11 +437,11 @@ export default function ProjectsSection() {
                       <motion.video
                         key={hoveredProject.title}
                         src={hoveredProject.previewVideo}
-                        poster={hoveredProject.image}
                         autoPlay
                         muted
                         loop
                         playsInline
+                        preload="auto"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}

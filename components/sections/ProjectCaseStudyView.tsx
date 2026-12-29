@@ -97,26 +97,24 @@ function CurtainMediaPlate({
         initial={
           prefersReducedMotion
             ? { opacity: 1 }
-            : priority
-            ? { clipPath: "inset(0 0 100% 0)", opacity: 0 }
-            : false
+            : { opacity: 0, y: 18, scale: 0.985 }
         }
         animate={
           prefersReducedMotion || (revealReady && revealed)
-            ? { clipPath: "inset(0 0 0% 0)", opacity: 1 }
-            : { clipPath: "inset(0 0 100% 0)", opacity: priority ? 0 : 0.4 }
+            ? { opacity: 1, y: 0, scale: 1 }
+            : { opacity: 0, y: 18, scale: 0.985 }
         }
-        transition={{ duration, delay, ease: CURTAIN_EASE }}
-        className={`w-full ${aspectClass} rounded-[4px] overflow-hidden border border-warm-border bg-soft-card`}
+        transition={{ duration: Math.min(duration, 0.85), delay, ease: CURTAIN_EASE }}
+        className="w-full ${aspectClass} rounded-[4px] overflow-hidden border border-warm-border bg-forest-ink"
       >
         {videoSrc && !prefersReducedMotion ? (
           <video
             src={videoSrc}
-            poster={src}
             autoPlay
             muted
             loop
             playsInline
+            preload="auto"
             className="w-full h-full object-cover"
           />
         ) : src ? (

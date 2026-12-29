@@ -364,8 +364,7 @@ export default function SkillsSection() {
       <div className="max-w-[1200px] mx-auto flex flex-col gap-10 sm:gap-12">
         <div className="grid grid-cols-12 gap-8 items-start">
           <div className="col-span-12 lg:col-span-4">
-            <span className="font-mono text-xs text-muted-taupe">05 / Technical index</span>
-            <h2 className="font-display text-[32px] sm:text-[40px] lg:text-[44px] leading-[38px] sm:leading-[46px] lg:leading-[50px] tracking-[-0.6px] text-warm-charcoal mt-2 font-normal">
+            <h2 className="font-display text-[32px] sm:text-[40px] lg:text-[44px] leading-[38px] sm:leading-[46px] lg:leading-[50px] tracking-[-0.6px] text-warm-charcoal font-normal">
               Tools &amp; <em className="italic text-terracotta">craft</em>
             </h2>
             <p className="text-[14px] leading-[21px] text-muted-taupe mt-4">

@@ -679,16 +679,6 @@ export default function LeetCodeSection() {
         {/* Header Section */}
         <div className="mb-12 md:mb-16 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
           <div>
-            <motion.p
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="font-mono text-[10px] tracking-[0.3em] uppercase text-neutral-400 mb-4 flex items-center gap-2"
-            >
-              <span>05 / COMPETITIVE & OPEN SOURCE</span>
-              <span className="inline-block w-2 h-2 rounded-full bg-accent animate-pulse" />
-            </motion.p>
             <h2 className="font-sans font-black text-[clamp(40px,9vw,100px)] tracking-tighter uppercase leading-[0.8] text-black dark:text-white">
               CODING
             </h2>

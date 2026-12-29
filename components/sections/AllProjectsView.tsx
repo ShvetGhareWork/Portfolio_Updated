@@ -3,7 +3,7 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowUpRight, Github, Layers, Lightbulb, Palette, Server } from "lucide-react";
 import { projects } from "@/lib/data";
 import type { Project } from "@/lib/types";
@@ -29,6 +29,7 @@ function UniformProjectCard({
   const externalUrl = project.liveUrl || project.href;
   const repoUrl = project.href?.includes("github.com") && project.liveUrl ? project.href : null;
   const isSonance = project.title === "Sonance";
+  const prefersReducedMotion = useReducedMotion();
 
   return (
     <article
@@ -49,7 +50,17 @@ function UniformProjectCard({
             : "bg-warm-cream border-warm-border"
         }`}
       >
-        {project.image ? (
+        {project.previewVideo && !prefersReducedMotion ? (
+          <video
+            src={project.previewVideo}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            className="w-full h-full object-cover"
+          />
+        ) : project.image ? (
           <img
             src={project.image}
             alt={`${project.title} preview`}
@@ -310,10 +321,7 @@ export default function AllProjectsView() {
                   <div className="flex items-start gap-3">
                     <Server size={20} className="text-butter-yellow mt-2 shrink-0" aria-hidden="true" />
                     <div>
-                      <span className="font-mono text-xs text-forest-muted">
-                        01 / Proper system design
-                      </span>
-                      <h2 className="font-display text-[30px] sm:text-[40px] leading-[1.12] tracking-[-0.5px] text-on-forest-ink mt-1 font-normal">
+                      <h2 className="font-display text-[30px] sm:text-[40px] leading-[1.12] tracking-[-0.5px] text-on-forest-ink font-normal">
                         Implementation-based <em className="italic text-butter-yellow">systems</em>
                       </h2>
                     </div>
@@ -346,10 +354,7 @@ export default function AllProjectsView() {
                   <div className="flex items-start gap-3">
                     <Lightbulb size={20} className="text-terracotta mt-2 shrink-0" aria-hidden="true" />
                     <div>
-                      <span className="font-mono text-xs text-muted-taupe">
-                        02 / Product concepts &amp; applied AI
-                      </span>
-                      <h2 className="font-display text-[30px] sm:text-[40px] leading-[1.12] tracking-[-0.5px] text-warm-charcoal mt-1 font-normal">
+                      <h2 className="font-display text-[30px] sm:text-[40px] leading-[1.12] tracking-[-0.5px] text-warm-charcoal font-normal">
                         Idea-based <em className="italic text-terracotta">explorations</em>
                       </h2>
                     </div>
@@ -376,10 +381,7 @@ export default function AllProjectsView() {
                   <div className="flex items-start gap-3">
                     <Palette size={20} className="text-terracotta mt-2 shrink-0" aria-hidden="true" />
                     <div>
-                      <span className="font-mono text-xs text-muted-taupe">
-                        03 / Website design &amp; editorial craft
-                      </span>
-                      <h2 className="font-display text-[30px] sm:text-[40px] leading-[1.12] tracking-[-0.5px] text-warm-charcoal mt-1 font-normal">
+                      <h2 className="font-display text-[30px] sm:text-[40px] leading-[1.12] tracking-[-0.5px] text-warm-charcoal font-normal">
                         Web design <em className="italic text-terracotta">showcase</em>
                       </h2>
                     </div>

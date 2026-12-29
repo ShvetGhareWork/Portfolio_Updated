@@ -10,7 +10,7 @@ export interface TimelineEntry {
 
 export const Timeline = ({
   data,
-  eyebrow = "04 / Experience & awards",
+  eyebrow,
   heading,
   description = "From leading hackathon-winning teams and research fellowships to organizing campus-wide cultural festivals as Cultural Secretary.",
 }: {
@@ -53,8 +53,10 @@ export const Timeline = ({
     >
       <div className="max-w-[1200px] mx-auto pt-16 sm:pt-20 lg:pt-24 pb-6 border-b border-warm-border flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
-          <span className="font-mono text-xs text-muted-taupe">{eyebrow}</span>
-          <h2 className="font-display text-[32px] sm:text-[44px] lg:text-[54px] leading-[1.08] tracking-[-0.8px] text-warm-charcoal mt-2 font-normal">
+          {eyebrow && (
+            <span className="font-mono text-xs text-muted-taupe">{eyebrow}</span>
+          )}
+          <h2 className="font-display text-[32px] sm:text-[44px] lg:text-[54px] leading-[1.08] tracking-[-0.8px] text-warm-charcoal font-normal">
             {heading ?? (
               <>
                 Leadership in <em className="italic text-terracotta">delivery</em>

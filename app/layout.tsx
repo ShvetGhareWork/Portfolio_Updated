@@ -4,6 +4,8 @@ import {
   Cormorant_Garamond,
   Inter,
   JetBrains_Mono,
+  Bebas_Neue,
+  Caveat,
 } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -47,6 +49,19 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const bebasNeue = Bebas_Neue({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-bebas",
+  display: "swap",
+});
+
+const caveat = Caveat({
+  subsets: ["latin"],
+  variable: "--font-caveat",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "Shvet Ghare —  Engineer",
   description:
@@ -75,7 +90,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`scroll-smooth ${instrumentSerif.variable} ${cormorantGaramond.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`scroll-smooth ${instrumentSerif.variable} ${cormorantGaramond.variable} ${inter.variable} ${jetbrainsMono.variable} ${bebasNeue.variable} ${caveat.variable}`}
       suppressHydrationWarning
     >
       <body className="bg-warm-cream text-warm-charcoal font-body antialiased selection:bg-terracotta selection:text-on-terracotta">

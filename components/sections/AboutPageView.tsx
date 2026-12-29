@@ -86,8 +86,7 @@ export default function AboutPageView() {
         onMouseLeave={() => setStampVisible(false)}
         className="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 pt-14 sm:pt-20 pb-14 sm:pb-20"
       >
-        <div className="mb-8 sm:mb-10 flex items-center justify-between">
-          <span className="font-mono text-xs text-muted-taupe">00 / Profile</span>
+        <div className="mb-8 sm:mb-10 flex items-center justify-end">
           <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-taupe">
             Mumbai · India
           </span>

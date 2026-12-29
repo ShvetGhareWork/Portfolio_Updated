@@ -3,7 +3,6 @@ export default function AboutSection() {
     <section id="about" className="px-5 sm:px-8 lg:px-12 py-16 sm:py-20 lg:py-24 border-b border-warm-border bg-warm-cream">
       <div className="max-w-[1200px] mx-auto grid grid-cols-12 gap-8 items-start">
         <div className="col-span-12 lg:col-span-4 flex flex-col gap-3">
-          <span className="font-mono text-xs text-muted-taupe">00 / Profile</span>
           <h2 className="font-display text-[32px] sm:text-[40px] lg:text-[44px] leading-[38px] sm:leading-[46px] lg:leading-[50px] tracking-[-0.6px] text-warm-charcoal font-normal">
             Calm software under <em className="italic text-terracotta">heavy load</em>
           </h2>
