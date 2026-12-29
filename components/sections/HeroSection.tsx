@@ -301,18 +301,18 @@ export default function HeroSection() {
         >
           <path
             d="M80 180 C 260 180, 310 100, 490 100 L 780 100 C 910 100, 960 200, 1100 200 L 1360 200"
-            stroke="#C2562F"
+            stroke="#3B3FB6"
             strokeWidth="1.25"
             strokeDasharray="5 5"
           />
           <path
             d="M120 430 L 380 430 C 500 430, 560 320, 700 320 L 960 320 C 1080 320, 1160 450, 1340 450"
-            stroke="#C2562F"
+            stroke="#3B3FB6"
             strokeWidth="1.25"
           />
-          <circle cx="490" cy="100" r="5" fill="#C2562F" />
-          <circle cx="700" cy="320" r="5" fill="#C2562F" />
-          <circle cx="1100" cy="200" r="4.5" fill="#F6F0E6" stroke="#C2562F" strokeWidth="1.5" />
+          <circle cx="490" cy="100" r="5" fill="#3B3FB6" />
+          <circle cx="700" cy="320" r="5" fill="#3B3FB6" />
+          <circle cx="1100" cy="200" r="4.5" fill="#F8F7F4" stroke="#3B3FB6" strokeWidth="1.5" />
         </svg>
 
         <div className="relative z-10 max-w-[1200px] mx-auto grid grid-cols-12 gap-8 sm:gap-10 items-end">
@@ -371,7 +371,7 @@ export default function HeroSection() {
                     d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0"
                   />
                 </defs>
-                <text fill="#2B2622" fontFamily="JetBrains Mono, monospace" fontSize="10" letterSpacing="1.6">
+                <text fill="#1C1B2E" fontFamily="JetBrains Mono, monospace" fontSize="10" letterSpacing="1.6">
                   <textPath href="#badgeCirclePath" startOffset="0%">
                     Code · Systems · Craft ·{" "}
                   </textPath>

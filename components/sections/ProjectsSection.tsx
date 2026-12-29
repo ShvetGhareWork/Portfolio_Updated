@@ -283,7 +283,7 @@ export default function ProjectsSection() {
               displayTitle="Medicore"
               spanClass="md:col-span-4"
               aspectClass="aspect-[4/3]"
-              backdropTint="#E6DDD0"
+              backdropTint="#ECEBF4"
               duration={1.25}
               delay={0}
               onSelect={handleOpenProject}
@@ -292,7 +292,7 @@ export default function ProjectsSection() {
               project={featured.ticketizer}
               spanClass="md:col-span-6 md:col-start-7"
               aspectClass="aspect-[16/10]"
-              backdropTint="#DCE2DB"
+              backdropTint="#E7E6F0"
               duration={1.9}
               delay={0.28}
               onSelect={handleOpenProject}
@@ -305,7 +305,7 @@ export default function ProjectsSection() {
               project={featured.atlas}
               spanClass="md:col-span-6"
               aspectClass="aspect-[16/10]"
-              backdropTint="#DFD9D0"
+              backdropTint="#F0EDE4"
               duration={1.45}
               delay={0.08}
               onSelect={handleOpenProject}
@@ -314,7 +314,7 @@ export default function ProjectsSection() {
               project={featured.sonance}
               spanClass="md:col-span-4 md:col-start-9 md:mt-16 lg:mt-20"
               aspectClass="aspect-[4/3]"
-              backdropTint="#D8DFE2"
+              backdropTint="#E9E9F2"
               imagePosition="object-center"
               duration={2.1}
               delay={0.35}
@@ -368,7 +368,7 @@ export default function ProjectsSection() {
                           ? { duration: 0 }
                           : { type: "spring", stiffness: 280, damping: 30, mass: 0.85 }
                       }
-                      className="absolute inset-0 bg-forest-ink z-0"
+                      className="absolute inset-0 bg-[#1C1B2E] z-0"
                     />
                   )}
 
@@ -376,7 +376,7 @@ export default function ProjectsSection() {
                     data-row-title
                     className={`relative z-10 sm:col-span-5 lg:col-span-4 font-display text-[24px] sm:text-[28px] leading-[1.15] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] w-fit ${
                       isRowHovered
-                        ? "translate-x-2 text-on-forest-ink"
+                        ? "translate-x-2 text-[#F8F7F4]"
                         : "translate-x-0 text-warm-charcoal"
                     }`}
                   >

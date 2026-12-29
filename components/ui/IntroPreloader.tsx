@@ -56,7 +56,7 @@ export default function IntroPreloader() {
     "hidden",
     "hidden",
   ]);
-  const [bgColor, setBgColor] = useState("#F6F0E6");
+  const [bgColor, setBgColor] = useState("#F8F7F4");
   const [docking, setDocking] = useState(false);
   const [dockTarget, setDockTarget] = useState({ x: 0, y: 0, scale: 0.7 });
   const logoRef = useRef<HTMLImageElement | null>(null);
@@ -106,11 +106,11 @@ export default function IntroPreloader() {
       );
     });
 
-    // Subtle canvas tint shifts aligned with each Greek mythology plate
-    timers.push(window.setTimeout(() => setBgColor("#E9DDD0"), 220));
-    timers.push(window.setTimeout(() => setBgColor("#DFE2D6"), 1050));
-    timers.push(window.setTimeout(() => setBgColor("#D8DFE2"), 1900));
-    timers.push(window.setTimeout(() => setBgColor("#F6F0E6"), 3750));
+    // Subtle porcelain-and-indigo canvas tint shifts aligned with each Greek mythology plate
+    timers.push(window.setTimeout(() => setBgColor("#F1EFE8"), 220));
+    timers.push(window.setTimeout(() => setBgColor("#ECEBF4"), 1050));
+    timers.push(window.setTimeout(() => setBgColor("#EAEBF0"), 1900));
+    timers.push(window.setTimeout(() => setBgColor("#F8F7F4"), 3750));
 
     // Smoothly glide center logo to top-left navbar slot
     timers.push(
@@ -165,14 +165,14 @@ export default function IntroPreloader() {
         <motion.div
           role="dialog"
           aria-label="Portfolio introduction"
-          initial={{ backgroundColor: "#F6F0E6", opacity: 1 }}
+          initial={{ backgroundColor: "#F8F7F4", opacity: 1 }}
           animate={{ backgroundColor: bgColor, opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{
             backgroundColor: { duration: 1.25, ease: "easeInOut" },
             opacity: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
           }}
-          className="fixed inset-0 z-[9999] overflow-hidden select-none bg-[#F6F0E6]"
+          className="fixed inset-0 z-[9999] overflow-hidden select-none bg-[#F8F7F4]"
         >
           {/* Sharp-Edged Greek Mythology Plates — Slow & Independent In/Out */}
           {plates.map((plate, idx) => {
@@ -193,7 +193,7 @@ export default function IntroPreloader() {
                   duration: p === "out" ? 0.9 : 0.95,
                   ease: CURTAIN_EASE,
                 }}
-                className={`absolute rounded-none overflow-hidden border border-warm-charcoal/15 bg-[#F6F0E6] shadow-[0_18px_40px_-18px_rgba(43,38,34,0.2)] pointer-events-none ${plate.className}`}
+                className={`absolute rounded-none overflow-hidden border border-warm-charcoal/10 bg-[#FFFFFF] shadow-[0_18px_40px_-18px_rgba(31,42,36,0.16)] pointer-events-none ${plate.className}`}
               >
                 <img
                   src={plate.src}

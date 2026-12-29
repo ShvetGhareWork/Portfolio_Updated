@@ -23,7 +23,7 @@ const CURTAIN_EASE: [number, number, number, number] = [0.25, 0.1, 0.25, 1];
 
 function EditorialSkeleton({ label }: { label: string }) {
   return (
-    <div className="w-full h-full bg-[#EFE8DB] p-5 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+    <div className="w-full h-full bg-[#ECEBF3] p-5 sm:p-8 flex flex-col justify-between relative overflow-hidden">
       <div className="flex items-center justify-between border-b border-warm-border/80 pb-3">
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-warm-charcoal/15" />
@@ -564,7 +564,7 @@ export default function ProjectCaseStudyView({
                 <span
                   aria-hidden="true"
                   style={{
-                    WebkitTextStroke: "1.5px #2B2622",
+                    WebkitTextStroke: "1.5px #1C1B2E",
                     color: "transparent",
                   }}
                   className="font-display text-[52px] sm:text-[92px] lg:text-[132px] leading-[0.95] tracking-[-1.5px] sm:tracking-[-3px] block"
@@ -623,7 +623,7 @@ export default function ProjectCaseStudyView({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35, ease: CURTAIN_EASE }}
-            className="fixed inset-0 z-[9998] bg-[#F6F0E6] pointer-events-none"
+            className="fixed inset-0 z-[9998] bg-[#F8F7F4] pointer-events-none"
           >
             <motion.span
               initial={{

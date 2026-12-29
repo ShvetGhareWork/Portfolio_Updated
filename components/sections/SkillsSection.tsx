@@ -93,7 +93,7 @@ function SparklineChart({
     <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-10" fill="none" aria-hidden="true">
       <path d={areaPath} fill={fillColor} opacity={fillOpacity} />
       <path d={linePath} stroke={strokeColor} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx={mid[0]} cy={mid[1]} r="2.2" fill="#2B2622" />
+      <circle cx={mid[0]} cy={mid[1]} r="2.2" fill="#1C1B2E" />
       <circle cx={last[0]} cy={last[1]} r="3.2" fill={strokeColor} />
     </svg>
   );
@@ -111,15 +111,15 @@ function ActivityHeatmap({
 
   const getCellStyle = (count: number) => {
     if (palette === "forest") {
-      if (count <= 0) return { fill: "#E5DCCB", opacity: 0.7 };
-      if (count <= 2) return { fill: "#1F2A24", opacity: 0.35 };
-      if (count <= 5) return { fill: "#1F2A24", opacity: 0.65 };
-      return { fill: "#1F2A24", opacity: 0.95 };
+      if (count <= 0) return { fill: "#E7E6EF", opacity: 0.9 };
+      if (count <= 2) return { fill: "#3B3FB6", opacity: 0.35 };
+      if (count <= 5) return { fill: "#3B3FB6", opacity: 0.65 };
+      return { fill: "#1C1B2E", opacity: 0.95 };
     }
-    if (count <= 0) return { fill: "#E5DCCB", opacity: 0.85 };
-    if (count <= 2) return { fill: "#F3D98B", opacity: 1 };
-    if (count <= 5) return { fill: "#C2562F", opacity: 0.7 };
-    return { fill: "#A23F19", opacity: 1 };
+    if (count <= 0) return { fill: "#E7E6EF", opacity: 0.9 };
+    if (count <= 2) return { fill: "#D9B25F", opacity: 0.85 };
+    if (count <= 5) return { fill: "#3B3FB6", opacity: 0.7 };
+    return { fill: "#3B3FB6", opacity: 1 };
   };
 
   return (
@@ -463,7 +463,7 @@ export default function SkillsSection() {
                 <span>12-week submission velocity</span>
                 <ArrowUpRight size={13} className="text-terracotta" aria-hidden="true" />
               </div>
-              <SparklineChart values={lcWeekly} strokeColor="#C2562F" fillColor="#F3D98B" />
+              <SparklineChart values={lcWeekly} strokeColor="#3B3FB6" fillColor="#D9B25F" />
             </div>
 
             <ActivityHeatmap calendarDates={lc.calendarDates} palette="warm" />
@@ -535,9 +535,9 @@ export default function SkillsSection() {
               </div>
               <SparklineChart
                 values={ghWeekly}
-                strokeColor="#1F2A24"
-                fillColor="#1F2A24"
-                fillOpacity={0.14}
+                strokeColor="#1C1B2E"
+                fillColor="#3B3FB6"
+                fillOpacity={0.18}
               />
             </div>
 
@@ -612,7 +612,7 @@ export default function SkillsSection() {
                 </span>
                 <ArrowUpRight size={13} className="text-terracotta" aria-hidden="true" />
               </div>
-              <SparklineChart values={cf.ratingSeries} strokeColor="#C2562F" fillColor="#F3D98B" />
+              <SparklineChart values={cf.ratingSeries} strokeColor="#3B3FB6" fillColor="#D9B25F" />
             </div>
 
             <ActivityHeatmap calendarDates={cf.calendarDates} palette="warm" />

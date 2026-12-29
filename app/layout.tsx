@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import {
   Instrument_Serif,
   Cormorant_Garamond,
-  DM_Sans,
+  Inter,
   JetBrains_Mono,
 } from "next/font/google";
 import "./globals.css";
@@ -11,7 +11,7 @@ import { ResumeModalProvider } from "@/components/ResumeModalProvider";
 import SmoothScroll from "@/components/SmoothScroll";
 
 export const viewport: Viewport = {
-  themeColor: "#F6F0E6",
+  themeColor: "#F8F7F4",
   width: "device-width",
   initialScale: 1,
 };
@@ -32,10 +32,10 @@ const cormorantGaramond = Cormorant_Garamond({
   display: "swap",
 });
 
-const dmSans = DM_Sans({
+const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  variable: "--font-dm-sans",
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -74,7 +74,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`scroll-smooth ${instrumentSerif.variable} ${cormorantGaramond.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
+      className={`scroll-smooth ${instrumentSerif.variable} ${cormorantGaramond.variable} ${inter.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <body className="bg-warm-cream text-warm-charcoal font-body antialiased selection:bg-terracotta selection:text-on-terracotta">

@@ -6,11 +6,11 @@ import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/lib/types";
 
 const CARD_ACCENTS = [
-  "#1F2A24", // Forest Ink
-  "#C2562F", // Terracotta
-  "#4A3326", // Deep Umber
-  "#233342", // Coastal Slate
-  "#3E4943", // Forest Moss
+  "#1C1B2E", // Deep Ink Indigo
+  "#3B3FB6", // Porcelain Indigo Accent
+  "#2A2B4C", // Slate Indigo
+  "#2E315E", // Midnight Indigo
+  "#3C334D", // Plum Slate
 ];
 
 function toRoman(num: number): string {
@@ -140,12 +140,12 @@ function FannedCard({
         }}
         transition={{ type: "spring", stiffness: 280, damping: 24 }}
         style={{
-          backgroundColor: isActive ? accentBg : "#FFFBF5",
+          backgroundColor: isActive ? accentBg : "#FFFFFF",
         }}
         className={`relative w-full flex flex-col justify-between rounded-[22px] border p-5 select-none transition-colors duration-300 ease-[cubic-bezier(0.2,0,0,1)] ${
           isActive
-            ? "border-transparent text-[#F6F0E6] shadow-[0_24px_48px_-14px_rgba(31,42,36,0.38)]"
-            : "border-warm-border text-warm-charcoal shadow-[0_14px_34px_-14px_rgba(43,38,34,0.16)]"
+            ? "border-transparent text-[#F8F7F4] shadow-[0_24px_48px_-14px_rgba(28,27,46,0.32)]"
+            : "border-warm-border text-warm-charcoal shadow-[0_14px_34px_-14px_rgba(28,27,46,0.12)]"
         } ${
           mode === "mobile"
             ? "min-h-[390px]"
@@ -242,7 +242,7 @@ function FannedCard({
       <div className="relative z-10 flex flex-col items-center text-center gap-1.5 px-1 pb-1">
         <h3
           className={`font-editorial font-medium text-[27px] leading-[31px] tracking-[-0.01em] transition-colors duration-300 ${
-            isActive ? "text-[#FFFBF5]" : "text-warm-charcoal"
+            isActive ? "text-[#FFFFFF]" : "text-warm-charcoal"
           }`}
         >
           {project.title}
