@@ -20,7 +20,7 @@ function RevealLine({
     <motion.div
       initial={prefersReducedMotion ? false : { opacity: 0.75, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: false, amount: 0.2 }}
+      viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.72, delay, ease: EASE }}
       className={className}
     >
@@ -100,15 +100,23 @@ const timelineData: TimelineEntry[] = [
         <RevealLine delay={0.52} className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
           <div className="rounded-[4px] overflow-hidden border border-warm-border bg-soft-card">
             <img
-              src="/projects/edu-able.png"
+              src="/projects/edu-able.webp"
               alt="EduAble accessibility-first LMS platform"
+              width={1400}
+              height={788}
+              loading="lazy"
+              decoding="async"
               className="w-full h-36 sm:h-44 object-cover object-top"
             />
           </div>
           <div className="rounded-[4px] overflow-hidden border border-warm-border bg-soft-card">
             <img
-              src="/projects/zerogrid.png"
+              src="/projects/zerogrid.webp"
               alt="ZeroGrid rescue coordination platform"
+              width={1400}
+              height={788}
+              loading="lazy"
+              decoding="async"
               className="w-full h-36 sm:h-44 object-cover object-top"
             />
           </div>

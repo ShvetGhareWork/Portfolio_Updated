@@ -3,7 +3,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from "framer-motion";
 import { projects, getProjectSlug } from "@/lib/data";
 import type { Project } from "@/lib/types";
 import ProjectCaseStudyView from "@/components/sections/ProjectCaseStudyView";
@@ -35,14 +42,24 @@ function FeaturedProjectCard({
 }) {
   const prefersReducedMotion = useReducedMotion();
   const [hovered, setHovered] = useState(false);
-  const [revealed, setRevealed] = useState(false);
+  const cardRef = useRef<HTMLElement | null>(null);
+  const revealed = useInView(cardRef, { once: true, amount: 0.2 });
+  const isOnScreen = useInView(cardRef, { amount: 0.05 });
   const titleRef = useRef<HTMLButtonElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    if (!isOnScreen || !hovered || prefersReducedMotion) {
+      vid.pause();
+    }
+  }, [isOnScreen, hovered, prefersReducedMotion]);
 
   const handleHoverChange = (nextHovered: boolean) => {
     setHovered(nextHovered);
     const vid = videoRef.current;
-    if (!vid || prefersReducedMotion) return;
+    if (!vid || prefersReducedMotion || !isOnScreen) return;
     if (nextHovered) {
       vid.currentTime = 0;
       vid.play().catch(() => {});
@@ -53,9 +70,7 @@ function FeaturedProjectCard({
 
   return (
     <motion.article
-      onViewportEnter={() => setRevealed(true)}
-      onViewportLeave={() => setRevealed(false)}
-      viewport={{ once: false, amount: 0.25 }}
+      ref={cardRef}
       className={`${spanClass} flex flex-col gap-3`}
     >
       <motion.div
@@ -84,9 +99,13 @@ function FeaturedProjectCard({
             <img
               src={project.image}
               alt={`${displayTitle || project.title} cover`}
-              className={`w-full h-full object-cover ${imagePosition} transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              width={1400}
+              height={788}
+              loading="lazy"
+              decoding="async"
+              className={`w-full h-full object-cover ${imagePosition} transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 hovered
-                  ? "scale-[1.03] opacity-40 blur-[1px]"
+                  ? "scale-[1.03] opacity-40"
                   : revealed || prefersReducedMotion
                   ? "scale-100 opacity-100"
                   : "scale-[1.06] opacity-100"
@@ -111,17 +130,22 @@ function FeaturedProjectCard({
                 {project.previewVideo && !prefersReducedMotion ? (
                   <video
                     ref={videoRef}
-                    src={project.previewVideo}
+                    src={isOnScreen ? project.previewVideo : undefined}
+                    poster={project.image}
                     muted
                     loop
                     playsInline
-                    preload="auto"
+                    preload="none"
                     className="w-full h-full object-cover"
                   />
                 ) : (
                   <img
                     src={project.image}
                     alt=""
+                    width={1400}
+                    height={788}
+                    loading="lazy"
+                    decoding="async"
                     className={`w-full h-full object-cover ${imagePosition}`}
                   />
                 )}
@@ -161,7 +185,8 @@ export default function ProjectsSection() {
   const router = useRouter();
   const prefersReducedMotion = useReducedMotion();
   const [hoveredRowIndex, setHoveredRowIndex] = useState<number | null>(null);
-  const [previewY, setPreviewY] = useState(0);
+  const [canHoverPreview, setCanHoverPreview] = useState(false);
+  const [isScrolling, setIsScrolling] = useState(false);
   const [activeOverlayProject, setActiveOverlayProject] = useState<Project | null>(
     null
   );
@@ -175,6 +200,39 @@ export default function ProjectsSection() {
   } | null>(null);
   const [titleLanded, setTitleLanded] = useState(false);
   const tableRef = useRef<HTMLDivElement | null>(null);
+  const previewVideoRef = useRef<HTMLVideoElement | null>(null);
+  const scrollTimerRef = useRef<number | null>(null);
+
+  const previewYRaw = useMotionValue(0);
+  const previewY = useSpring(previewYRaw, {
+    stiffness: 260,
+    damping: 28,
+    mass: 0.75,
+  });
+
+  useEffect(() => {
+    const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const update = () => setCanHoverPreview(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setIsScrolling(true);
+      previewVideoRef.current?.pause();
+      if (scrollTimerRef.current) window.clearTimeout(scrollTimerRef.current);
+      scrollTimerRef.current = window.setTimeout(() => {
+        setIsScrolling(false);
+      }, 150);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (scrollTimerRef.current) window.clearTimeout(scrollTimerRef.current);
+    };
+  }, []);
 
   const featured = useMemo(() => {
     const medicore =
@@ -195,6 +253,18 @@ export default function ProjectsSection() {
     ]);
     return projects.filter((p) => !featuredTitles.has(p.title));
   }, []);
+
+  const tableInView = useInView(tableRef, { once: true, amount: 0.1 });
+
+  useEffect(() => {
+    if (!tableInView || !canHoverPreview) return;
+    moreProjects.forEach((p) => {
+      if (p.image) {
+        const img = new window.Image();
+        img.src = p.image;
+      }
+    });
+  }, [tableInView, canHoverPreview, moreProjects]);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -263,11 +333,14 @@ export default function ProjectsSection() {
   };
 
   const handleRowHover = (index: number, el: HTMLElement) => {
-    setHoveredRowIndex(index);
+    if (!canHoverPreview) return;
     const rowTop = el.offsetTop;
     const rowHeight = el.offsetHeight;
     const cardHeight = window.innerWidth >= 1280 ? 225 : 180;
-    setPreviewY(rowTop + rowHeight / 2 - cardHeight / 2);
+    previewYRaw.set(rowTop + rowHeight / 2 - cardHeight / 2);
+    if (hoveredRowIndex !== index) {
+      setHoveredRowIndex(index);
+    }
   };
 
   const handleViewArchive = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -416,61 +489,46 @@ export default function ProjectsSection() {
               );
             })}
 
-            {/* Gliding Sharp-Edged Floating Preview Frame — Right Column (Desktop lg+) */}
-            <AnimatePresence>
-              {hoveredProject && hoveredProject.image && (
-                <motion.div
-                  aria-hidden="true"
-                  initial={{ opacity: 0, scale: 0.94, y: previewY }}
-                  animate={{
-                    opacity: 1,
-                    scale: 1,
-                    y: previewY,
-                  }}
-                  exit={{ opacity: 0, scale: 0.94 }}
-                  transition={
-                    prefersReducedMotion
-                      ? { duration: 0 }
-                      : {
-                          y: { type: "spring", stiffness: 240, damping: 28, mass: 0.85 },
-                          opacity: { duration: 0.2 },
-                          scale: { duration: 0.22 },
-                        }
-                  }
-                  className="hidden lg:block pointer-events-none absolute right-2 top-0 w-[300px] xl:w-[380px] h-[180px] xl:h-[225px] z-20 rounded-[4px] border border-warm-charcoal/15 bg-soft-card shadow-[0_24px_48px_-14px_rgba(23,19,15,0.28)] overflow-hidden"
-                >
-                  <AnimatePresence initial={false}>
-                    {hoveredProject.previewVideo && !prefersReducedMotion ? (
-                      <motion.video
-                        key={hoveredProject.title}
-                        src={hoveredProject.previewVideo}
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
-                        preload="auto"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.32, ease: CURTAIN_EASE }}
-                        className="absolute inset-0 w-full h-full object-cover"
-                      />
-                    ) : (
-                      <motion.img
-                        key={hoveredProject.title}
-                        src={hoveredProject.image}
-                        alt=""
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.32, ease: CURTAIN_EASE }}
-                        className="absolute inset-0 w-full h-full object-cover object-top"
-                      />
-                    )}
-                  </AnimatePresence>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {/* One Reusable Floating Preview Frame — Moved with MotionValue Transform, Hidden While Scrolling & On Touch */}
+            {canHoverPreview && (
+              <motion.div
+                aria-hidden="true"
+                style={{ y: previewY }}
+                animate={{
+                  opacity: hoveredProject && !isScrolling ? 1 : 0,
+                  scale: hoveredProject && !isScrolling ? 1 : 0.95,
+                }}
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : { duration: 0.18, ease: CURTAIN_EASE }
+                }
+                className="hidden lg:block pointer-events-none absolute right-2 top-0 w-[300px] xl:w-[380px] h-[180px] xl:h-[225px] z-20 rounded-[4px] border border-warm-charcoal/15 bg-soft-card shadow-[0_24px_48px_-14px_rgba(23,19,15,0.28)] overflow-hidden"
+              >
+                {hoveredProject?.previewVideo && !prefersReducedMotion && !isScrolling ? (
+                  <video
+                    ref={previewVideoRef}
+                    src={hoveredProject.previewVideo}
+                    poster={hoveredProject.image}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="none"
+                    className="w-full h-full object-cover"
+                  />
+                ) : hoveredProject?.image ? (
+                  <img
+                    src={hoveredProject.image}
+                    alt=""
+                    width={1400}
+                    height={788}
+                    decoding="async"
+                    className="w-full h-full object-cover object-top"
+                  />
+                ) : null}
+              </motion.div>
+            )}
           </div>
         </div>
       </div>

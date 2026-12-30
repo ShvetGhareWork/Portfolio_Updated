@@ -98,7 +98,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`scroll-smooth ${instrumentSerif.variable} ${cormorantGaramond.variable} ${cinzel.variable} ${inter.variable} ${jetbrainsMono.variable} ${bebasNeue.variable} ${caveat.variable}`}
+      className={`${instrumentSerif.variable} ${cormorantGaramond.variable} ${cinzel.variable} ${inter.variable} ${jetbrainsMono.variable} ${bebasNeue.variable} ${caveat.variable}`}
       suppressHydrationWarning
     >
       <body className="bg-warm-cream text-warm-charcoal font-body antialiased selection:bg-terracotta selection:text-on-terracotta">

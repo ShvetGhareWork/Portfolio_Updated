@@ -101,7 +101,7 @@ export const Timeline = ({
               <motion.h3
                 initial={prefersReducedMotion ? false : { opacity: 0.75, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.25 }}
+                viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                 className="hidden md:block font-display text-2xl md:pl-20 md:text-4xl font-normal text-warm-charcoal"
               >

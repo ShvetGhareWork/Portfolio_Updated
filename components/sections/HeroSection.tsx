@@ -8,7 +8,7 @@ import {
   X,
 } from "lucide-react";
 import { MeanderBorder } from "@/components/ui/GreekArtifacts";
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, LayoutGroup, motion, useInView, useReducedMotion } from "framer-motion";
 import { useResumeModal } from "@/components/ResumeModalProvider";
 import DinoGameModal from "@/components/ui/DinoGameModal";
 
@@ -222,6 +222,8 @@ export default function HeroSection() {
   const [desktopSlots, setDesktopSlots] = useState<string[]>([...INITIAL_DESKTOP_SLOTS]);
   const [dropTargetIdx, setDropTargetIdx] = useState<number | null>(null);
   const didDragRef = useRef(false);
+  const heroSectionRef = useRef<HTMLElement | null>(null);
+  const heroInView = useInView(heroSectionRef, { amount: 0.05 });
 
   const findSlotAtPoint = (clientX: number, clientY: number): number | null => {
     const slotEls = document.querySelectorAll<HTMLElement>("[data-hero-slot]");
@@ -517,6 +519,10 @@ export default function HeroSection() {
               >
                 <svg
                   viewBox="0 0 32 32"
+                  style={{
+                    animationPlayState:
+                      heroInView && !prefersReducedMotion ? "running" : "paused",
+                  }}
                   className="w-7 h-7 text-terracotta transition-colors duration-200 animate-palmette-sway"
                   fill="none"
                   aria-hidden="true"
@@ -968,7 +974,7 @@ export default function HeroSection() {
       </AnimatePresence>
 
       {/* Hero: 8x4 Interactive Architectural Grid */}
-      <section className="relative px-4 sm:px-8 lg:px-10 pt-6 sm:pt-8 pb-10 sm:pb-14 bg-warm-cream overflow-hidden">
+      <section ref={heroSectionRef} className="relative px-4 sm:px-8 lg:px-10 pt-6 sm:pt-8 pb-10 sm:pb-14 bg-warm-cream overflow-hidden">
         {/* Faint marble veining texture behind hero */}
         <div
           aria-hidden="true"
