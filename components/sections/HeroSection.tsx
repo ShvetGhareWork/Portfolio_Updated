@@ -7,9 +7,71 @@ import {
   Menu,
   X,
 } from "lucide-react";
+import { MeanderBorder } from "@/components/ui/GreekArtifacts";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
 import { useResumeModal } from "@/components/ResumeModalProvider";
 import DinoGameModal from "@/components/ui/DinoGameModal";
+
+function HeroSocialIcon({
+  kind,
+  className = "w-11 h-11",
+}: {
+  kind: "github" | "linkedin" | "gmail" | "resume";
+  className?: string;
+}) {
+  switch (kind) {
+    case "github":
+      return (
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+          <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+        </svg>
+      );
+    case "linkedin":
+      return (
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+          <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+        </svg>
+      );
+    case "gmail":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="M3 7l9 6 9-6" />
+        </svg>
+      );
+    case "resume":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+          <line x1="8" y1="13" x2="16" y2="13" />
+          <line x1="8" y1="17" x2="13" y2="17" />
+        </svg>
+      );
+  }
+}
+
+function HeroLaurel() {
+  return (
+    <svg
+      viewBox="0 0 64 24"
+      fill="none"
+      aria-hidden="true"
+      className="w-12 h-[18px] text-butter-yellow shrink-0"
+    >
+      {/* Left curved branch */}
+      <path d="M30 20C21 19 13 14 7 6" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+      <path d="M24 18C21 14 22 10 26 9C26 13 25 16 24 18Z" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="1" />
+      <path d="M17 14C14 10 15 6 19 5C19 9 18 12 17 14Z" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="1" />
+      <path d="M11 9C8 6 9 3 13 2C13 5 12 7 11 9Z" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="1" />
+      {/* Right curved branch */}
+      <path d="M34 20C43 19 51 14 57 6" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+      <path d="M40 18C43 14 42 10 38 9C38 13 39 16 40 18Z" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="1" />
+      <path d="M47 14C50 10 49 6 45 5C45 9 46 12 47 14Z" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="1" />
+      <path d="M53 9C56 6 55 3 51 2C51 5 52 7 53 9Z" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="1" />
+    </svg>
+  );
+}
 
 function CrosshairQuad() {
   return (
@@ -17,12 +79,21 @@ function CrosshairQuad() {
       {[0, 1, 2, 3].map((i) => (
         <div
           key={i}
-          className={`group/plus flex items-center justify-center text-muted-taupe/55 font-mono text-2xl xl:text-[26px] leading-none select-none transition-colors duration-200 hover:bg-soft-card/70 ${
-            i % 2 === 0 ? "border-r border-warm-border/70" : ""
-          } ${i < 2 ? "border-b border-warm-border/70" : ""}`}
+          className={`group/plus flex items-center justify-center text-butter-yellow/60 leading-none select-none transition-colors duration-200 hover:bg-soft-card/70 ${
+            i % 2 === 0 ? "border-r border-butter-yellow/25" : ""
+          } ${i < 2 ? "border-b border-butter-yellow/25" : ""}`}
         >
-          <span className="inline-block transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/plus:rotate-[360deg] group-hover/plus:scale-125 group-hover/plus:text-terracotta">
-            +
+          <span className="inline-flex items-center justify-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/plus:rotate-[360deg] group-hover/plus:scale-125 group-hover/plus:text-terracotta">
+            <svg
+              viewBox="0 0 12 12"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1"
+              className="w-3 h-3"
+              aria-hidden="true"
+            >
+              <path d="M1 11V1H11V9H3V3H9V7H5V5H7" />
+            </svg>
           </span>
         </div>
       ))}
@@ -147,6 +218,7 @@ export default function HeroSection() {
   const [yearRollCount, setYearRollCount] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
   const [heroReady, setHeroReady] = useState(false);
+  const [logoLanded, setLogoLanded] = useState(false);
   const [desktopSlots, setDesktopSlots] = useState<string[]>([...INITIAL_DESKTOP_SLOTS]);
   const [dropTargetIdx, setDropTargetIdx] = useState<number | null>(null);
   const didDragRef = useRef(false);
@@ -227,7 +299,7 @@ export default function HeroSection() {
                   }}
                   initial={{ opacity: 0, scale: 0.8 }}
                   transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                  className="pointer-events-none absolute font-mono text-[10px] tracking-[0.22em] uppercase text-terracotta font-semibold select-none"
+                  className="pointer-events-none absolute font-mono text-[10px] tracking-[0.22em] uppercase text-warm-charcoal font-semibold select-none"
                 >
                   DINO
                 </motion.span>
@@ -258,14 +330,9 @@ export default function HeroSection() {
                     transition: { type: "spring", stiffness: 260, damping: 18 },
                   },
                 }}
+                className="text-warm-charcoal group-hover:text-terracotta transition-colors duration-200"
               >
-                <img
-                  src="/icons/github.jpg"
-                  alt=""
-                  aria-hidden="true"
-                  draggable={false}
-                  className="w-12 h-12 object-contain mix-blend-multiply select-none pointer-events-none"
-                />
+                <HeroSocialIcon kind="github" className="w-11 h-11" />
               </motion.div>
             </motion.a>
           );
@@ -293,14 +360,9 @@ export default function HeroSection() {
                     transition: { type: "spring", stiffness: 260, damping: 18 },
                   },
                 }}
+                className="text-warm-charcoal group-hover:text-terracotta transition-colors duration-200"
               >
-                <img
-                  src="/icons/linkedin.png"
-                  alt=""
-                  aria-hidden="true"
-                  draggable={false}
-                  className="w-12 h-12 object-contain mix-blend-multiply select-none pointer-events-none"
-                />
+                <HeroSocialIcon kind="linkedin" className="w-11 h-11" />
               </motion.div>
             </motion.a>
           );
@@ -326,14 +388,9 @@ export default function HeroSection() {
                     transition: { type: "spring", stiffness: 260, damping: 18 },
                   },
                 }}
+                className="text-warm-charcoal group-hover:text-terracotta transition-colors duration-200"
               >
-                <img
-                  src="/icons/gmail.png"
-                  alt=""
-                  aria-hidden="true"
-                  draggable={false}
-                  className="w-12 h-12 object-contain mix-blend-multiply select-none pointer-events-none"
-                />
+                <HeroSocialIcon kind="gmail" className="w-11 h-11" />
               </motion.div>
             </motion.a>
           );
@@ -361,14 +418,9 @@ export default function HeroSection() {
                   },
                   tap: { scale: 0.92 },
                 }}
+                className="text-warm-charcoal group-hover:text-terracotta transition-colors duration-200"
               >
-                <img
-                  src="/icons/resume.png"
-                  alt=""
-                  aria-hidden="true"
-                  draggable={false}
-                  className="w-12 h-12 object-contain mix-blend-multiply select-none pointer-events-none"
-                />
+                <HeroSocialIcon kind="resume" className="w-11 h-11" />
               </motion.div>
               <motion.span
                 variants={{ hover: { opacity: 1, y: 0 } }}
@@ -396,13 +448,13 @@ export default function HeroSection() {
               }}
               className="group w-full h-full grid grid-cols-2 grid-rows-2 font-mono text-2xl xl:text-[28px] font-medium text-warm-charcoal/75 hover:text-terracotta transition-colors duration-300"
             >
-              <span className="flex items-center justify-center border-r border-b border-warm-border/70">
+              <span className="flex items-center justify-center border-r border-b border-butter-yellow/25">
                 <OdometerDigit target={yearDigits[0]} startOffset={4} delay={0.35} hoverDelay={0} rollTrigger={yearRollCount} active={heroReady} reducedMotion={prefersReducedMotion} />
               </span>
-              <span className="flex items-center justify-center border-b border-warm-border/70">
+              <span className="flex items-center justify-center border-b border-butter-yellow/25">
                 <OdometerDigit target={yearDigits[1]} startOffset={5} delay={0.48} hoverDelay={0.08} rollTrigger={yearRollCount} active={heroReady} reducedMotion={prefersReducedMotion} />
               </span>
-              <span className="flex items-center justify-center border-r border-warm-border/70">
+              <span className="flex items-center justify-center border-r border-butter-yellow/25">
                 <OdometerDigit target={yearDigits[2]} startOffset={7} delay={0.58} hoverDelay={0.16} rollTrigger={yearRollCount} active={heroReady} reducedMotion={prefersReducedMotion} />
               </span>
               <span className="flex items-center justify-center">
@@ -457,23 +509,30 @@ export default function HeroSection() {
               <motion.div
                 variants={{
                   hover: {
-                    scale: 1.28,
-                    rotate: 90,
+                    scale: 1.18,
                     transition: { type: "spring", stiffness: 220, damping: 16 },
                   },
                 }}
                 className="flex items-center justify-center"
               >
                 <svg
-                  viewBox="0 0 48 48"
-                  className="w-9 h-9 text-muted-taupe/70 group-hover:text-terracotta transition-colors duration-200 animate-spin-slow"
+                  viewBox="0 0 32 32"
+                  className="w-7 h-7 text-terracotta transition-colors duration-200 animate-palmette-sway"
                   fill="none"
                   aria-hidden="true"
                 >
-                  <line x1="24" y1="4" x2="24" y2="44" stroke="currentColor" strokeWidth="1.5" />
-                  <line x1="4" y1="24" x2="44" y2="24" stroke="currentColor" strokeWidth="1.5" />
-                  <line x1="10" y1="10" x2="38" y2="38" stroke="currentColor" strokeWidth="1.5" />
-                  <line x1="38" y1="10" x2="10" y2="38" stroke="currentColor" strokeWidth="1.5" />
+                  {/* Seven symmetrical slim leaves fanning from base */}
+                  <path d="M16 21C15.2 14.5 15.2 8.5 16 4C16.8 8.5 16.8 14.5 16 21Z" stroke="currentColor" strokeWidth="1.25" strokeLinejoin="round" />
+                  <path d="M15.2 21.2C13 15.5 12 10.5 11.8 6C13.6 9.8 14.8 15 15.2 21.2Z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
+                  <path d="M16.8 21.2C19 15.5 20 10.5 20.2 6C18.4 9.8 17.2 15 16.8 21.2Z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
+                  <path d="M14.4 21.8C11.2 17.5 8.8 13.5 7.5 9.5C10.5 12.2 12.8 16.5 14.4 21.8Z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
+                  <path d="M17.6 21.8C20.8 17.5 23.2 13.5 24.5 9.5C21.5 12.2 19.2 16.5 17.6 21.8Z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
+                  <path d="M13.6 22.6C10.2 20 7.2 17.5 5 14.5C8.2 16 11.2 18.8 13.6 22.6Z" stroke="currentColor" strokeWidth="1.15" strokeLinejoin="round" />
+                  <path d="M18.4 22.6C21.8 20 24.8 17.5 27 14.5C23.8 16 20.8 18.8 18.4 22.6Z" stroke="currentColor" strokeWidth="1.15" strokeLinejoin="round" />
+                  {/* Curled base scrolls */}
+                  <path d="M13.5 24C11 24 9.2 25.5 9.2 27.2C9.2 28.5 10.3 29.2 11.4 29C12.3 28.8 12.7 27.8 12 27" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+                  <path d="M18.5 24C21 24 22.8 25.5 22.8 27.2C22.8 28.5 21.7 29.2 20.6 29C19.7 28.8 19.3 27.8 20 27" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+                  <path d="M12.5 23.2H19.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
                 </svg>
               </motion.div>
             </motion.div>
@@ -494,7 +553,7 @@ export default function HeroSection() {
       <div
         key={`slot-${slotIdx}`}
         data-hero-slot={slotIdx}
-        className={`${heightClass} border-r border-b border-warm-border relative transition-colors duration-200 ${
+        className={`${heightClass} border-r border-b border-butter-yellow/30 relative transition-colors duration-200 ${
           isDropTarget ? "bg-terracotta/10 ring-1 ring-inset ring-terracotta/35" : ""
         }`}
       >
@@ -509,7 +568,7 @@ export default function HeroSection() {
             whileDrag={{
               scale: 1.05,
               zIndex: 45,
-              boxShadow: "0 20px 44px -12px rgba(28, 27, 46, 0.24)",
+              boxShadow: "0 20px 44px -12px rgba(23, 19, 15, 0.24)",
             }}
             onDragStart={() => {
               didDragRef.current = true;
@@ -553,21 +612,32 @@ export default function HeroSection() {
   };
 
   useEffect(() => {
-    if (
-      prefersReducedMotion ||
-      (typeof window !== "undefined" &&
-        (window as Window & { __sgIntroDone?: boolean }).__sgIntroDone)
-    ) {
+    const win = window as Window & {
+      __sgIntroDone?: boolean;
+      __sgIntroLogoLanded?: boolean;
+    };
+
+    if (prefersReducedMotion || win.__sgIntroDone) {
       setHeroReady(true);
-      return;
+      if (prefersReducedMotion || win.__sgIntroLogoLanded) {
+        setLogoLanded(true);
+      }
     }
 
     const onIntroComplete = () => setHeroReady(true);
+    const onLogoLanded = () => setLogoLanded(true);
+
     window.addEventListener("sg-intro-complete", onIntroComplete, { once: true });
-    const safetyTimer = window.setTimeout(() => setHeroReady(true), 5600);
+    window.addEventListener("sg-intro-logo-landed", onLogoLanded, { once: true });
+
+    const safetyTimer = window.setTimeout(() => {
+      setHeroReady(true);
+      setLogoLanded(true);
+    }, 5600);
 
     return () => {
       window.removeEventListener("sg-intro-complete", onIntroComplete);
+      window.removeEventListener("sg-intro-logo-landed", onLogoLanded);
       window.clearTimeout(safetyTimer);
     };
   }, [prefersReducedMotion]);
@@ -615,26 +685,27 @@ export default function HeroSection() {
       {/* Persistent Architectural Grid Navigation Strip */}
       <div className="h-[60px]" aria-hidden="true" />
       <header className="fixed top-0 left-0 right-0 z-30 px-4 sm:px-8 lg:px-10 pt-3 pb-1 pointer-events-none">
-        <div className="mx-auto max-w-[1380px] flex items-stretch justify-between border border-forest-border bg-forest-ink/95 text-on-forest-ink backdrop-blur-md shadow-[0_16px_36px_-12px_rgba(28,27,46,0.32)] pointer-events-auto">
-          <div className="flex items-center">
-            <a
-              href="#"
-              aria-label="Shvet Ghare — Home"
-              className="inline-flex items-center justify-center px-4 py-2 border-r border-forest-border bg-warm-cream hover:bg-soft-card transition-colors duration-[180ms]"
-            >
-              <img
-                data-navbar-logo
-                src="/logo-sg.webp"
-                alt="Shvet Ghare logo"
-                className={`object-contain mix-blend-multiply select-none transition-opacity duration-300 w-7 h-7 sm:w-8 sm:h-8 ${
-                  heroReady ? "opacity-100" : "opacity-0"
-                }`}
-              />
-            </a>
-            <span className="hidden lg:inline-flex items-center px-4 font-mono text-[10px] tracking-[0.14em] uppercase text-forest-muted">
-              Backend &amp; Distributed Systems
-            </span>
-          </div>
+        <div className="mx-auto max-w-[1380px] border-x border-b border-butter-yellow/25 border-t-2 border-t-butter-yellow bg-forest-ink text-on-forest-ink pointer-events-auto overflow-hidden">
+          <div className="flex items-stretch justify-between">
+            <div className="flex items-center">
+              <a
+                href="#"
+                aria-label="Shvet Ghare — Home"
+                className="inline-flex items-center justify-center px-4 py-2 border-r border-butter-yellow/25 bg-warm-cream hover:bg-soft-card transition-colors duration-[180ms]"
+              >
+                <img
+                  data-navbar-logo
+                  src="/logo-sg.webp"
+                  alt="Shvet Ghare logo"
+                  className={`object-contain mix-blend-multiply select-none w-7 h-7 sm:w-8 sm:h-8 ${
+                    logoLanded ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+              </a>
+              <span className="hidden lg:inline-flex items-center px-4 font-mono text-[10px] tracking-[0.14em] uppercase text-butter-yellow/90">
+                Backend &amp; Distributed Systems
+              </span>
+            </div>
 
           <motion.div
             initial={false}
@@ -704,7 +775,7 @@ export default function HeroSection() {
               onClick={() => setDesktopMenuOpen((prev) => !prev)}
               aria-label={desktopMenuOpen ? "Hide extra navigation links" : "Show more navigation links"}
               aria-expanded={desktopMenuOpen}
-              className="inline-flex items-center justify-center w-11 border-l border-forest-border bg-forest-surface text-on-forest-ink hover:bg-forest-ink hover:text-butter-yellow transition-colors duration-[180ms] cursor-pointer"
+              className="inline-flex items-center justify-center w-11 border-l border-forest-border bg-forest-ink text-on-forest-ink hover:text-butter-yellow transition-colors duration-[180ms] cursor-pointer"
             >
               <AnimatePresence mode="wait" initial={false}>
                 {desktopMenuOpen ? (
@@ -734,16 +805,18 @@ export default function HeroSection() {
             </button>
           </motion.div>
 
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(true)}
-            aria-label="Open navigation menu"
-            aria-expanded={mobileMenuOpen}
-            className="md:hidden inline-flex items-center gap-2 px-4 border-l border-forest-border bg-forest-surface text-on-forest-ink hover:text-butter-yellow transition-colors duration-[180ms] cursor-pointer text-xs font-mono uppercase tracking-[0.1em]"
-          >
-            <span>Menu</span>
-            <Menu size={15} aria-hidden="true" />
-          </button>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              aria-label="Open navigation menu"
+              aria-expanded={mobileMenuOpen}
+              className="md:hidden inline-flex items-center gap-2 px-4 border-l border-butter-yellow/25 bg-forest-ink text-butter-yellow hover:text-on-forest-ink transition-colors duration-[180ms] cursor-pointer text-xs font-mono uppercase tracking-[0.1em]"
+            >
+              <span>Menu</span>
+              <Menu size={15} aria-hidden="true" />
+            </button>
+          </div>
+          <MeanderBorder className="w-full h-[10px] block text-butter-yellow/35" />
         </div>
       </header>
 
@@ -770,7 +843,7 @@ export default function HeroSection() {
               animate={{ x: 0, opacity: 1 }}
               exit={{ x: "100%", opacity: 0.7 }}
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="relative z-10 w-full max-w-[360px] h-full rounded-[14px] bg-forest-ink text-on-forest-ink border border-forest-border shadow-[0_28px_64px_-16px_rgba(28,27,46,0.55)] flex flex-col justify-between overflow-hidden"
+              className="relative z-10 w-full max-w-[360px] h-full rounded-[14px] bg-forest-ink text-on-forest-ink border border-forest-border shadow-[0_28px_64px_-16px_rgba(23,19,15,0.55)] flex flex-col justify-between overflow-hidden"
             >
               {/* Top Architectural Header */}
               <div className="flex items-stretch justify-between border-b border-forest-border shrink-0">
@@ -896,17 +969,26 @@ export default function HeroSection() {
 
       {/* Hero: 8x4 Interactive Architectural Grid */}
       <section className="relative px-4 sm:px-8 lg:px-10 pt-6 sm:pt-8 pb-10 sm:pb-14 bg-warm-cream overflow-hidden">
+        {/* Faint marble veining texture behind hero */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.35]"
+          style={{
+            backgroundImage:
+              "radial-gradient(ellipse 80% 50% at 20% 25%, rgba(184,148,79,0.08) 0%, transparent 65%), radial-gradient(ellipse 65% 45% at 82% 70%, rgba(164,83,47,0.05) 0%, transparent 60%), linear-gradient(125deg, transparent 38%, rgba(23,19,15,0.025) 40%, transparent 42%, transparent 68%, rgba(184,148,79,0.03) 70%, transparent 72%)",
+          }}
+        />
         {/* Desktop (lg+): 8x4 Interactive Draggable Architectural Grid */}
         <LayoutGroup id="hero-desktop-grid">
           <motion.div
             initial={false}
             animate={
               heroReady
-                ? { borderColor: "rgba(228, 226, 235, 1)" }
-                : { borderColor: "rgba(228, 226, 235, 0)" }
+                ? { borderColor: "rgba(184, 148, 79, 0.30)" }
+                : { borderColor: "rgba(184, 148, 79, 0)" }
             }
             transition={{ duration: 1.2, delay: 0.75, ease: [0.22, 1, 0.36, 1] }}
-            className="hidden lg:grid max-w-[1380px] mx-auto grid-cols-8 border-t border-l"
+            className="relative z-10 hidden lg:grid max-w-[1380px] mx-auto grid-cols-8 border-t border-l"
           >
             {/* ROW 1 (Slots 0..7) */}
             {[0, 1, 2, 3, 4, 5, 6, 7].map((idx) =>
@@ -920,20 +1002,27 @@ export default function HeroSection() {
               initial={false}
               animate={
                 heroReady
-                  ? { borderColor: "rgba(228, 226, 235, 1)" }
-                  : { borderColor: "rgba(228, 226, 235, 0)" }
+                  ? { borderColor: "rgba(184, 148, 79, 0.30)" }
+                  : { borderColor: "rgba(184, 148, 79, 0)" }
               }
               transition={{ duration: 1.1, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="col-span-6 h-[196px] xl:h-[216px] border-r border-b flex items-center justify-center overflow-hidden px-4"
+              className="col-span-6 h-[196px] xl:h-[216px] border-r border-b flex flex-col items-center justify-center gap-1 overflow-hidden px-4"
             >
+              <motion.div
+                initial={false}
+                animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
+                transition={{ duration: 1.0, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <HeroLaurel />
+              </motion.div>
               <motion.h1
                 initial={false}
                 animate={heroReady ? { y: "0%", opacity: 1 } : { y: "110%", opacity: 0 }}
                 transition={{ duration: 1.35, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-                className="w-full text-center font-display text-[clamp(96px,10.5vw,164px)] leading-[0.88] tracking-[-0.035em] text-warm-charcoal font-normal whitespace-nowrap select-none"
+                className="w-full text-center font-display text-[clamp(92px,10vw,156px)] leading-[0.88] tracking-[-0.035em] text-warm-charcoal font-normal whitespace-nowrap select-none"
               >
                 Sh<em className="font-editorial italic text-terracotta font-normal">vet</em>{" "}
-                Gh<em className="font-editorial italic font-normal">are</em>
+                Gh<em className="font-editorial italic text-terracotta font-normal">are</em>
               </motion.h1>
             </motion.div>
 
@@ -948,7 +1037,7 @@ export default function HeroSection() {
               initial={false}
               animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
               transition={{ duration: 1.1, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="col-span-2 h-[146px] border-r border-b border-warm-border px-5 py-3 flex items-center bg-soft-card/65"
+              className="col-span-2 h-[146px] border-r border-b border-butter-yellow/30 px-5 py-3 flex items-center bg-soft-card/65"
             >
               <p className="font-handwriting text-[20px] xl:text-[22px] leading-[1.22] text-warm-charcoal">
                 Backend &amp; distributed systems engineer building fault-tolerant backends with Java 21, Spring Boot, Kafka, Redis &amp; k3s.
@@ -969,13 +1058,13 @@ export default function HeroSection() {
           initial={false}
           animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:hidden max-w-[760px] mx-auto border-t border-l border-warm-border bg-warm-cream"
+          className="relative z-10 lg:hidden max-w-[760px] mx-auto border-t border-l border-butter-yellow/30 bg-warm-cream/90"
         >
           <div className="grid grid-cols-4">
-            <div className="h-14 border-r border-b border-warm-border flex items-center justify-center font-mono text-[10px] tracking-[0.14em] uppercase text-muted-taupe col-span-2">
+            <div className="h-14 border-r border-b border-butter-yellow/30 flex items-center justify-center font-mono text-[10px] tracking-[0.14em] uppercase text-muted-taupe col-span-2">
               Mumbai · India
             </div>
-            <div className="h-14 border-r border-b border-warm-border flex items-center justify-center font-mono text-xs text-muted-taupe">
+            <div className="h-14 border-r border-b border-butter-yellow/30 flex items-center justify-center font-mono text-xs text-muted-taupe">
               2026
             </div>
             <motion.button
@@ -984,7 +1073,7 @@ export default function HeroSection() {
               aria-label="Open Resume"
               whileHover={prefersReducedMotion ? undefined : "hover"}
               whileTap={prefersReducedMotion ? undefined : "tap"}
-              className="h-14 border-r border-b border-warm-border flex items-center justify-center gap-1.5 text-warm-charcoal hover:bg-soft-card/85 transition-colors cursor-pointer"
+              className="group h-14 border-r border-b border-butter-yellow/30 flex items-center justify-center gap-1.5 text-warm-charcoal hover:text-terracotta hover:bg-soft-card/85 transition-colors cursor-pointer"
             >
               <motion.div
                 variants={{
@@ -993,26 +1082,22 @@ export default function HeroSection() {
                 }}
                 transition={{ type: "spring", stiffness: 260, damping: 18 }}
               >
-                <img
-                  src="/icons/resume.png"
-                  alt=""
-                  aria-hidden="true"
-                  className="w-5 h-5 object-contain mix-blend-multiply select-none"
-                />
+                <HeroSocialIcon kind="resume" className="w-5 h-5" />
               </motion.div>
               <span className="font-mono text-[9px] tracking-[0.14em] uppercase">
                 Resume
               </span>
             </motion.button>
 
-            <div className="col-span-4 border-r border-b border-warm-border px-4 sm:px-6 py-8 sm:py-10 text-center overflow-hidden">
+            <div className="col-span-4 border-r border-b border-butter-yellow/30 px-4 sm:px-6 py-8 sm:py-10 flex flex-col items-center gap-1.5 text-center overflow-hidden">
+              <HeroLaurel />
               <h1 className="w-full text-center font-display text-[clamp(48px,13vw,96px)] leading-[0.92] tracking-[-0.03em] text-warm-charcoal font-normal">
                 Sh<em className="font-editorial italic text-terracotta font-normal">vet</em>{" "}
-                Gh<em className="font-editorial italic font-normal">are</em>
+                Gh<em className="font-editorial italic text-terracotta font-normal">are</em>
               </h1>
             </div>
 
-            <div className="col-span-4 border-r border-b border-warm-border p-5 sm:p-6 bg-soft-card/65 flex flex-col gap-4">
+            <div className="col-span-4 border-r border-b border-butter-yellow/30 p-5 sm:p-6 bg-soft-card/65 flex flex-col gap-4">
               <p className="font-handwriting text-[21px] sm:text-[23px] leading-[1.28] text-warm-charcoal">
                 Backend &amp; distributed systems engineer building fault-tolerant backends with Java 21, Spring Boot, Apache Kafka, Redis, and Kubernetes.
               </p>
@@ -1034,7 +1119,7 @@ export default function HeroSection() {
               aria-label="GitHub profile"
               whileHover={prefersReducedMotion ? undefined : "hover"}
               whileTap={prefersReducedMotion ? undefined : "tap"}
-              className="group h-16 border-r border-b border-warm-border flex items-center justify-center text-warm-charcoal hover:bg-soft-card/85 transition-colors"
+              className="group h-16 border-r border-b border-butter-yellow/30 flex items-center justify-center text-warm-charcoal hover:text-terracotta hover:bg-soft-card/85 transition-colors"
             >
               <motion.div
                 variants={{
@@ -1043,12 +1128,7 @@ export default function HeroSection() {
                 }}
                 transition={{ type: "spring", stiffness: 260, damping: 18 }}
               >
-                <img
-                  src="/icons/github.jpg"
-                  alt=""
-                  aria-hidden="true"
-                  className="w-8 h-8 object-contain mix-blend-multiply select-none"
-                />
+                <HeroSocialIcon kind="github" className="w-7 h-7" />
               </motion.div>
             </motion.a>
             <motion.a
@@ -1058,7 +1138,7 @@ export default function HeroSection() {
               aria-label="LinkedIn profile"
               whileHover={prefersReducedMotion ? undefined : "hover"}
               whileTap={prefersReducedMotion ? undefined : "tap"}
-              className="group h-16 border-r border-b border-warm-border flex items-center justify-center text-warm-charcoal hover:bg-soft-card/85 transition-colors"
+              className="group h-16 border-r border-b border-butter-yellow/30 flex items-center justify-center text-warm-charcoal hover:text-terracotta hover:bg-soft-card/85 transition-colors"
             >
               <motion.div
                 variants={{
@@ -1067,12 +1147,7 @@ export default function HeroSection() {
                 }}
                 transition={{ type: "spring", stiffness: 260, damping: 18 }}
               >
-                <img
-                  src="/icons/linkedin.png"
-                  alt=""
-                  aria-hidden="true"
-                  className="w-8 h-8 object-contain mix-blend-multiply select-none"
-                />
+                <HeroSocialIcon kind="linkedin" className="w-7 h-7" />
               </motion.div>
             </motion.a>
             <motion.a
@@ -1080,7 +1155,7 @@ export default function HeroSection() {
               aria-label="Contact"
               whileHover={prefersReducedMotion ? undefined : "hover"}
               whileTap={prefersReducedMotion ? undefined : "tap"}
-              className="group h-16 border-r border-b border-warm-border flex items-center justify-center text-warm-charcoal hover:bg-soft-card/85 transition-colors"
+              className="group h-16 border-r border-b border-butter-yellow/30 flex items-center justify-center text-warm-charcoal hover:text-terracotta hover:bg-soft-card/85 transition-colors"
             >
               <motion.div
                 variants={{
@@ -1089,12 +1164,7 @@ export default function HeroSection() {
                 }}
                 transition={{ type: "spring", stiffness: 260, damping: 18 }}
               >
-                <img
-                  src="/icons/gmail.png"
-                  alt=""
-                  aria-hidden="true"
-                  className="w-8 h-8 object-contain mix-blend-multiply select-none"
-                />
+                <HeroSocialIcon kind="gmail" className="w-7 h-7" />
               </motion.div>
             </motion.a>
             <motion.a
@@ -1102,7 +1172,7 @@ export default function HeroSection() {
               aria-label="Jump to spreads"
               whileHover={prefersReducedMotion ? undefined : "hover"}
               whileTap={prefersReducedMotion ? undefined : "tap"}
-              className="group h-16 border-r border-b border-warm-border flex items-center justify-center text-warm-charcoal hover:bg-butter-yellow transition-colors"
+              className="group h-16 border-r border-b border-butter-yellow/30 flex items-center justify-center text-warm-charcoal hover:bg-butter-yellow transition-colors"
             >
               <motion.div
                 variants={{

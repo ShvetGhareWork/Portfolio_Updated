@@ -1,52 +1,190 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import {
+  AnimatePresence,
+  animate,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+} from "framer-motion";
 
-const CURTAIN_EASE: [number, number, number, number] = [0.25, 0.1, 0.25, 1];
+const CURTAIN_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const DOCK_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const SWEEP_EASE: [number, number, number, number] = [0.37, 0, 0.25, 1];
+
+const STORAGE_KEY = "sg-intro-last-set";
 
 let hasPlayedThisLoad = false;
 
 declare global {
   interface Window {
     __sgIntroDone?: boolean;
+    __sgIntroLogoLanded?: boolean;
   }
 }
 
-type PlatePhase = "hidden" | "in" | "out";
+interface IntroImageMeta {
+  id: string;
+  src: string;
+  alt: string;
+  caption: string;
+  desktopPosition: string;
+  mobilePosition: string;
+}
 
-const plates = [
+const LEFT_GROUP: IntroImageMeta[] = [
   {
-    src: "/intro/greek-1.jpg",
-    alt: "Celestial starry blindfolded marble bust illustration",
-    // BIG top-left plate
-    className:
-      "top-5 left-4 w-[76vw] h-[43vw] sm:top-8 sm:left-8 sm:w-[440px] sm:h-[248px] lg:top-10 lg:left-12 lg:w-[540px] lg:h-[304px]",
-    inAt: 120,
-    outAt: 2050,
+    id: "oedipus",
+    src: "/intro/oedipus.webp",
+    alt: "Oedipus and the Sphinx",
+    caption: "Oedipus",
+    desktopPosition: "52% 28%",
+    mobilePosition: "50% 24%",
   },
   {
-    src: "/intro/greek-2.jpg",
-    alt: "Classical marble bust with Veni Vidi Vici",
-    // SMALL upper-right plate
-    className:
-      "top-[36%] right-4 w-[44vw] h-[25vw] sm:top-12 sm:right-10 sm:w-[220px] sm:h-[124px] lg:top-14 lg:right-16 lg:w-[260px] lg:h-[146px]",
-    inAt: 900,
-    outAt: 2750,
+    id: "orpheus",
+    src: "/intro/orpheus.webp",
+    alt: "Orpheus",
+    caption: "Orpheus",
+    desktopPosition: "42% 28%",
+    mobilePosition: "44% 22%",
   },
   {
-    src: "/intro/greek-3.jpg",
-    alt: "Classical maritime storm with ships and lightning",
-    // BIG lower-right plate
-    className:
-      "bottom-16 left-4 w-[72vw] h-[40vw] sm:bottom-10 sm:right-10 sm:left-auto sm:w-[430px] sm:h-[242px] lg:bottom-10 lg:right-12 lg:w-[510px] lg:h-[286px]",
-    inAt: 1750,
-    outAt: 3550,
+    id: "electra",
+    src: "/intro/electra.webp",
+    alt: "Electra at the Tomb of Agamemnon",
+    caption: "Electra",
+    desktopPosition: "48% 12%",
+    mobilePosition: "48% 14%",
+  },
+  {
+    id: "achilles",
+    src: "/intro/achilles.webp",
+    alt: "The Rage of Achilles",
+    caption: "Achilles",
+    desktopPosition: "58% 45%",
+    mobilePosition: "54% 52%",
+  },
+  {
+    id: "hector",
+    src: "/intro/angelica.webp",
+    alt: "Hector Taking Leave of Andromache",
+    caption: "Hector",
+    desktopPosition: "50% 30%",
+    mobilePosition: "50% 30%",
   },
 ];
 
-const PRELOAD_SRCS = [...plates.map((p) => p.src), "/logo-sg.webp"];
+const MIDDLE_GROUP: IntroImageMeta[] = [
+  {
+    id: "circe",
+    src: "/intro/circe.webp",
+    alt: "Circe Invidiosa",
+    caption: "Circe",
+    desktopPosition: "48% 18%",
+    mobilePosition: "48% 16%",
+  },
+  {
+    id: "pandora",
+    src: "/intro/pandora.webp",
+    alt: "Pandora",
+    caption: "Pandora",
+    desktopPosition: "45% 30%",
+    mobilePosition: "45% 24%",
+  },
+  {
+    id: "circe-cup",
+    src: "/intro/circe-cup.webp",
+    alt: "Circe Offering the Cup to Ulysses",
+    caption: "Circe",
+    desktopPosition: "50% 24%",
+    mobilePosition: "50% 20%",
+  },
+  {
+    id: "perseus",
+    src: "/intro/balefulhead.webp",
+    alt: "Perseus and the Baleful Head",
+    caption: "Perseus",
+    desktopPosition: "50% 24%",
+    mobilePosition: "50% 22%",
+  },
+];
+
+const RIGHT_GROUP: IntroImageMeta[] = [
+  {
+    id: "persephone",
+    src: "/intro/persephone.webp",
+    alt: "Proserpine",
+    caption: "Persephone",
+    desktopPosition: "46% 14%",
+    mobilePosition: "46% 14%",
+  },
+  {
+    id: "return-of-persephone",
+    src: "/intro/return-of-persephone.webp",
+    alt: "The Return of Persephone",
+    caption: "The Return",
+    desktopPosition: "52% 22%",
+    mobilePosition: "52% 20%",
+  },
+  {
+    id: "medea",
+    src: "/intro/medea.webp",
+    alt: "Medea",
+    caption: "Medea",
+    desktopPosition: "44% 24%",
+    mobilePosition: "44% 20%",
+  },
+  {
+    id: "jason",
+    src: "/intro/jason.webp",
+    alt: "Jason and Medea",
+    caption: "Jason",
+    desktopPosition: "52% 18%",
+    mobilePosition: "52% 18%",
+  },
+];
+
+function pickDifferent(group: IntroImageMeta[], lastId?: string): IntroImageMeta {
+  const candidates = lastId ? group.filter((item) => item.id !== lastId) : group;
+  const pool = candidates.length > 0 ? candidates : group;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function selectIntroColumns(): [IntroImageMeta, IntroImageMeta, IntroImageMeta] {
+  let lastIds: string[] | null = null;
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length === 3) {
+        lastIds = parsed.map(String);
+      }
+    }
+  } catch {
+    // Storage unavailable; fall back to default selection
+  }
+
+  const chosen: [IntroImageMeta, IntroImageMeta, IntroImageMeta] = lastIds
+    ? [
+        pickDifferent(LEFT_GROUP, lastIds[0]),
+        pickDifferent(MIDDLE_GROUP, lastIds[1]),
+        pickDifferent(RIGHT_GROUP, lastIds[2]),
+      ]
+    : [LEFT_GROUP[0], MIDDLE_GROUP[0], RIGHT_GROUP[0]];
+
+  try {
+    window.localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(chosen.map((c) => c.id))
+    );
+  } catch {
+    // Ignore storage write errors
+  }
+
+  return chosen;
+}
 
 function preloadAsset(src: string): Promise<void> {
   return new Promise((resolve) => {
@@ -68,47 +206,140 @@ function fireIntroComplete() {
   window.dispatchEvent(new Event("sg-intro-complete"));
 }
 
+function fireIntroLogoLanded() {
+  window.__sgIntroLogoLanded = true;
+  window.dispatchEvent(new Event("sg-intro-logo-landed"));
+}
+
+function releaseScrollLock() {
+  document.body.style.overflow = "";
+  window.__lenis?.start();
+}
+
+function scrollToTopImmediate() {
+  window.scrollTo(0, 0);
+  window.__lenis?.scrollTo(0, { immediate: true });
+}
+
+function markSessionPlayed() {
+  hasPlayedThisLoad = true;
+}
+
+function hasSessionPlayed(): boolean {
+  return hasPlayedThisLoad;
+}
+
 export default function IntroPreloader() {
   const prefersReducedMotion = useReducedMotion();
-  const [visible, setVisible] = useState(() => !hasPlayedThisLoad);
+  const [visible, setVisible] = useState(true);
   const [assetsLoaded, setAssetsLoaded] = useState(false);
   const [loadPct, setLoadPct] = useState(0);
-  const [platePhases, setPlatePhases] = useState<PlatePhase[]>([
-    "hidden",
-    "hidden",
-    "hidden",
-  ]);
-  const [bgColor, setBgColor] = useState("#F8F7F4");
   const [loaderGreeting, setLoaderGreeting] = useState<"wait" | "hi">("wait");
+  const [selectedCols, setSelectedCols] = useState<
+    [IntroImageMeta, IntroImageMeta, IntroImageMeta] | null
+  >(null);
+
+  const [colRevealed, setColRevealed] = useState<[boolean, boolean, boolean]>([
+    false,
+    false,
+    false,
+  ]);
+  const [failedCols, setFailedCols] = useState<[boolean, boolean, boolean]>([
+    false,
+    false,
+    false,
+  ]);
+  const [threadVisible, setThreadVisible] = useState(false);
+  const [threadFading, setThreadFading] = useState(false);
+  const [parting, setParting] = useState(false);
   const [docking, setDocking] = useState(false);
-  const [logoPose, setLogoPose] = useState({
-    x: 0,
-    y: 0,
-    scale: 1,
-    rotate: 0,
-  });
+  const [isMobile, setIsMobile] = useState(false);
+
   const logoRef = useRef<HTMLImageElement | null>(null);
+  const colRefs = useRef<(HTMLDivElement | null)[]>([null, null, null]);
+  const colThresholdsRef = useRef<[number, number, number]>([0.25, 0.5, 0.75]);
+  const viewportRef = useRef({ w: 1280, h: 800 });
+  const isMobileRef = useRef(false);
+  const sweepActiveRef = useRef(false);
+
+  // Single shared progress + synchronized S/thread motion values
+  const threadProgress = useMotionValue(0);
+  const threadTipX = useMotionValue(0);
+  const logoX = useMotionValue(0);
+  const logoY = useMotionValue(0);
+  const logoScale = useMotionValue(1);
+
+  const measureLayout = useCallback(() => {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const mobile = vw < 768;
+    viewportRef.current = { w: vw, h: vh };
+    isMobileRef.current = mobile;
+    setIsMobile(mobile);
+
+    if (mobile) {
+      colThresholdsRef.current = [0.25, 0.5, 0.75];
+    } else {
+      const measured: [number, number, number] = [0.25, 0.5, 0.75];
+      for (let i = 0; i < 3; i++) {
+        const el = colRefs.current[i];
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.width > 0 && vw > 0) {
+            measured[i] = Math.min(
+              0.98,
+              Math.max(0.02, (rect.left + rect.width / 2) / vw)
+            );
+          }
+        }
+      }
+      colThresholdsRef.current = measured;
+    }
+
+    if (sweepActiveRef.current) {
+      const p = threadProgress.get();
+      const tipX = p * vw;
+      threadTipX.set(tipX);
+      logoX.set(tipX - vw / 2);
+
+      const thresholds = colThresholdsRef.current;
+      setColRevealed((prev) => [
+        prev[0] || p >= thresholds[0],
+        prev[1] || p >= thresholds[1],
+        prev[2] || p >= thresholds[2],
+      ]);
+    }
+  }, [logoX, threadProgress, threadTipX]);
 
   const dismiss = useCallback(() => {
-    hasPlayedThisLoad = true;
+    sweepActiveRef.current = false;
+    markSessionPlayed();
+    scrollToTopImmediate();
     fireIntroComplete();
+    fireIntroLogoLanded();
+    releaseScrollLock();
     setVisible(false);
   }, []);
 
-  // Step 1: Preload all intro images + transparent logo before starting plate choreography
+  // Step 1: Check session / reduced motion, lock scroll, pick 3 images, preload during 3s loader
   useEffect(() => {
-    if (prefersReducedMotion || hasPlayedThisLoad) {
-      hasPlayedThisLoad = true;
+    if (prefersReducedMotion || hasSessionPlayed()) {
       fireIntroComplete();
+      fireIntroLogoLanded();
+      releaseScrollLock();
       setVisible(false);
       return;
     }
 
-    hasPlayedThisLoad = true;
     window.__sgIntroDone = false;
+    window.__sgIntroLogoLanded = false;
+    scrollToTopImmediate();
     window.__lenis?.stop();
-    const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+
+    const chosen = selectIntroColumns();
+    setSelectedCols(chosen);
+    const preloadSrcs = [...chosen.map((c) => c.src), "/logo-sg.webp"];
 
     let cancelled = false;
     let assetsReady = false;
@@ -120,7 +351,6 @@ export default function IntroPreloader() {
       }
     };
 
-    // Smoothly count 0 -> 100% across ~2.2s while waiting for both preload & 3s minimum
     const startTime = performance.now();
     let rafId = 0;
     const tickPct = (now: number) => {
@@ -144,7 +374,7 @@ export default function IntroPreloader() {
       tryFinishLoader();
     }, 3000);
 
-    Promise.all(PRELOAD_SRCS.map((src) => preloadAsset(src))).then(() => {
+    Promise.all(preloadSrcs.map((src) => preloadAsset(src))).then(() => {
       assetsReady = true;
       tryFinishLoader();
     });
@@ -154,162 +384,186 @@ export default function IntroPreloader() {
       window.cancelAnimationFrame(rafId);
       window.clearTimeout(hiTimer);
       window.clearTimeout(minTimer);
-      document.body.style.overflow = originalOverflow;
-      window.__lenis?.start();
+      releaseScrollLock();
     };
   }, [prefersReducedMotion]);
 
-  // Step 2: Run plate reveal, faint exquisite bg tints, and transparent logo journey
+  // Step 2: Keep column center thresholds updated on resize
+  useEffect(() => {
+    if (!assetsLoaded || !visible) return;
+    measureLayout();
+    const rafId = window.requestAnimationFrame(measureLayout);
+    window.addEventListener("resize", measureLayout);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", measureLayout);
+    };
+  }, [assetsLoaded, visible, measureLayout]);
+
+  // Step 3: Ariadne's golden thread choreography (~3.5s total after loader)
   useEffect(() => {
     if (!assetsLoaded || !visible) return;
 
     const timers: number[] = [];
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
+    const controls: Array<{ stop: () => void }> = [];
 
-    plates.forEach((plate, idx) => {
-      timers.push(
-        window.setTimeout(() => {
-          setPlatePhases((prev) => {
-            const next = [...prev];
-            next[idx] = "in";
-            return next;
-          });
-        }, plate.inAt)
-      );
-
-      timers.push(
-        window.setTimeout(() => {
-          setPlatePhases((prev) => {
-            const next = [...prev];
-            next[idx] = "out";
-            return next;
-          });
-        }, plate.outAt)
-      );
+    measureLayout();
+    const unsubscribeProgress = threadProgress.on("change", (p) => {
+      const vw = viewportRef.current.w;
+      const tipX = p * vw;
+      threadTipX.set(tipX);
+      if (sweepActiveRef.current) {
+        logoX.set(tipX - vw / 2);
+      }
+      const thresholds = colThresholdsRef.current;
+      setColRevealed((prev) => {
+        const next0 = prev[0] || p >= thresholds[0];
+        const next1 = prev[1] || p >= thresholds[1];
+        const next2 = prev[2] || p >= thresholds[2];
+        if (next0 === prev[0] && next1 === prev[1] && next2 === prev[2]) {
+          return prev;
+        }
+        return [next0, next1, next2];
+      });
     });
 
-    // Faint, exquisite light-theme background tints synced to each Greek plate
-    timers.push(window.setTimeout(() => setBgColor("#EEF0F8"), 150)); // Celestial lavender-ivory (greek-1)
-    timers.push(window.setTimeout(() => setBgColor("#EAECEF"), 950)); // Cool alabaster marble (greek-2)
-    timers.push(window.setTimeout(() => setBgColor("#F4EFE4"), 1800)); // Warm sunlit amber-sand (greek-3)
-    timers.push(window.setTimeout(() => setBgColor("#F8F7F4"), 3700)); // Porcelain home canvas
-
-    // Transparent logo glides gracefully through the 3 images
+    // 0.00s - 0.25s: Loader bar, % and "Hi there" fade out first while single S stays centered.
+    // 0.25s - 0.55s: Same S glides from center to left edge of the screen.
     timers.push(
       window.setTimeout(() => {
-        setLogoPose({
-          x: -Math.min(vw * 0.22, 240),
-          y: -Math.min(vh * 0.16, 120),
-          scale: 1.08,
-          rotate: -8,
-        });
-      }, 220)
+        measureLayout();
+        const leftEdgeX = -viewportRef.current.w / 2;
+        controls.push(
+          animate(logoX, leftEdgeX, { duration: 0.3, ease: DOCK_EASE })
+        );
+      }, 250)
     );
 
+    // 0.55s - 2.35s: Thread & S sweep left -> right in lockstep from same threadProgress
     timers.push(
       window.setTimeout(() => {
-        setLogoPose({
-          x: Math.min(vw * 0.24, 280),
-          y: -Math.min(vh * 0.14, 105),
-          scale: 0.94,
-          rotate: 8,
-        });
-      }, 1050)
+        measureLayout();
+        threadProgress.set(0);
+        threadTipX.set(0);
+        sweepActiveRef.current = true;
+        setThreadVisible(true);
+        controls.push(
+          animate(threadProgress, 1, { duration: 1.8, ease: SWEEP_EASE })
+        );
+      }, 550)
     );
 
+    // 2.35s - 2.55s: Thread fades out completely before parting
     timers.push(
       window.setTimeout(() => {
-        setLogoPose({
-          x: Math.min(vw * 0.16, 190),
-          y: Math.min(vh * 0.16, 120),
-          scale: 1.12,
-          rotate: -4,
-        });
-      }, 1900)
+        sweepActiveRef.current = false;
+        setThreadFading(true);
+      }, 2350)
     );
 
-    // Final glide from current waypoint straight to original [data-navbar-logo] spot
+    // 2.55s - 3.40s: Reveal home page underneath, slide columns apart, dock S to navbar logo
     timers.push(
       window.setTimeout(() => {
+        scrollToTopImmediate();
+        fireIntroComplete();
+        setThreadVisible(false);
+        setParting(true);
+        setDocking(true);
+
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
         const targetEl = document.querySelector<HTMLElement>("[data-navbar-logo]");
-        const baseSize = logoRef.current?.offsetWidth || 56;
+        const baseSize = logoRef.current?.offsetWidth || 48;
+
+        let dx = -vw / 2 + 48;
+        let dy = -vh / 2 + 34;
+        let targetScale = 0.68;
+
         if (targetEl) {
           const tRect = targetEl.getBoundingClientRect();
-          const dx = tRect.left + tRect.width / 2 - vw / 2;
-          const dy = tRect.top + tRect.height / 2 - vh / 2;
-          const scale = tRect.width / Math.max(1, baseSize);
-          setLogoPose({ x: dx, y: dy, scale, rotate: 0 });
-        } else {
-          setLogoPose({
-            x: -vw / 2 + 48,
-            y: -vh / 2 + 34,
-            scale: 0.65,
-            rotate: 0,
-          });
+          dx = tRect.left + tRect.width / 2 - vw / 2;
+          dy = tRect.top + tRect.height / 2 - vh / 2;
+          targetScale = tRect.width / Math.max(1, baseSize);
         }
-        setDocking(true);
-      }, 3750)
+
+        controls.push(animate(logoX, dx, { duration: 0.85, ease: DOCK_EASE }));
+        controls.push(animate(logoY, dy, { duration: 0.85, ease: DOCK_EASE }));
+        controls.push(
+          animate(logoScale, targetScale, { duration: 0.85, ease: DOCK_EASE })
+        );
+      }, 2550)
     );
 
+    // 3.45s: All slides finished & S has landed -> show navbar logo immediately, mark played
     timers.push(
       window.setTimeout(() => {
-        fireIntroComplete();
-      }, 4800)
+        scrollToTopImmediate();
+        fireIntroLogoLanded();
+        markSessionPlayed();
+      }, 3450)
     );
 
+    // 3.50s: Unmount overlay cleanly with zero blank frame
     timers.push(
       window.setTimeout(() => {
+        releaseScrollLock();
         setVisible(false);
-      }, 4950)
+      }, 3500)
     );
 
     return () => {
+      unsubscribeProgress();
       timers.forEach((id) => window.clearTimeout(id));
+      controls.forEach((c) => c.stop());
     };
-  }, [assetsLoaded, visible]);
+  }, [
+    assetsLoaded,
+    visible,
+    measureLayout,
+    threadProgress,
+    threadTipX,
+    logoX,
+    logoY,
+    logoScale,
+  ]);
 
   return (
-    <AnimatePresence
-      onExitComplete={() => {
-        document.body.style.overflow = "";
-        window.__lenis?.start();
-      }}
-    >
+    <AnimatePresence onExitComplete={releaseScrollLock}>
       {visible && (
         <motion.div
           role="dialog"
           aria-label="Portfolio introduction"
-          initial={{ backgroundColor: "#F8F7F4", opacity: 1 }}
-          animate={{ backgroundColor: bgColor, opacity: 1 }}
+          initial={{ opacity: 1 }}
+          animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{
-            backgroundColor: { duration: 1.25, ease: "easeInOut" },
-            opacity: { duration: 0.75, ease: DOCK_EASE },
-          }}
-          className="fixed inset-0 z-[9999] overflow-hidden select-none bg-[#F8F7F4]"
+          transition={{ duration: 0 }}
+          className="fixed inset-0 z-[9999] overflow-hidden select-none flex items-center justify-center"
         >
-          {/* Minimal Light Preloader (shown until all plates are decoded) */}
+          {/* Backdrop — fades out when columns part so home page reveals underneath with no blank frame */}
+          <motion.div
+            aria-hidden="true"
+            initial={{ opacity: 1 }}
+            animate={{ opacity: parting ? 0 : 1 }}
+            transition={{ duration: 0.35, ease: "easeOut" }}
+            className="absolute inset-0 z-0 bg-[#F4F0E8]"
+          />
+
+          {/* Loader Bar, Percentage & Greeting (positioned below the single centered S) */}
           <AnimatePresence>
             {!assetsLoaded && (
               <motion.div
-                key="loader"
+                key="loader-ui"
                 initial={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.3 }}
-                className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-3.5 px-6"
+                transition={{ duration: 0.22, ease: "easeOut" }}
+                className="fixed left-1/2 top-1/2 -translate-x-1/2 pt-11 z-20 flex flex-col items-center gap-3 px-6 pointer-events-none"
               >
-                <img
-                  src="/logo-sg.webp"
-                  alt=""
-                  className="w-12 h-12 object-contain mix-blend-multiply opacity-85"
-                />
                 <div className="w-40 h-[2px] bg-warm-charcoal/12 overflow-hidden">
                   <motion.div
                     initial={{ width: "0%" }}
                     animate={{ width: `${loadPct}%` }}
                     transition={{ duration: 0.25, ease: "easeOut" }}
-                    className="h-full bg-terracotta"
+                    className="h-full bg-[#B8944F]"
                   />
                 </div>
                 <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-warm-charcoal/55 tabular-nums">
@@ -324,7 +578,7 @@ export default function IntroPreloader() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -6 }}
                         transition={{ duration: 0.25 }}
-                        className="font-mono text-[11px] tracking-[0.22em] uppercase text-warm-charcoal/55"
+                        className="font-mono text-[11px] tracking-[0.22em] uppercase text-warm-charcoal/55 whitespace-nowrap"
                       >
                         Wait on hold
                       </motion.span>
@@ -335,7 +589,7 @@ export default function IntroPreloader() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -8 }}
                         transition={{ duration: 0.3, ease: DOCK_EASE }}
-                        className="font-display italic text-2xl text-terracotta"
+                        className="font-display italic text-2xl text-terracotta whitespace-nowrap"
                       >
                         Hi there
                       </motion.span>
@@ -346,69 +600,138 @@ export default function IntroPreloader() {
             )}
           </AnimatePresence>
 
-          {/* Alternating Big / Small / Big Sharp-Edged Greek Mythology Plates */}
-          {assetsLoaded &&
-            plates.map((plate, idx) => {
-              const p = platePhases[idx];
-              const clip =
-                p === "hidden"
-                  ? "inset(0 100% 0 0)"
-                  : p === "in"
-                  ? "inset(0 0% 0 0)"
-                  : "inset(0 0 0 100%)";
-
-              return (
-                <motion.div
-                  key={plate.src}
-                  initial={{ clipPath: "inset(0 100% 0 0)" }}
-                  animate={{ clipPath: clip }}
-                  transition={{
-                    duration: p === "out" ? 0.9 : 0.95,
-                    ease: CURTAIN_EASE,
-                  }}
-                  className={`absolute rounded-none overflow-hidden border border-warm-charcoal/12 bg-[#FFFFFF] shadow-[0_20px_48px_-18px_rgba(28,27,46,0.18)] pointer-events-none ${plate.className}`}
-                >
-                  <img
-                    src={plate.src}
-                    alt={plate.alt}
-                    className="w-full h-full object-cover"
-                  />
-                </motion.div>
-              );
-            })}
-
-          {/* Transparent SG Logo Moving Through the Images -> Original Navbar Spot */}
-          {assetsLoaded && (
-            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-30 pointer-events-none">
-              <motion.img
-                ref={logoRef}
-                src="/logo-sg.webp"
-                alt=""
-                initial={{ opacity: 0, scale: 0.88, x: 0, y: 0, rotate: 0 }}
-                animate={{
-                  opacity: 1,
-                  x: logoPose.x,
-                  y: logoPose.y,
-                  scale: logoPose.scale,
-                  rotate: logoPose.rotate,
-                }}
-                transition={{
-                  duration: docking ? 1.05 : 1.15,
-                  ease: DOCK_EASE,
-                }}
-                className="w-14 h-14 sm:w-16 sm:h-16 object-contain mix-blend-multiply drop-shadow-[0_10px_22px_rgba(28,27,46,0.18)]"
+          {/* Ariadne's Golden SVG Thread — BEHIND the images (z-[5]), visible only in margins & gaps */}
+          {assetsLoaded && threadVisible && (
+            <motion.svg
+              aria-hidden="true"
+              initial={{ opacity: 1 }}
+              animate={{ opacity: threadFading ? 0 : 1 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              className="pointer-events-none fixed left-0 top-1/2 -translate-y-1/2 w-screen h-2 z-[5] overflow-visible"
+            >
+              <motion.line
+                x1={0}
+                y1={4}
+                x2={threadTipX}
+                y2={4}
+                stroke="#B8944F"
+                strokeWidth="1.75"
+                strokeLinecap="round"
               />
+            </motion.svg>
+          )}
+
+          {/* 3 Equal Columns (Desktop: 3:5 aspect ratio, ~75vh) / 3 Stacked Horizontal Bands (Mobile) */}
+          {assetsLoaded && selectedCols && (
+            <div className="relative z-10 w-[88vw] h-[75dvh] md:w-[min(92vw,calc(135vh+2rem))] md:h-[75vh] grid grid-cols-1 grid-rows-3 md:grid-cols-3 md:grid-rows-1 gap-3 sm:gap-4">
+              {selectedCols.map((item, idx) => {
+                const isRevealed = colRevealed[idx];
+                const partAnimate = parting
+                  ? isMobile
+                    ? idx === 1
+                      ? { x: "115vw", y: 0 }
+                      : { x: "-115vw", y: 0 }
+                    : idx === 0
+                    ? { x: "-115vw", y: 0 }
+                    : idx === 1
+                    ? { x: 0, y: "-110vh" }
+                    : { x: "115vw", y: 0 }
+                  : { x: 0, y: 0 };
+
+                return (
+                  <motion.div
+                    key={item.id}
+                    ref={(el) => {
+                      colRefs.current[idx] = el;
+                    }}
+                    initial={{ x: 0, y: 0 }}
+                    animate={partAnimate}
+                    transition={{ duration: 0.85, ease: DOCK_EASE }}
+                    className="w-full h-full flex flex-col gap-1.5 sm:gap-2 overflow-hidden"
+                  >
+                    <motion.div
+                      initial={{ clipPath: "inset(0 0 100% 0)" }}
+                      animate={{
+                        clipPath: isRevealed
+                          ? "inset(0 0 0% 0)"
+                          : "inset(0 0 100% 0)",
+                      }}
+                      transition={{ duration: 0.82, ease: CURTAIN_EASE }}
+                      className="flex-1 min-h-0 w-full overflow-hidden bg-warm-cream"
+                    >
+                      <img
+                        src={item.src}
+                        alt={item.alt}
+                        onError={() => {
+                          setFailedCols((prev) => {
+                            if (prev[idx]) return prev;
+                            const next: [boolean, boolean, boolean] = [...prev];
+                            next[idx] = true;
+                            return next;
+                          });
+                        }}
+                        style={{
+                          objectPosition: isMobile
+                            ? item.mobilePosition
+                            : item.desktopPosition,
+                        }}
+                        className="w-full h-full object-cover"
+                      />
+                    </motion.div>
+                    {!failedCols[idx] && (
+                      <motion.p
+                        initial={{ opacity: 0, y: 4 }}
+                        animate={
+                          isRevealed
+                            ? { opacity: 1, y: 0 }
+                            : { opacity: 0, y: 4 }
+                        }
+                        transition={{
+                          duration: 0.35,
+                          delay: isRevealed ? 0.55 : 0,
+                          ease: DOCK_EASE,
+                        }}
+                        style={{ fontFamily: "var(--font-cinzel)" }}
+                        className="shrink-0 text-[13px] leading-none text-warm-charcoal text-center tracking-[0.14em]"
+                      >
+                        {item.caption}
+                      </motion.p>
+                    )}
+                  </motion.div>
+                );
+              })}
             </div>
           )}
 
+          {/* Single S Logo Element — Loader -> Thread Tip -> Navbar Logo */}
+          <div className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-30 pointer-events-none">
+            <motion.img
+              ref={logoRef}
+              src="/logo-sg.webp"
+              alt=""
+              style={{
+                x: logoX,
+                y: logoY,
+                scale: logoScale,
+              }}
+              className={`w-12 h-12 sm:w-14 sm:h-14 object-contain transition-[filter] duration-300 ${
+                docking || !assetsLoaded
+                  ? "drop-shadow-none mix-blend-multiply"
+                  : "drop-shadow-[0_4px_14px_rgba(217,178,95,0.5)]"
+              }`}
+            />
+          </div>
+
           {/* Skip Button */}
-          <button
-            type="button"
-            onClick={dismiss}
-            className="absolute bottom-5 right-5 sm:bottom-7 sm:right-8 z-40 px-4 py-2 rounded-full border border-warm-border bg-soft-card/90 text-warm-charcoal hover:border-terracotta hover:text-terracotta font-mono text-xs transition-colors duration-[180ms] cursor-pointer"
-          >
-            Skip →
-          </button>
+          {!docking && (
+            <button
+              type="button"
+              onClick={dismiss}
+              className="absolute bottom-5 right-5 sm:bottom-7 sm:right-8 z-40 px-4 py-2 rounded-full border border-warm-border bg-soft-card/90 text-warm-charcoal hover:border-terracotta hover:text-terracotta font-mono text-xs transition-colors duration-[180ms] cursor-pointer"
+            >
+              Skip →
+            </button>
+          )}
         </motion.div>
       )}
     </AnimatePresence>

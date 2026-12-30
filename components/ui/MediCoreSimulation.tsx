@@ -354,7 +354,7 @@ export default function MediCoreSimulation({
         {/* Horizontal Animated Conduit (Desktop/Tablet) */}
         <div
           aria-hidden="true"
-          className="hidden sm:block pointer-events-none absolute left-[12%] right-[12%] top-1/2 -translate-y-1/2 h-[2px] bg-[#0F172A]/8 z-0 overflow-hidden"
+          className="hidden sm:block pointer-events-none absolute left-[12%] right-[12%] top-1/2 -translate-y-1/2 h-[2px] bg-[#17130F]/8 z-0 overflow-hidden"
         >
           <div
             style={{

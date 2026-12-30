@@ -8,6 +8,25 @@ export interface TimelineEntry {
   content: React.ReactNode;
 }
 
+function TimelineLaurelMarker() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className="w-5 h-5 text-[#B8944F]"
+    >
+      <path d="M12 20C7.5 18 5 13.5 5 8" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" />
+      <path d="M12 20C16.5 18 19 13.5 19 8" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" />
+      <path d="M8.5 16.5C6.5 14.5 6.5 12 9 11C9.5 13.5 9.2 15.2 8.5 16.5Z" fill="currentColor" fillOpacity="0.25" stroke="currentColor" strokeWidth="1" />
+      <path d="M15.5 16.5C17.5 14.5 17.5 12 15 11C14.5 13.5 14.8 15.2 15.5 16.5Z" fill="currentColor" fillOpacity="0.25" stroke="currentColor" strokeWidth="1" />
+      <path d="M6.5 11.5C5 9.5 5.5 7 8 6.5C8 9 7.5 10.5 6.5 11.5Z" fill="currentColor" fillOpacity="0.25" stroke="currentColor" strokeWidth="1" />
+      <path d="M17.5 11.5C19 9.5 18.5 7 16 6.5C16 9 16.5 10.5 17.5 11.5Z" fill="currentColor" fillOpacity="0.25" stroke="currentColor" strokeWidth="1" />
+      <circle cx="12" cy="19.5" r="1.2" fill="currentColor" />
+    </svg>
+  );
+}
+
 export const Timeline = ({
   data,
   eyebrow,
@@ -64,7 +83,7 @@ export const Timeline = ({
             )}
           </h2>
         </div>
-        <p className="text-[14px] sm:text-[15px] leading-[22px] text-muted-taupe max-w-md">
+        <p className="text-[14px] sm:text-[15px] leading-[22px] text-warm-charcoal/75 max-w-md">
           {description}
         </p>
       </div>
@@ -76,11 +95,11 @@ export const Timeline = ({
             className="flex justify-start pt-10 md:pt-24 md:gap-10"
           >
             <div className="sticky flex flex-col md:flex-row z-20 items-center top-32 self-start max-w-xs lg:max-w-sm md:w-full">
-              <div className="h-10 absolute left-0 md:left-3 w-10 rounded-full bg-warm-cream border border-warm-border flex items-center justify-center">
-                <div className="h-3.5 w-3.5 rounded-full bg-butter-yellow border border-terracotta" />
+              <div className="h-10 absolute left-0 md:left-3 w-10 rounded-full bg-warm-cream flex items-center justify-center">
+                <TimelineLaurelMarker />
               </div>
               <motion.h3
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+                initial={prefersReducedMotion ? false : { opacity: 0.75, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.25 }}
                 transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
@@ -99,17 +118,17 @@ export const Timeline = ({
           </div>
         ))}
 
-        {/* Vertical Timeline Track & Continuous Scroll-Driven Terracotta Beam */}
+        {/* Vertical 2px Gold Thread Timeline Track */}
         <div
           style={{ height: `${height}px` }}
-          className="absolute left-[19px] md:left-8 top-0 overflow-hidden w-[2px] bg-warm-border/70"
+          className="absolute left-[19px] md:left-[31px] top-0 overflow-hidden w-[2px] bg-[#B8944F]/20"
         >
           <motion.div
             style={{
               height: prefersReducedMotion ? height : heightTransform,
               opacity: prefersReducedMotion ? 1 : opacityTransform,
             }}
-            className="absolute inset-x-0 top-0 w-[2px] bg-gradient-to-b from-butter-yellow via-terracotta to-terracotta rounded-full"
+            className="absolute inset-x-0 top-0 w-[2px] bg-[#B8944F]"
           />
         </div>
       </div>

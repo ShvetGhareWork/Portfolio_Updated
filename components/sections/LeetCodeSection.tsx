@@ -91,7 +91,7 @@ function AnimatedCounter({
     };
   }, [value, duration]);
 
-  return <>{displayValue.toLocaleString()}</>;
+  return <>{displayValue.toLocaleString("en-US")}</>;
 }
 
 /* -------------------------------------------------------------------------- */

@@ -33,18 +33,18 @@ function drawPixelDino(
   legFrame: number,
   dead: boolean
 ) {
-  ctx.fillStyle = "#1C1B2E";
+  ctx.fillStyle = "#17130F";
   // Head & snout
   ctx.fillRect(x + 14, y, 18, 12);
   ctx.fillRect(x + 18, y + 12, 10, 4);
   // Eye
-  ctx.fillStyle = "#F8F7F4";
+  ctx.fillStyle = "#F4F0E8";
   ctx.fillRect(x + 20, y + 3, 3, 3);
   if (dead) {
-    ctx.fillStyle = "#3B3FB6";
+    ctx.fillStyle = "#A4532F";
     ctx.fillRect(x + 19, y + 2, 5, 5);
   }
-  ctx.fillStyle = "#1C1B2E";
+  ctx.fillStyle = "#17130F";
   // Neck & torso
   ctx.fillRect(x + 10, y + 12, 12, 14);
   ctx.fillRect(x + 6, y + 16, 14, 12);
@@ -70,7 +70,7 @@ function drawCactus(
   w: number,
   h: number
 ) {
-  ctx.fillStyle = "#3B3FB6";
+  ctx.fillStyle = "#A4532F";
   const trunkW = Math.max(6, Math.floor(w * 0.36));
   const trunkX = x + Math.floor((w - trunkW) / 2);
   ctx.fillRect(trunkX, y, trunkW, h);
@@ -88,7 +88,7 @@ function drawBird(
   y: number,
   wingUp: boolean
 ) {
-  ctx.fillStyle = "#D9B25F";
+  ctx.fillStyle = "#B8944F";
   ctx.fillRect(x + 6, y + 8, 18, 7);
   ctx.fillRect(x, y + 10, 8, 4);
   if (wingUp) {
@@ -211,7 +211,7 @@ export default function DinoGameModal({ open, onClose }: DinoGameModalProps) {
       ctx.clearRect(0, 0, LOGICAL_W, LOGICAL_H);
 
       // Subtle background grid lines
-      ctx.strokeStyle = "rgba(28, 27, 46, 0.05)";
+      ctx.strokeStyle = "rgba(23, 19, 15, 0.05)";
       ctx.lineWidth = 1;
       for (let gx = 0; gx < LOGICAL_W; gx += 64) {
         ctx.beginPath();
@@ -221,7 +221,7 @@ export default function DinoGameModal({ open, onClose }: DinoGameModalProps) {
       }
 
       // Ground line
-      ctx.strokeStyle = "#1C1B2E";
+      ctx.strokeStyle = "#17130F";
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.moveTo(0, GROUND_Y);
@@ -229,7 +229,7 @@ export default function DinoGameModal({ open, onClose }: DinoGameModalProps) {
       ctx.stroke();
 
       // Pebbles
-      ctx.fillStyle = "rgba(28, 27, 46, 0.25)";
+      ctx.fillStyle = "rgba(23, 19, 15, 0.25)";
       for (const p of pebbles) {
         if (hasStarted && !dead) {
           p.x -= speed;
@@ -368,12 +368,12 @@ export default function DinoGameModal({ open, onClose }: DinoGameModalProps) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 w-full max-w-[700px] rounded-[16px] border border-warm-border bg-soft-card shadow-[0_28px_70px_-18px_rgba(28,27,46,0.35)] overflow-hidden"
+            className="relative z-10 w-full max-w-[700px] rounded-[16px] border border-warm-border bg-soft-card shadow-[0_28px_70px_-18px_rgba(23,19,15,0.35)] overflow-hidden"
           >
             {/* Header */}
             <div className="flex items-center justify-between px-5 py-3.5 border-b border-warm-border bg-warm-cream/65">
               <div className="flex items-center gap-3">
-                <span className="font-mono text-[11px] tracking-[0.16em] uppercase text-terracotta font-medium">
+                <span className="font-mono text-[11px] tracking-[0.16em] uppercase text-warm-charcoal font-medium">
                   Dino Runner
                 </span>
                 <span className="font-mono text-[11px] text-muted-taupe hidden sm:inline">

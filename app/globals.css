@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-display: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   --font-editorial: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-cinzel: var(--font-cinzel), "Cinzel", Georgia, serif;
   --font-body: var(--font-inter), "Inter", system-ui, sans-serif;
   --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), "JetBrains Mono", monospace;
@@ -11,35 +12,39 @@
 }
 
 @theme {
-  --color-warm-cream: #F8F7F4;
-  --color-soft-card: #FFFFFF;
-  --color-warm-charcoal: #1C1B2E;
-  --color-muted-taupe: #75738A;
-  --color-warm-border: #E4E2EB;
+  --color-marble: #F4F0E8;
+  --color-ink: #17130F;
+  --color-gold: #B8944F;
 
-  --color-forest-ink: #1C1B2E;
-  --color-on-forest-ink: #F8F7F4;
-  --color-forest-surface: #25243B;
-  --color-on-forest-surface: #F8F7F4;
-  --color-forest-border: #373554;
-  --color-forest-muted: #B9B7CE;
+  --color-warm-cream: #F4F0E8;
+  --color-soft-card: #FAF7F0;
+  --color-warm-charcoal: #17130F;
+  --color-muted-taupe: #6E655A;
+  --color-warm-border: #DFD8CA;
 
-  --color-terracotta: #3B3FB6;
-  --color-on-terracotta: #FFFFFF;
-  --color-terracotta-hover: #2E3196;
-  --color-terracotta-tint: #ECECFA;
-  --color-on-terracotta-tint: #1E2068;
+  --color-forest-ink: #17130F;
+  --color-on-forest-ink: #F4F0E8;
+  --color-forest-surface: #221C16;
+  --color-on-forest-surface: #F4F0E8;
+  --color-forest-border: #3A3024;
+  --color-forest-muted: #C8B58A;
 
-  --color-butter-yellow: #D9B25F;
-  --color-on-butter-yellow: #1C1B2E;
+  --color-terracotta: #A4532F;
+  --color-on-terracotta: #FAF7F0;
+  --color-terracotta-hover: #8C4222;
+  --color-terracotta-tint: #F4E6DE;
+  --color-on-terracotta-tint: #6B3219;
+
+  --color-butter-yellow: #B8944F;
+  --color-on-butter-yellow: #17130F;
 }
 
 @layer base {
   html,
   body {
     overflow-x: clip;
-    background-color: #F8F7F4;
-    color: #1C1B2E;
+    background-color: #F4F0E8;
+    color: #17130F;
     scrollbar-width: none;
     -ms-overflow-style: none;
   }
@@ -50,8 +55,14 @@
   }
 
   :focus-visible {
-    outline: 2px solid #3B3FB6;
+    outline: 2px solid #A4532F;
     outline-offset: 2px;
+  }
+
+  .font-display,
+  .font-editorial {
+    font-variant-numeric: lining-nums;
+    font-feature-settings: "lnum" 1;
   }
 
   .font-display em,
@@ -93,9 +104,25 @@
   animation: gentle-spin 22s linear infinite;
 }
 
+@keyframes palmette-sway {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+.animate-palmette-sway {
+  transform-origin: 50% 85%;
+  animation: palmette-sway 4.5s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
-  .animate-spin-slow {
+  .animate-spin-slow,
+  .animate-palmette-sway {
     animation: none;
   }
 }

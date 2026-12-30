@@ -75,7 +75,7 @@ export default function ResumePreviewModal({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 14, scale: 0.985 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 w-full max-w-5xl h-[92dvh] sm:h-[90vh] flex flex-col rounded-[14px] bg-warm-cream text-warm-charcoal border border-warm-border shadow-[0_32px_72px_-18px_rgba(28,27,46,0.38)] overflow-hidden"
+            className="relative z-10 w-full max-w-5xl h-[92dvh] sm:h-[90vh] flex flex-col rounded-[14px] bg-warm-cream text-warm-charcoal border border-warm-border shadow-[0_32px_72px_-18px_rgba(23,19,15,0.38)] overflow-hidden"
           >
             {/* Header Bar */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 sm:px-6 py-3.5 bg-soft-card border-b border-warm-border">
@@ -174,7 +174,7 @@ export default function ResumePreviewModal({
                   </div>
 
                   <section className="space-y-3">
-                    <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
+                    <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-warm-charcoal">
                       Experience
                     </h3>
                     <div className="space-y-4">
@@ -210,7 +210,7 @@ export default function ResumePreviewModal({
                   </section>
 
                   <section className="space-y-3 pt-2 border-t border-warm-border">
-                    <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
+                    <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-warm-charcoal">
                       Selected Systems
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs leading-relaxed">
@@ -242,7 +242,7 @@ export default function ResumePreviewModal({
                   </section>
 
                   <section className="space-y-1.5 pt-2 border-t border-warm-border">
-                    <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
+                    <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-warm-charcoal">
                       Education
                     </h3>
                     <div className="flex items-baseline justify-between gap-2">
@@ -270,7 +270,7 @@ export default function ResumePreviewModal({
                     </div>
                   )}
 
-                  <div className="w-full h-full rounded-[10px] border border-warm-border bg-soft-card overflow-hidden shadow-[0_12px_32px_-12px_rgba(28,27,46,0.12)]">
+                  <div className="w-full h-full rounded-[10px] border border-warm-border bg-soft-card overflow-hidden shadow-[0_12px_32px_-12px_rgba(23,19,15,0.12)]">
                     <iframe
                       src="/Shvet_Resume.pdf#toolbar=0&navpanes=0&view=FitH"
                       title="Shvet Ghare Resume"

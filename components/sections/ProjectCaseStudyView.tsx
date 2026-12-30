@@ -305,7 +305,7 @@ function LiveSitePreviewPlate({
                 aria-label={`Open ${title} live site`}
                 className="absolute inset-0 z-10 flex items-end justify-end p-3.5 bg-transparent group-hover:bg-forest-ink/10 transition-colors duration-200"
               >
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-forest-ink text-on-forest-ink group-hover:bg-terracotta font-mono text-[10px] uppercase tracking-[0.12em] shadow-[0_10px_24px_-8px_rgba(28,27,46,0.35)] transition-colors duration-200">
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-forest-ink text-on-forest-ink group-hover:bg-terracotta font-mono text-[10px] uppercase tracking-[0.12em] shadow-[0_10px_24px_-8px_rgba(23,19,15,0.35)] transition-colors duration-200">
                   <span>Open live site</span>
                   <ArrowUpRight size={12} aria-hidden="true" />
                 </span>
@@ -657,7 +657,7 @@ export default function ProjectCaseStudyView({
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.1em] text-terracotta hover:text-terracotta-hover underline underline-offset-4"
+                      className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.1em] text-warm-charcoal hover:text-terracotta-hover underline underline-offset-4"
                     >
                       <span>Live site</span>
                       <ArrowUpRight size={13} aria-hidden="true" />
@@ -763,7 +763,7 @@ export default function ProjectCaseStudyView({
                 onClick={() => {
                   if (onClose) onClose();
                 }}
-                className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-terracotta hover:text-terracotta-hover w-fit underline underline-offset-4"
+                className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-warm-charcoal hover:text-terracotta-hover w-fit underline underline-offset-4"
               >
                 <span>Contact me</span>
                 <ArrowUpRight size={14} aria-hidden="true" />
@@ -805,7 +805,7 @@ export default function ProjectCaseStudyView({
                 <span
                   aria-hidden="true"
                   style={{
-                    WebkitTextStroke: "1.5px #1C1B2E",
+                    WebkitTextStroke: "1.5px #17130F",
                     color: "transparent",
                   }}
                   className="font-display text-[52px] sm:text-[92px] lg:text-[132px] leading-[0.95] tracking-[-1.5px] sm:tracking-[-3px] block"
@@ -864,7 +864,7 @@ export default function ProjectCaseStudyView({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35, ease: CURTAIN_EASE }}
-            className="fixed inset-0 z-[9998] bg-[#F8F7F4] pointer-events-none"
+            className="fixed inset-0 z-[9998] bg-[#F4F0E8] pointer-events-none"
           >
             <motion.span
               initial={{

@@ -7,13 +7,13 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { projects, getProjectSlug } from "@/lib/data";
 import type { Project } from "@/lib/types";
 import ProjectCaseStudyView from "@/components/sections/ProjectCaseStudyView";
-import { MeanderKey } from "@/components/ui/GreekArtifacts";
 
 const CURTAIN_EASE: [number, number, number, number] = [0.25, 0.1, 0.25, 1];
 
 function FeaturedProjectCard({
   project,
   displayTitle,
+  romanNumeral,
   spanClass,
   aspectClass,
   backdropTint,
@@ -24,6 +24,7 @@ function FeaturedProjectCard({
 }: {
   project: Project;
   displayTitle?: string;
+  romanNumeral: string;
   spanClass: string;
   aspectClass: string;
   backdropTint: string;
@@ -65,6 +66,7 @@ function FeaturedProjectCard({
             : { clipPath: "inset(0 0 100% 0)", opacity: 0.6 }
         }
         transition={{ duration, delay, ease: CURTAIN_EASE }}
+        className="p-[3px] border border-butter-yellow/55 bg-warm-cream"
       >
         <button
           type="button"
@@ -75,7 +77,7 @@ function FeaturedProjectCard({
           onBlur={() => handleHoverChange(false)}
           aria-label={`Inspect ${displayTitle || project.title}`}
           style={{ backgroundColor: backdropTint }}
-          className={`group relative w-full ${aspectClass} rounded-[4px] overflow-hidden border border-warm-border text-left cursor-pointer`}
+          className={`group relative w-full ${aspectClass} overflow-hidden border border-butter-yellow/75 text-left cursor-pointer block`}
         >
           {/* Base Cover Layer */}
           {(project.previewVideo || project.image) && (
@@ -130,16 +132,24 @@ function FeaturedProjectCard({
       </motion.div>
 
       <div className="flex flex-col gap-2.5 pt-1">
-        <button
-          ref={titleRef}
-          type="button"
-          onClick={() => onSelect(project, titleRef.current)}
-          className="text-left font-display text-[28px] sm:text-[32px] leading-[34px] text-warm-charcoal hover:text-terracotta transition-colors duration-200 font-normal w-fit cursor-pointer"
-        >
-          {displayTitle || project.title}
-        </button>
-        <div className="w-full h-px bg-warm-border" />
-        <p className="font-mono text-[11px] tracking-[0.14em] uppercase text-muted-taupe">
+        <div className="flex items-baseline gap-2.5">
+          <span
+            style={{ fontFamily: "var(--font-cinzel)" }}
+            className="text-xs sm:text-sm tracking-[0.14em] text-warm-charcoal/75 shrink-0"
+          >
+            {romanNumeral}.
+          </span>
+          <button
+            ref={titleRef}
+            type="button"
+            onClick={() => onSelect(project, titleRef.current)}
+            className="text-left font-display text-[28px] sm:text-[32px] leading-[34px] text-warm-charcoal hover:text-terracotta transition-colors duration-200 font-normal w-fit cursor-pointer"
+          >
+            {displayTitle || project.title}
+          </button>
+        </div>
+        <div className="w-full h-px bg-butter-yellow/30" />
+        <p className="font-mono text-[11px] tracking-[0.14em] uppercase text-warm-charcoal/70">
           {project.category} / {project.technologies.slice(0, 3).join(" / ")}
         </p>
       </div>
@@ -284,17 +294,17 @@ export default function ProjectsSection() {
         {/* Section Heading */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-warm-border">
           <div>
-            <div className="flex items-center gap-3">
-              <span className="font-mono text-[11px] tracking-[0.16em] uppercase text-muted-taupe">
-                [ Selected works ]
-              </span>
-              <MeanderKey className="w-14 h-3.5 text-terracotta/40" />
-            </div>
+            <span
+              style={{ fontFamily: "var(--font-cinzel)" }}
+              className="text-[11px] tracking-[0.16em] uppercase text-warm-charcoal/80"
+            >
+              Selected works
+            </span>
             <h2 className="font-display text-[36px] sm:text-[52px] lg:text-[60px] leading-[1.06] tracking-[-1px] text-warm-charcoal mt-2 font-normal">
               Featured <em className="italic text-terracotta">systems</em>
             </h2>
           </div>
-          <p className="text-[15px] leading-[23px] text-muted-taupe max-w-sm">
+          <p className="text-[15px] leading-[23px] text-warm-charcoal/75 max-w-sm">
             Distributed backend engines, microservices platforms, and desktop tooling built for resilience.
           </p>
         </div>
@@ -306,18 +316,20 @@ export default function ProjectsSection() {
             <FeaturedProjectCard
               project={featured.medicore}
               displayTitle="Medicore"
+              romanNumeral="I"
               spanClass="md:col-span-4"
               aspectClass="aspect-[4/3]"
-              backdropTint="#ECEBF4"
+              backdropTint="#EAE4D8"
               duration={1.25}
               delay={0}
               onSelect={handleOpenProject}
             />
             <FeaturedProjectCard
               project={featured.ticketizer}
+              romanNumeral="II"
               spanClass="md:col-span-6 md:col-start-7"
               aspectClass="aspect-[16/10]"
-              backdropTint="#E7E6F0"
+              backdropTint="#E6DFD2"
               duration={1.9}
               delay={0.28}
               onSelect={handleOpenProject}
@@ -328,6 +340,7 @@ export default function ProjectsSection() {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 items-start">
             <FeaturedProjectCard
               project={featured.atlas}
+              romanNumeral="III"
               spanClass="md:col-span-6"
               aspectClass="aspect-[16/10]"
               backdropTint="#F0EDE4"
@@ -337,9 +350,10 @@ export default function ProjectsSection() {
             />
             <FeaturedProjectCard
               project={featured.sonance}
+              romanNumeral="IV"
               spanClass="md:col-span-4 md:col-start-9 md:mt-16 lg:mt-20"
               aspectClass="aspect-[4/3]"
-              backdropTint="#E9E9F2"
+              backdropTint="#EBE5D9"
               imagePosition="object-center"
               duration={2.1}
               delay={0.35}
@@ -348,19 +362,21 @@ export default function ProjectsSection() {
           </div>
         </div>
 
-        {/* Part 2: [ MORE PROJECTS ] Interactive Hover Index */}
-        <div className="pt-4 flex flex-col gap-6">
+        {/* Part 2: [ MORE PROJECTS ] Carved Stone Panel Index */}
+        <div className="pt-4 flex flex-col gap-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="font-mono text-[11px] tracking-[0.16em] uppercase text-muted-taupe">
-              [ More projects ]
+            <span
+              style={{ fontFamily: "var(--font-cinzel)" }}
+              className="text-[11px] tracking-[0.16em] uppercase text-warm-charcoal/80"
+            >
+              More projects
             </span>
-            
           </div>
 
           <div
             ref={tableRef}
             onMouseLeave={() => setHoveredRowIndex(null)}
-            className="relative border-t border-warm-border"
+            className="relative bg-[#FAF7F0] border border-butter-yellow/35"
           >
             {moreProjects.map((project, idx) => {
               const isRowHovered = hoveredRowIndex === idx;
@@ -376,26 +392,13 @@ export default function ProjectsSection() {
                       e.currentTarget.querySelector("[data-row-title]")
                     )
                   }
-                  className="relative w-full text-left border-b border-warm-border py-4 sm:py-5 px-3 sm:px-5 grid grid-cols-1 sm:grid-cols-12 items-center gap-1.5 sm:gap-6 cursor-pointer overflow-hidden"
+                  className="group relative w-full text-left border-b border-butter-yellow/30 last:border-b-0 py-4 sm:py-5 px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-12 items-center gap-1.5 sm:gap-6 cursor-pointer overflow-hidden transition-colors duration-200 hover:bg-[#F4EFE4]"
                 >
-                  {isRowHovered && (
-                    <motion.div
-                      layoutId="more-projects-hover-bg"
-                      aria-hidden="true"
-                      transition={
-                        prefersReducedMotion
-                          ? { duration: 0 }
-                          : { type: "spring", stiffness: 280, damping: 30, mass: 0.85 }
-                      }
-                      className="absolute inset-0 bg-[#1C1B2E] z-0"
-                    />
-                  )}
-
                   <span
                     data-row-title
                     className={`relative z-10 sm:col-span-5 lg:col-span-3 font-display text-[24px] sm:text-[28px] leading-[1.15] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] w-fit ${
                       isRowHovered
-                        ? "translate-x-2 text-[#F8F7F4]"
+                        ? "translate-x-2 text-terracotta"
                         : "translate-x-0 text-warm-charcoal"
                     }`}
                   >
@@ -404,7 +407,7 @@ export default function ProjectsSection() {
 
                   <span
                     className={`relative z-10 sm:col-span-7 lg:col-span-5 lg:col-start-4 font-mono text-[11px] tracking-[0.14em] uppercase transition-colors duration-300 ${
-                      isRowHovered ? "text-butter-yellow" : "text-muted-taupe"
+                      isRowHovered ? "text-warm-charcoal" : "text-warm-charcoal/70"
                     }`}
                   >
                     {project.category} / {project.technologies.slice(0, 3).join(" · ")}
@@ -434,7 +437,7 @@ export default function ProjectsSection() {
                           scale: { duration: 0.22 },
                         }
                   }
-                  className="hidden lg:block pointer-events-none absolute right-2 top-0 w-[300px] xl:w-[380px] h-[180px] xl:h-[225px] z-20 rounded-[4px] border border-warm-charcoal/15 bg-soft-card shadow-[0_24px_48px_-14px_rgba(28,27,46,0.28)] overflow-hidden"
+                  className="hidden lg:block pointer-events-none absolute right-2 top-0 w-[300px] xl:w-[380px] h-[180px] xl:h-[225px] z-20 rounded-[4px] border border-warm-charcoal/15 bg-soft-card shadow-[0_24px_48px_-14px_rgba(23,19,15,0.28)] overflow-hidden"
                 >
                   <AnimatePresence initial={false}>
                     {hoveredProject.previewVideo && !prefersReducedMotion ? (

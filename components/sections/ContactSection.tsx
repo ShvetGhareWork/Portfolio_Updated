@@ -9,7 +9,7 @@ import {
   useSpring,
 } from "framer-motion";
 import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, Check, RotateCcw } from "lucide-react";
-import { AmphoraLine, DelphicSun } from "@/components/ui/GreekArtifacts";
+import { MeanderBorder } from "@/components/ui/GreekArtifacts";
 
 const SERVICE_OPTIONS = [
   "Backend & Systems",
@@ -199,7 +199,7 @@ export default function ContactSection() {
             <h2 className="font-condensed text-[68px] sm:text-[84px] lg:text-[96px] leading-[0.88] tracking-[0.01em] uppercase font-normal">
               Take
               <br />
-              a <span className="text-butter-yellow">seat.</span>
+              a <span className="text-[#D9B25F]">seat.</span>
             </h2>
             <p className="font-handwriting text-[22px] sm:text-[25px] leading-[1.3] text-on-forest-ink/90 max-w-sm">
               Tell me about your project or role. I&apos;ll reply personally.
@@ -215,7 +215,7 @@ export default function ContactSection() {
               whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
               className="group inline-flex items-center gap-3.5 pl-2 pr-6 py-2 rounded-full border border-warm-charcoal/15 bg-soft-card/85 backdrop-blur-md text-warm-charcoal shadow-[0_14px_34px_-12px_rgba(28,27,46,0.22),inset_0_1px_0_rgba(255,255,255,0.9)] hover:border-terracotta/50 hover:bg-soft-card transition-all duration-300 cursor-pointer"
             >
-              <span className="w-8 h-8 rounded-full bg-forest-ink text-butter-yellow group-hover:bg-terracotta group-hover:text-on-terracotta flex items-center justify-center transition-colors duration-300">
+              <span className="w-8 h-8 rounded-full bg-[#1C1B2E] text-[#D9B25F] group-hover:bg-terracotta group-hover:text-on-terracotta flex items-center justify-center transition-colors duration-300">
                 <ArrowDown
                   size={14}
                   className="transition-transform duration-300 group-hover:translate-y-0.5"
@@ -307,7 +307,7 @@ export default function ContactSection() {
                     transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                     className="flex flex-col gap-6"
                   >
-                    <h3 className="font-condensed text-[44px] sm:text-[54px] leading-[0.95] tracking-[0.01em] uppercase text-warm-charcoal font-normal">
+                    <h3 className="font-display text-[36px] sm:text-[46px] leading-[1.02] tracking-[-0.015em] text-warm-charcoal font-normal">
                       What&apos;s your name?
                     </h3>
 
@@ -354,7 +354,7 @@ export default function ContactSection() {
                     className="flex flex-col gap-6"
                   >
                     <div>
-                      <h3 className="font-condensed text-[44px] sm:text-[54px] leading-[0.95] tracking-[0.01em] uppercase text-warm-charcoal font-normal">
+                      <h3 className="font-display text-[36px] sm:text-[46px] leading-[1.02] tracking-[-0.015em] text-warm-charcoal font-normal">
                         What do you need?
                       </h3>
                       <p className="text-[14px] text-muted-taupe mt-2">
@@ -416,7 +416,7 @@ export default function ContactSection() {
                     transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                     className="flex flex-col gap-6"
                   >
-                    <h3 className="font-condensed text-[44px] sm:text-[54px] leading-[0.95] tracking-[0.01em] uppercase text-warm-charcoal font-normal">
+                    <h3 className="font-display text-[36px] sm:text-[46px] leading-[1.02] tracking-[-0.015em] text-warm-charcoal font-normal">
                       Engagement or scope?
                     </h3>
 
@@ -475,7 +475,7 @@ export default function ContactSection() {
                     className="flex flex-col gap-6"
                   >
                     <div>
-                      <h3 className="font-condensed text-[44px] sm:text-[54px] leading-[0.95] tracking-[0.01em] uppercase text-warm-charcoal font-normal">
+                      <h3 className="font-display text-[36px] sm:text-[46px] leading-[1.02] tracking-[-0.015em] text-warm-charcoal font-normal">
                         Anything else?
                       </h3>
                       <p className="text-[14px] text-muted-taupe mt-2">
@@ -523,7 +523,7 @@ export default function ContactSection() {
                     className="flex flex-col gap-6"
                   >
                     <div>
-                      <h3 className="font-condensed text-[44px] sm:text-[54px] leading-[0.95] tracking-[0.01em] uppercase text-warm-charcoal font-normal">
+                      <h3 className="font-display text-[36px] sm:text-[46px] leading-[1.02] tracking-[-0.015em] text-warm-charcoal font-normal">
                         Where may I reply?
                       </h3>
                       <p className="text-[14px] text-muted-taupe mt-2">
@@ -544,12 +544,12 @@ export default function ContactSection() {
                         className="w-full bg-transparent border-b-[1.5px] border-warm-charcoal/80 py-3 text-[18px] text-warm-charcoal placeholder:text-muted-taupe/65 focus:border-terracotta focus:outline-none transition-colors"
                       />
                       {emailError && (
-                        <p className="font-mono text-[11px] text-terracotta mt-2">
+                        <p className="font-mono text-[11px] text-warm-charcoal mt-2">
                           • {emailError}
                         </p>
                       )}
                       {sendError && (
-                        <p className="font-mono text-[11px] text-terracotta mt-2">
+                        <p className="font-mono text-[11px] text-warm-charcoal mt-2">
                           • Could not send automatically. Please email ghareshvet2006@gmail.com directly.
                         </p>
                       )}
@@ -578,7 +578,7 @@ export default function ContactSection() {
             )}
           </div>
 
-          {/* Right Column: 3D Live Ring-Bound Spiral Notebook (fades in from left) */}
+          {/* Right Column: 3D Live Papyrus Scroll Preview */}
           <div className="lg:col-span-6 flex flex-col gap-6">
             <motion.div
               ref={notebookRef}
@@ -589,7 +589,7 @@ export default function ContactSection() {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
               style={{ perspective: 1400 }}
-              className="relative select-none"
+              className="relative select-none px-2 sm:px-3"
             >
               <motion.div
                 style={
@@ -601,92 +601,45 @@ export default function ContactSection() {
                         transformStyle: "preserve-3d",
                       }
                 }
-                className="relative flex rounded-[14px] shadow-[0_32px_68px_-20px_rgba(28,27,46,0.32),0_12px_24px_-12px_rgba(28,27,46,0.18)]"
+                className="relative flex flex-col items-stretch drop-shadow-[0_26px_42px_rgba(23,19,15,0.22)]"
               >
-                {/* 3D Stacked Paper Back Layers */}
+                {/* Top Rolled Wooden Scroll Rod */}
                 <div
                   aria-hidden="true"
-                  style={{ transform: "translateZ(-14px) translate(10px, 10px)" }}
-                  className="pointer-events-none hidden sm:block absolute inset-0 left-[86px] rounded-r-[14px] border border-warm-charcoal/15 bg-[#EFECE5]"
-                />
-                <div
-                  aria-hidden="true"
-                  style={{ transform: "translateZ(-7px) translate(5px, 5px)" }}
-                  className="pointer-events-none hidden sm:block absolute inset-0 left-[86px] rounded-r-[14px] border border-warm-charcoal/15 bg-[#F5F2EB]"
-                />
-
-                {/* Left Cover Edge (3D Translucent Frosted Spine fading in from left) */}
-                <div
-                  style={{
-                    transform: "translateZ(4px)",
-                    maskImage:
-                      "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.6) 28%, black 65%)",
-                    WebkitMaskImage:
-                      "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.6) 28%, black 65%)",
-                  }}
-                  className="hidden sm:flex w-[96px] shrink-0 rounded-l-[14px] border border-r-0 border-warm-charcoal/15 bg-gradient-to-r from-[#EAE8E3]/80 via-[#F4F2EE]/95 to-[#E5E3DD] items-center justify-center overflow-hidden relative"
+                  className="relative z-20 -mx-2.5 sm:-mx-3.5 h-5 flex items-center"
                 >
-                  <span className="font-condensed text-[56px] tracking-[0.06em] text-warm-charcoal/20 [writing-mode:vertical-rl] rotate-180 uppercase select-none">
-                    {name.trim() ? name.trim().toUpperCase() : "SHVET"}
-                  </span>
+                  <div className="w-3.5 h-6 rounded-l-[4px] bg-gradient-to-b from-[#D4B06A] via-[#B8944F] to-[#6E5120] border border-[#17130F]/35 shrink-0" />
+                  <div className="flex-1 h-4 bg-gradient-to-b from-[#8F6542] via-[#6E492B] to-[#3B2312] border-y border-[#17130F]/35 shadow-[0_6px_12px_-4px_rgba(23,19,15,0.45)]" />
+                  <div className="w-3.5 h-6 rounded-r-[4px] bg-gradient-to-b from-[#D4B06A] via-[#B8944F] to-[#6E5120] border border-[#17130F]/35 shrink-0" />
                 </div>
 
-                {/* 6 Elevated 3D Metallic Binder Rings + Punched Holes */}
+                {/* Papyrus Parchment Body */}
                 <div
-                  aria-hidden="true"
-                  style={{ transform: "translateZ(18px)" }}
-                  className="hidden sm:flex flex-col justify-between py-8 -mx-3.5 z-30 pointer-events-none"
-                >
-                  {[0, 1, 2, 3, 4, 5].map((ring) => (
-                    <div
-                      key={ring}
-                      className={`relative flex items-center ${ring === 2 ? "mb-6" : ""}`}
-                    >
-                      <span className="w-2 h-2 rounded-full bg-warm-charcoal/25 shadow-inner -mr-1" />
-                      <div className="w-7 h-2.5 rounded-full bg-gradient-to-b from-[#FFFFFF] via-[#C5C3D0] to-[#656375] border border-warm-charcoal/30 shadow-[0_4px_8px_rgba(28,27,46,0.35)]" />
-                      <span className="w-2 h-2 rounded-full bg-warm-charcoal/25 shadow-inner -ml-1" />
-                    </div>
-                  ))}
-                </div>
-
-                {/* Right 3D Ruled Paper Page */}
-                <div
-                  className="relative flex-1 rounded-[14px] sm:rounded-l-none sm:rounded-r-[14px] border border-warm-charcoal/18 bg-[#FAF8F3] px-6 sm:px-10 py-7 min-h-[390px] overflow-hidden"
+                  className="relative z-10 border-x border-[#B8944F]/45 bg-[#F1E6CC] px-6 sm:px-10 py-7 min-h-[370px] overflow-hidden"
                   style={{
-                    transform: "translateZ(2px)",
+                    boxShadow:
+                      "inset 14px 0 24px -14px rgba(23, 19, 15, 0.16), inset -14px 0 24px -14px rgba(23, 19, 15, 0.16), inset 0 10px 16px -10px rgba(23, 19, 15, 0.18), inset 0 -10px 16px -10px rgba(23, 19, 15, 0.18)",
                     backgroundImage:
-                      "repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(28, 27, 46, 0.08) 31px, rgba(28, 27, 46, 0.08) 32px)",
-                    backgroundPosition: "0 26px",
+                      "repeating-linear-gradient(0deg, rgba(164, 83, 47, 0.025) 0px, rgba(164, 83, 47, 0.025) 1px, transparent 1px, transparent 7px), repeating-linear-gradient(90deg, rgba(23, 19, 15, 0.02) 0px, rgba(23, 19, 15, 0.02) 1px, transparent 1px, transparent 9px), repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(23, 19, 15, 0.08) 31px, rgba(23, 19, 15, 0.08) 32px)",
+                    backgroundPosition: "0 0, 0 0, 0 26px",
                   }}
                 >
-                  {/* Spine crease shadow */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none hidden sm:block absolute top-0 bottom-0 left-0 w-4 bg-gradient-to-r from-warm-charcoal/[0.07] to-transparent"
-                  />
-
-                  {/* Vertical margin rule */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute top-0 bottom-0 left-12 sm:left-24 w-px bg-terracotta/18"
-                  />
-
-                  {/* Notebook Top Header */}
-                  <div className="relative z-10 flex items-center justify-between text-[10px] font-mono text-muted-taupe pb-6">
+                  {/* Scroll Top Header */}
+                  <div className="relative z-10 flex items-center justify-between text-[10px] font-mono text-warm-charcoal/70 pb-6">
                     <span>Note for Shvet</span>
                     <span>{todayLabel}</span>
                   </div>
 
                   {/* Live Inquiry Title */}
                   <div className="relative z-10 pb-4">
-                    <p className="text-[10px] font-mono text-muted-taupe">
+                    <p className="text-[10px] font-mono text-warm-charcoal/70">
                       New Inquiry of
                     </p>
-                    <h4 className="font-condensed text-[42px] sm:text-[48px] leading-[0.96] tracking-[0.01em] uppercase text-warm-charcoal mt-1 break-words">
+                    <h4 className="font-display text-[36px] sm:text-[42px] leading-[1.02] tracking-[-0.015em] text-warm-charcoal mt-1 break-words font-normal">
                       {name.trim() ? (
-                        name.trim().toUpperCase()
+                        name.trim()
                       ) : (
-                        <span className="text-warm-charcoal/25">YOU</span>
+                        <span className="text-warm-charcoal/30">You</span>
                       )}
                     </h4>
                   </div>
@@ -694,7 +647,7 @@ export default function ContactSection() {
                   {/* Live Lined Rows */}
                   <div className="relative z-10 flex flex-col gap-3 pt-2">
                     <div className="grid grid-cols-12 items-baseline gap-2">
-                      <span className="col-span-3 font-mono text-[10px] text-muted-taupe">
+                      <span className="col-span-3 font-mono text-[10px] text-warm-charcoal/70">
                         project
                       </span>
                       <span className="col-span-9 font-handwriting text-[20px] leading-tight text-warm-charcoal truncate">
@@ -703,7 +656,7 @@ export default function ContactSection() {
                     </div>
 
                     <div className="grid grid-cols-12 items-baseline gap-2">
-                      <span className="col-span-3 font-mono text-[10px] text-muted-taupe">
+                      <span className="col-span-3 font-mono text-[10px] text-warm-charcoal/70">
                         scope
                       </span>
                       <span className="col-span-9 font-handwriting text-[20px] leading-tight text-warm-charcoal truncate">
@@ -712,28 +665,38 @@ export default function ContactSection() {
                     </div>
 
                     <div className="grid grid-cols-12 items-baseline gap-2">
-                      <span className="col-span-3 font-mono text-[10px] text-muted-taupe">
+                      <span className="col-span-3 font-mono text-[10px] text-warm-charcoal/70">
                         note
                       </span>
-                      <span className="col-span-9 font-handwriting text-[20px] leading-tight text-warm-charcoal/90 line-clamp-2">
+                      <span className="col-span-9 font-handwriting text-[20px] leading-tight text-warm-charcoal line-clamp-2">
                         {note}
                       </span>
                     </div>
 
                     <div className="grid grid-cols-12 items-baseline gap-2 pt-1">
-                      <span className="col-span-3 font-mono text-[10px] text-muted-taupe">
+                      <span className="col-span-3 font-mono text-[10px] text-warm-charcoal/70">
                         Reply to
                       </span>
-                      <span className="col-span-9 font-handwriting text-[20px] leading-tight text-terracotta truncate">
+                      <span className="col-span-9 font-handwriting text-[20px] leading-tight text-warm-charcoal truncate">
                         {email}
                       </span>
                     </div>
                   </div>
                 </div>
+
+                {/* Bottom Rolled Wooden Scroll Rod */}
+                <div
+                  aria-hidden="true"
+                  className="relative z-20 -mx-2.5 sm:-mx-3.5 h-5 flex items-center"
+                >
+                  <div className="w-3.5 h-6 rounded-l-[4px] bg-gradient-to-b from-[#D4B06A] via-[#B8944F] to-[#6E5120] border border-[#17130F]/35 shrink-0" />
+                  <div className="flex-1 h-4 bg-gradient-to-b from-[#8F6542] via-[#6E492B] to-[#3B2312] border-y border-[#17130F]/35 shadow-[0_6px_12px_-4px_rgba(23,19,15,0.45)]" />
+                  <div className="w-3.5 h-6 rounded-r-[4px] bg-gradient-to-b from-[#D4B06A] via-[#B8944F] to-[#6E5120] border border-[#17130F]/35 shrink-0" />
+                </div>
               </motion.div>
             </motion.div>
 
-            {/* Direct Contact Strip Underneath Notebook */}
+            {/* Direct Contact Strip Underneath Scroll */}
             <div className="pt-4 border-t border-warm-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[13px] text-warm-charcoal">
               <div className="flex flex-col gap-0.5">
                 <a
@@ -744,120 +707,123 @@ export default function ContactSection() {
                 </a>
                 <a
                   href="tel:+917249832504"
-                  className="text-muted-taupe hover:text-terracotta transition-colors font-mono text-xs"
+                  className="text-warm-charcoal/70 hover:text-terracotta transition-colors font-mono text-xs"
                 >
                   +91 7249832504
                 </a>
               </div>
-              <div className="flex items-center gap-2.5">
-                <AmphoraLine className="w-5 h-6 text-terracotta/55" />
-                <p className="font-mono text-[11px] text-muted-taupe">
-                  Mumbai · India
-                </p>
-              </div>
+              <p className="font-mono text-[11px] text-warm-charcoal/70">
+                Mumbai · India
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      <footer className="bg-forest-ink text-on-forest-ink px-5 sm:px-8 lg:px-10 pt-14 sm:pt-16 pb-8 border-t border-forest-border">
-        <div className="max-w-[1380px] mx-auto flex flex-col gap-10">
-          <div className="grid grid-cols-1 md:grid-cols-12 border-t border-l border-forest-border">
-            {/* Signature & Back to Top */}
-            <div className="md:col-span-6 p-6 sm:p-8 border-r border-b border-forest-border flex flex-col justify-between gap-8">
-              <div>
-                <p className="font-display text-[44px] sm:text-[56px] leading-[0.95] tracking-[-0.02em] text-on-forest-ink font-normal">
-                  Shvet <em className="font-editorial italic text-butter-yellow font-normal">Ghare</em>
-                </p>
-                <p className="font-mono text-xs text-forest-muted mt-3">
-                  Backend &amp; distributed systems engineer · Mumbai, India
-                </p>
+      <footer className="bg-forest-ink text-on-forest-ink border-t border-butter-yellow/35">
+        <MeanderBorder className="w-full h-[8px] text-butter-yellow/55" />
+        <div className="px-5 sm:px-8 lg:px-10 pt-12 sm:pt-14 pb-8">
+          <div className="max-w-[1380px] mx-auto flex flex-col gap-10">
+            <div className="grid grid-cols-1 md:grid-cols-12 border-t border-l border-butter-yellow/20">
+              {/* Signature & Back to Top */}
+              <div className="md:col-span-6 p-6 sm:p-8 border-r border-b border-butter-yellow/20 flex flex-col justify-between gap-8">
+                <div>
+                  <p className="font-display text-[44px] sm:text-[56px] leading-[0.95] tracking-[-0.02em] text-on-forest-ink font-normal">
+                    Shvet <em className="font-editorial italic text-butter-yellow font-normal">Ghare</em>
+                  </p>
+                  <p className="font-mono text-xs text-butter-yellow/85 mt-3">
+                    Backend &amp; distributed systems engineer · Mumbai, India
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (window.__lenis) {
+                      window.__lenis.scrollTo(0);
+                    } else {
+                      window.scrollTo({
+                        top: 0,
+                        behavior: prefersReducedMotion ? "auto" : "smooth",
+                      });
+                    }
+                  }}
+                  className="group inline-flex items-center gap-2.5 px-4 py-2 rounded-[9px] border border-butter-yellow/30 bg-forest-surface/70 text-butter-yellow hover:border-terracotta hover:bg-terracotta hover:text-on-terracotta font-mono text-[11px] tracking-[0.12em] uppercase transition-colors w-fit cursor-pointer"
+                >
+                  <ArrowUp
+                    size={13}
+                    className="transition-transform duration-200 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                  <span>Back to top</span>
+                </button>
               </div>
 
-              <button
-                type="button"
-                onClick={() => {
-                  if (window.__lenis) {
-                    window.__lenis.scrollTo(0);
-                  } else {
-                    window.scrollTo({
-                      top: 0,
-                      behavior: prefersReducedMotion ? "auto" : "smooth",
-                    });
-                  }
-                }}
-                className="group inline-flex items-center gap-2.5 px-4 py-2 rounded-[9px] border border-forest-border bg-forest-surface/70 text-on-forest-ink hover:border-butter-yellow hover:text-butter-yellow font-mono text-[11px] tracking-[0.12em] uppercase transition-colors w-fit cursor-pointer"
-              >
-                <ArrowUp
-                  size={13}
-                  className="transition-transform duration-200 group-hover:-translate-y-0.5"
-                  aria-hidden="true"
-                />
-                <span>Back to top</span>
-              </button>
-            </div>
+              {/* Index Links */}
+              <div className="md:col-span-3 p-6 sm:p-8 border-r border-b border-butter-yellow/20 flex flex-col gap-4">
+                <span
+                  style={{ fontFamily: "var(--font-cinzel)" }}
+                  className="text-[10px] tracking-[0.2em] uppercase text-butter-yellow"
+                >
+                  Navigation
+                </span>
+                <nav aria-label="Footer navigation" className="flex flex-col gap-2.5 text-[14px]">
+                  {[
+                    { label: "Profile", href: "#about" },
+                    { label: "Spreads", href: "#projects" },
+                    { label: "Experience", href: "#experience" },
+                    { label: "Tools & Craft", href: "#skills" },
+                    { label: "Contact", href: "#contact" },
+                  ].map((item) => (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      className="text-on-forest-ink/85 hover:text-butter-yellow transition-colors w-fit"
+                    >
+                      {item.label}
+                    </a>
+                  ))}
+                </nav>
+              </div>
 
-            {/* Index Links */}
-            <div className="md:col-span-3 p-6 sm:p-8 border-r border-b border-forest-border flex flex-col gap-4">
-              <span className="font-mono text-[10px] tracking-[0.16em] uppercase text-forest-muted">
-                Navigation
-              </span>
-              <nav aria-label="Footer navigation" className="flex flex-col gap-2.5 text-[14px]">
-                {[
-                  { label: "Profile", href: "#about" },
-                  { label: "Spreads", href: "#projects" },
-                  { label: "Experience", href: "#experience" },
-                  { label: "Tools & Craft", href: "#skills" },
-                  { label: "Contact", href: "#contact" },
-                ].map((item) => (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    className="text-on-forest-ink/85 hover:text-butter-yellow transition-colors w-fit"
-                  >
-                    {item.label}
-                  </a>
-                ))}
-              </nav>
-            </div>
-
-            {/* External Profiles */}
-            <div className="md:col-span-3 p-6 sm:p-8 border-r border-b border-forest-border flex flex-col gap-4">
-              <span className="font-mono text-[10px] tracking-[0.16em] uppercase text-forest-muted">
-                Elsewhere
-              </span>
-              <div className="flex flex-col gap-2.5 text-[14px]">
-                {[
-                  { label: "GitHub", href: "https://github.com/ShvetGhareWork" },
-                  { label: "LinkedIn", href: "https://www.linkedin.com/in/shvetghare1234" },
-                  { label: "LeetCode", href: "https://leetcode.com/u/notshvet-exe" },
-                  { label: "Codeforces", href: "https://codeforces.com/profile/notshvet.exe" },
-                ].map((item) => (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-1.5 text-on-forest-ink/85 hover:text-butter-yellow transition-colors w-fit"
-                  >
-                    <span>{item.label}</span>
-                    <ArrowUpRight
-                      size={13}
-                      className="text-forest-muted group-hover:text-butter-yellow group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
-                      aria-hidden="true"
-                    />
-                  </a>
-                ))}
+              {/* External Profiles */}
+              <div className="md:col-span-3 p-6 sm:p-8 border-r border-b border-butter-yellow/20 flex flex-col gap-4">
+                <span
+                  style={{ fontFamily: "var(--font-cinzel)" }}
+                  className="text-[10px] tracking-[0.2em] uppercase text-butter-yellow"
+                >
+                  Elsewhere
+                </span>
+                <div className="flex flex-col gap-2.5 text-[14px]">
+                  {[
+                    { label: "GitHub", href: "https://github.com/ShvetGhareWork" },
+                    { label: "LinkedIn", href: "https://www.linkedin.com/in/shvetghare1234" },
+                    { label: "LeetCode", href: "https://leetcode.com/u/notshvet-exe" },
+                    { label: "Codeforces", href: "https://codeforces.com/profile/notshvet.exe" },
+                  ].map((item) => (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-center gap-1.5 text-on-forest-ink/85 hover:text-butter-yellow transition-colors w-fit"
+                    >
+                      <span>{item.label}</span>
+                      <ArrowUpRight
+                        size={13}
+                        className="text-butter-yellow/75 group-hover:text-butter-yellow group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px] text-forest-muted">
-            <span className="inline-flex items-center gap-2">
-              <DelphicSun className="w-4 h-4 text-butter-yellow/75" />
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px] text-butter-yellow/80">
               <span>© {new Date().getFullYear()} Shvet Ghare</span>
-            </span>
-            <span>Java 21 · Spring Boot · Kafka · Kubernetes</span>
+              <span>Java 21 · Spring Boot · Kafka · Kubernetes</span>
+            </div>
           </div>
         </div>
       </footer>

@@ -198,7 +198,7 @@ export default function ProjectPreviewModal({
                     {/* Title & Pitch */}
                     <div className="pb-6 border-b border-warm-border">
                       <div className="flex items-center gap-3 mb-2 font-mono text-xs text-muted-taupe">
-                        <span className="text-terracotta">
+                        <span className="text-warm-charcoal font-medium">
                           {project.category.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())}
                         </span>
                         <span>·</span>
@@ -253,7 +253,7 @@ export default function ProjectPreviewModal({
                             key={idx}
                             className="py-3.5 border-b border-warm-border flex items-start gap-4 text-[14px] leading-[22px] text-warm-charcoal"
                           >
-                            <span className="font-mono text-xs text-terracotta pt-0.5 shrink-0">
+                            <span className="font-mono text-xs text-warm-charcoal/75 pt-0.5 shrink-0">
                               0{idx + 1}
                             </span>
                             <span>{item}</span>

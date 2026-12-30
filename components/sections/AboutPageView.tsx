@@ -238,7 +238,7 @@ export default function AboutPageView() {
                 1st place · 5th place
               </p>
               <p className="font-mono text-xs text-muted-taupe mt-1">
-                Code Automata · Nexthack
+                Code Automata · Nexthack 2.0
               </p>
             </div>
             <div>

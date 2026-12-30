@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import {
   Instrument_Serif,
   Cormorant_Garamond,
+  Cinzel,
   Inter,
   JetBrains_Mono,
   Bebas_Neue,
@@ -14,7 +15,7 @@ import ScrollIndicator from "@/components/ScrollIndicator";
 import SmoothScroll from "@/components/SmoothScroll";
 
 export const viewport: Viewport = {
-  themeColor: "#F8F7F4",
+  themeColor: "#F4F0E8",
   width: "device-width",
   initialScale: 1,
 };
@@ -32,6 +33,13 @@ const cormorantGaramond = Cormorant_Garamond({
   weight: ["400", "500", "600"],
   style: ["normal", "italic"],
   variable: "--font-cormorant",
+  display: "swap",
+});
+
+const cinzel = Cinzel({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-cinzel",
   display: "swap",
 });
 
@@ -90,7 +98,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`scroll-smooth ${instrumentSerif.variable} ${cormorantGaramond.variable} ${inter.variable} ${jetbrainsMono.variable} ${bebasNeue.variable} ${caveat.variable}`}
+      className={`scroll-smooth ${instrumentSerif.variable} ${cormorantGaramond.variable} ${cinzel.variable} ${inter.variable} ${jetbrainsMono.variable} ${bebasNeue.variable} ${caveat.variable}`}
       suppressHydrationWarning
     >
       <body className="bg-warm-cream text-warm-charcoal font-body antialiased selection:bg-terracotta selection:text-on-terracotta">

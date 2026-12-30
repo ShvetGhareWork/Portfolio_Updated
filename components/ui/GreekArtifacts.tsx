@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useId } from "react";
 
 interface ArtifactProps {
   className?: string;
@@ -137,6 +137,38 @@ export function AmphoraLine({ className = "w-6 h-8" }: ArtifactProps) {
         strokeWidth="1.1"
         strokeLinecap="round"
       />
+    </svg>
+  );
+}
+
+/** Repeating thin Greek meander (key) border strip */
+export function MeanderBorder({ className = "w-full h-[10px] block" }: ArtifactProps) {
+  const patternId = useId();
+  return (
+    <svg
+      aria-hidden="true"
+      className={className}
+      width="100%"
+      height="10"
+    >
+      <defs>
+        <pattern
+          id={patternId}
+          width="20"
+          height="10"
+          patternUnits="userSpaceOnUse"
+        >
+          <path
+            d="M0 8H14V2H5V6H10V4H7M14 8H20"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.1"
+            strokeLinecap="square"
+            strokeLinejoin="miter"
+          />
+        </pattern>
+      </defs>
+      <rect width="100%" height="10" fill={`url(#${patternId})`} />
     </svg>
   );
 }

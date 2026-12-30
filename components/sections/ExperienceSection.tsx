@@ -18,7 +18,7 @@ function RevealLine({
 
   return (
     <motion.div
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 22 }}
+      initial={prefersReducedMotion ? false : { opacity: 0.75, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: false, amount: 0.2 }}
       transition={{ duration: 0.72, delay, ease: EASE }}
@@ -42,7 +42,7 @@ const timelineData: TimelineEntry[] = [
         </RevealLine>
 
         <RevealLine delay={0.14}>
-          <p className="font-mono text-xs uppercase tracking-[0.1em] text-muted-taupe">
+          <p className="font-mono text-xs uppercase tracking-[0.1em] text-warm-charcoal/70">
             Remote / Hybrid · DPIIT Recognised Startup (Section 8) · 6-month fellowship
           </p>
         </RevealLine>
@@ -74,7 +74,7 @@ const timelineData: TimelineEntry[] = [
         </RevealLine>
 
         <RevealLine delay={0.14}>
-          <p className="font-mono text-xs uppercase tracking-[0.1em] text-muted-taupe">
+          <p className="font-mono text-xs uppercase tracking-[0.1em] text-warm-charcoal/70">
             1st Place · Code Automata ver. 2.0 · Next.js, Node.js, MongoDB, FFmpeg, n8n
           </p>
         </RevealLine>

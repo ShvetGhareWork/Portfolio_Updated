@@ -6,10 +6,10 @@ import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/lib/types";
 
 const CARD_ACCENTS = [
-  "#1C1B2E", // Deep Ink Indigo
-  "#3B3FB6", // Porcelain Indigo Accent
+  "#17130F", // Deep Ink
+  "#A4532F", // Terracotta Accent
   "#2A2B4C", // Slate Indigo
-  "#2E315E", // Midnight Indigo
+  "#2A2118", // Deep Warm Bronze Ink
   "#3C334D", // Plum Slate
 ];
 
@@ -144,8 +144,8 @@ function FannedCard({
         }}
         className={`relative w-full flex flex-col justify-between rounded-[22px] border p-5 select-none transition-colors duration-300 ease-[cubic-bezier(0.2,0,0,1)] ${
           isActive
-            ? "border-transparent text-[#F8F7F4] shadow-[0_24px_48px_-14px_rgba(28,27,46,0.32)]"
-            : "border-warm-border text-warm-charcoal shadow-[0_14px_34px_-14px_rgba(28,27,46,0.12)]"
+            ? "border-transparent text-[#F4F0E8] shadow-[0_24px_48px_-14px_rgba(23,19,15,0.32)]"
+            : "border-warm-border text-warm-charcoal shadow-[0_14px_34px_-14px_rgba(23,19,15,0.12)]"
         } ${
           mode === "mobile"
             ? "min-h-[390px]"
